@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.Vehicle" table="vehicle_details">  
+    <id name="id"  column="vech_id">  
+     <generator class="increment"></generator>  
+    </id>  
+    
+    <property name="vehicleType"  column="vech_type"></property>  
+    <property name="vehicleCode"  column="vech_code"></property> 
+    <property name="vehicleNumber"  column="vech_number"></property>
+    <property name="vehicleSpeed"  column="vehi_speed"></property>
+    <property name="date"          column="created_on"></property> 
+    <property name="geoFenceTime"  column="geofence_time"></property>
+    <property name="speedTime"  column="speed_time"></property> 
+    <property name="gpsTime"  column="gps_time"></property> 
+    <property name="vehicleStatusTime"  column="vehicleStatus_time"></property> 
+    <property name="fuelLevelTime"  column="fuel_time"></property> 
+    <property name="tempTime"  column="temp_time"></property> 
+    <property name="engineStatus"  column="engine_status"></property> 
+    <property name="deleted"  column="deleted"></property> 
+    
+   <!-- <many-to-one name="entityType" class="model.EntityType"
+            column="entity_type_id" unique="true" not-null="true" lazy="false"  />
+    
+    <set name="menuAllocation" table="menu_allocation"
+				 fetch="select" lazy="false" cascade="all" >
+            <key>
+                <column name="user_id" not-null="true" />
+            </key>
+            <one-to-many class="model.MenuAllocation" />
+    </set>   -->    
+  </class>  
+            
+ </hibernate-mapping> 

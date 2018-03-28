@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+
+<class name="model.MessageStatus" table="message_status">  
+    <id name="id"  column="id">  
+     <generator class="increment"></generator>  
+    </id>  
+    <property name="message"  column="message"></property>  
+    <property name="smsStatus"  column="sms_status"></property>
+    <property name="emailStatus"  column="email_status"></property>  
+    <property name="mobileNumber"  column="mobile_number"></property>  
+    <property name="emailId"  column="email_id"></property>  
+    </class>  
+            
+ </hibernate-mapping> 

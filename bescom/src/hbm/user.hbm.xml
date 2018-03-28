@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.User" table="user_details">  
+    <id name="id"  column="user_id">  
+     <generator class="increment"></generator>  
+    </id>  
+    
+    <property name="userName"  column="user_name"></property>  
+    <property name="firstName"  column="first_name"></property>
+    <property name="lastName"  column="last_name"></property>  
+    <property name="occupation"  column="occupation"></property>  
+    <property name="profilePic"  column="profile_Pic"></property>  
+    <property name="password"  column="pswd"></property>   
+    <property name="mobile"  column="mobile"></property> 
+    <property name="email"  column="email_id"></property> 
+    <property name="deleted"  column="deleted"></property> 
+   <many-to-one name="userType" class="model.UserType"
+            column="user_type_id" unique="true" not-null="true" lazy="false"  /> 
+    <property name="date"  column="created_on"></property> 
+    
+     
+  </class>  
+            
+ </hibernate-mapping> 

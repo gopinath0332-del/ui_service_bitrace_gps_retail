@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.Alert" table="alert">  
+    <id name="id"  column="id">  
+     <generator class="increment"></generator>  
+    </id>  
+     
+    <property name="actionType"  column="action_type"></property>                  
+    <property name="alertText"  column="alert_txt"></property> 
+    <property name="date"  column="created_on"></property> 
+    <property name="deleted"  column="deleted"></property> 
+    <property name="value"  column="value"></property>
+    
+  
+  </class>  
+            
+ </hibernate-mapping>

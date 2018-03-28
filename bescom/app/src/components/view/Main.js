@@ -1,0 +1,21 @@
+import React, {Component} from 'react';
+import {Switch, Route, Redirect} from 'react-router-dom';
+
+import Dashboard from "../dashboard/Dashboard";
+import PageNotFound from "../view/PageNotFound";
+import Track from "../track/Track";
+import SibeBar from "../view/sidebar/Sidebar";
+
+const Main = () => (
+  <div className="main-content">
+    <SibeBar/>
+    <Switch>
+      <Route exact path='/' component={Dashboard}/>
+      <Route path='/home' component={Dashboard}/>
+      <Route path='/track:id?' component={Track}/>
+      <Route path='*' exact component={PageNotFound}/>
+    </Switch>
+  </div>
+);
+
+export default Main;

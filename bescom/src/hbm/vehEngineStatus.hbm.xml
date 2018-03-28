@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.VehEngineStatus" table="veh_engine_status">  
+    <id name="id"  column="id">  
+     <generator class="increment"></generator>  
+    </id>  
+    
+    <property name="engineStatus"  column="engine_status"></property>  
+    <many-to-one name="vehicle" class="model.Vehicle"
+    	column="veh_id" unique="true" not-null="true" lazy="false"  />
+    <property name="date"  column="created_on"></property>
+    <property name="sendStatus"  column="send_status"></property>
+    
+  </class>  
+            
+ </hibernate-mapping> 

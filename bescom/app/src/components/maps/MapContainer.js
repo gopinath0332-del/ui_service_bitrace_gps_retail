@@ -1,0 +1,140 @@
+import React, { Component } from "react";
+import { autobind } from 'core-decorators';
+import { withRouter } from "react-router-dom";
+
+
+import ReactMap from "./ReactMaps";
+import MapMarker from "./MapMarker";
+import MapInfoWindow from "./MapInfoWindow";
+import InfoContent from "./InfoContent";
+import style from "./maps.less";
+
+/**
+ * Map container class for google maps. This class is exposed for usage.
+ * 
+ * @class MapContainer
+ * @extends {Component}
+ */
+@autobind
+class MapContainer extends Component {
+  constructor(args) {
+    super(args);
+    this.state = {
+      position: {
+        lat: 0,
+        lng: 0
+      },
+      showingInfoWindow: false,
+      activeMarker: {},
+      selectedPlace: {},
+      makerDetails: [],
+      showMore: false
+    }
+  }
+  componentDidMount() {
+    this.setState({
+      position: {
+        lat: 13.078791,
+        lng: 80.252266
+      }
+    })
+  }
+
+  componentDidUpdate(prevProps) {
+    //TODO: need to check array elements difference.
+    if (prevProps.makerDetails.length !== this.props.makerDetails.length) {
+      this.setState({
+        makerDetails: this.props.makerDetails
+      })
+    }
+  }
+  /**
+   * Marker click handler
+   * 
+   * @param {any} props 
+   * @param {any} marker 
+   * @param {any} e 
+   * @memberof MapContainer
+   */
+  onMarkerClick(props, marker, e) {
+    this.setState({
+      selectedPlace: props,
+      activeMarker: marker,
+      showingInfoWindow: true
+    });
+  }
+
+  onInfoClose() {
+    this.setState({
+      selectedPlace: {},
+      activeMarker: {},
+      showingInfoWindow: false,
+      showMore: false
+    })
+  }
+
+  onInfoOpen() { }
+
+
+  handleViewMore() {
+    this.setState({
+      showMore: !this.state.showMore
+    });
+  }
+
+  handleTrack(data) {
+    this.props.onTrack && this.props.onTrack(data);
+  }
+
+
+  handleTrace(data) {
+    this.props.onTrace && this.props.onTrace(data);
+  }
+
+  render() {
+    const position = {
+      ...this.state.position
+    };
+
+    return (
+      <div className={style.mapContainer}>
+        <ReactMap {...this.props}>
+          {
+            this.props.makerDetails.map(item => {
+              const position = {
+                lat: parseFloat(item.lat),
+                lng: parseFloat(item.lng)
+              };
+              return <MapMarker position={position}
+                item={item}
+                key={item.deviceId}
+                title={item.vehicleNumber}
+                onClick={this.onMarkerClick} />
+            })
+          }
+          <MapInfoWindow
+            marker={this.state.activeMarker}
+            visible={this.state.showingInfoWindow}
+            onOpen={this.onInfoOpen}
+            onClose={this.onInfoClose}>
+            <InfoContent info={this.state.selectedPlace}
+              showMore={this.state.showMore}
+              showButtonOptions={this.props.showButtonOptions}
+              onViewMore={this.handleViewMore}
+              onTrack={this.handleTrack}
+              onTrace={this.handleTrace}
+            />
+          </MapInfoWindow>
+        </ReactMap>
+      </div>
+    )
+  }
+}
+
+MapContainer.defaultProps = {
+  makerDetails: [],
+  showButtonOptions: false
+};
+
+
+export default withRouter(MapContainer);

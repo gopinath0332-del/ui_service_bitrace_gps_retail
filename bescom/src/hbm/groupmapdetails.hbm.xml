@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.GroupMapDetails" table="group_map_details">  
+    <id name="id"  column="id">  
+     <generator class="increment"></generator>  
+    </id>  
+    
+    <many-to-one name="vehicle" class="model.Vehicle"
+            column="vehi_id" unique="true" not-null="true" lazy="false"  /> 
+            
+   	<property name="groupMapId"  column="group_map_id"></property>
+            
+  </class>  
+            
+ </hibernate-mapping>  

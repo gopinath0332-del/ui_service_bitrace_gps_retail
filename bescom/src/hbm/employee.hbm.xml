@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.Employee" table="emp_details">  
+    <id name="id"  column="emp_id">  
+     <generator class="increment"></generator>  
+    </id>  
+    
+    <property name="employeeCode"  column="emp_code"></property>   
+    <property name="employeeName"  column="emp_name"></property>
+    <property name="date"  column="created_on"></property> 
+    <property name="licenseId" column="license_id"/>
+    <property name="deleted"  column="deleted"></property> 
+    
+  </class>  
+            
+ </hibernate-mapping> 

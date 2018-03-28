@@ -1,0 +1,21 @@
+Other: 
+  ☐ user authentication changes @low 
+  ☐ Auto logout and login with invalid url (http://localhost:8080/app/home) @low 
+
+Header: 
+  ☐ move your account and contact us to user gear icon
+
+Dashboard:
+  ✔ Add filter on counts @done(14/03/2018)
+  ✔ move filter inside button toggle @done(14/03/2018)
+  ☐ Add box-shadow for info windows
+  ✔ remove group info in Infow window @done(14/03/2018)
+  ☐ Add name for icons (veh num)
+  ✔ Status column to color icon @done(14/03/2018)
+  ☐ hyper link in table veh number -> open info window
+  ☐ change side men icon colors - more white
+
+Login: 
+  ✔ small login & password reset  button @done(14/03/2018)
+  ✔ reset-password link alignment @done(14/03/2018)
+  ☐ Add some background image -> more related to navigation

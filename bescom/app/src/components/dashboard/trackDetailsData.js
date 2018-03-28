@@ -1,0 +1,20 @@
+export default {
+  "128": [128, 130, "KA 04 D 1638", "Mahalingam", "7823973082", "C2", "BESCOM KR CIRCLE"],
+  "129": [129, 131, "KA 41 A 8283", "Mahesh", "9844268950", "E3", "BESCOM KR CIRCLE   E6"],
+  "130": [130, 132, "KA 02 AE 7319", "Divakar", "7823973097", "W3", "BESCOM KR CIRCLE   E6"],
+  "131": [131, 133, "KA 40 A 2951", "Manjunath M", "7823973099", "E3", "BESCOM KR CIRCLE   E6"],
+  "132": [132, 134, "KA 04 AA3070", "Rajabakshi", "7823973100", "E3", "BESCOM KR CIRCLE   E6"],
+  "114": [114, 115, "KA 01 AE 2392", "Sanju", "7823973094", "S 11", "BESCOM HSR LAYOUT"],
+  "115": [115, 116, "KA 01 AG 9962", "Girish", "7823973095", "S 11", "BESCOM HSR LAYOUT"],
+  "116": [116, 117, "KA 01 AF 3856", "Girish ii", "7823973098", "S 11", "BESCOM HSR LAYOUT"],
+  "117": [117, 118, "KA 01 AA 7390", "Kirankumar DN", "7823973084", "S 11", "BESCOM HSR LAYOUT"],
+  "118": [118, 119, "KA 01 AE 2391", "Kreethi Raj", "7823973085", "S 13", "BESCOM HSR LAYOUT"],
+  "119": [119, 120, "KA 51 A 1592", "Shiva Rudra", "7823973086", "S 8  1", "BESCOM HSR LAYOUT"],
+  "120": [120, 121, "KA 41 8060", "Somasekar BS", "7823973087", "S 8  2", "BESCOM HSR LAYOUT"],
+  "121": [121, 122, "KA 02 AA7232", "Mohamedsatham", "7823973088", "S 10", "BESCOM HSR LAYOUT"],
+  "122": [122, 123, "KA 05 AC 4084", "Narayanan", "7823973089", "S 10", "BESCOM HSR LAYOUT"],
+  "123": [123, 124, "KA 51 3101", "Sathish", "7823973092", "S 12", "BESCOM HSR LAYOUT"],
+  "124": [124, 125, "KA 03 C 8540", "Nagaraj R", "7823973091", "S 12", "BESCOM HSR LAYOUT"],
+  "125": [125, 126, "KA 51 AA 8351", "Parashiva B", "7823973090", "S 8", "BESCOM HSR LAYOUT"],
+  "127": [127, 129, "KA 02 AB 2265", "Shankarappa YR", "7823973081", "S 10", "BESCOM HSR LAYOUT"]
+}

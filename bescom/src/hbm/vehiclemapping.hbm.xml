@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.VehicleMapping" table="vehicle_map">  
+    <id name="id"  column="id">  
+     <generator class="increment"></generator>  
+    </id>  
+    
+    <many-to-one name="vehicle" class="model.Vehicle"
+    	column="vech_id" unique="true" not-null="true" lazy="false"  />
+    
+    <many-to-one name="employee" class="model.Employee"
+    	column="emp_id" unique="true" not-null="true" lazy="false"  />
+    
+    <property name="date"  column="created_on"></property> 
+    <property name="deleted"  column="deleted"></property> 
+    
+  </class>  
+            
+ </hibernate-mapping> 

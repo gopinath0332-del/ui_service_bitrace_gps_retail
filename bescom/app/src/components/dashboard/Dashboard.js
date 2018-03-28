@@ -1,0 +1,124 @@
+import React, { Component } from "react";
+import { withRouter } from "react-router-dom";
+import { autobind } from 'core-decorators';
+import { connect } from "react-redux";
+
+import { getTrackDetails, getTrackLatLng } from "../../services/dashboardService";
+import AppUtilities from "../../util/appUtil";
+
+import * as actions from "../../actions/actions";
+import MapContainer from "../maps/MapContainer";
+import Summary from "./Summary";
+
+import style from "./dashboard.less";
+
+/**
+ * Dashboard component
+ *
+ * @class Dashboard
+ * @extends {Component}
+ */
+@connect((store) => {
+  return {
+    ...store.dashboard
+  }
+})
+@autobind
+class Dashboard extends Component {
+
+  constructor(args) {
+    super(args);
+    this.continuePoll = true;
+    this.pollInterval = 10000;
+    this.state = {
+      deviceDetails: {},
+      deviceLatLng: [],
+      makerDetails: []
+    };
+  }
+
+
+  componentDidMount() {
+    getTrackDetails().then(({ data }) => {
+      this.setState({
+        deviceDetails: data
+      });
+      this.props.dispatch(actions.setDeviceDetails(data));
+    }).catch(error => {
+      console.error("Error in getting track details :::", error);
+    });
+    this.updateTrackLatLng();
+  }
+
+  componentWillUnmount() {
+    // Terminate poll cycle once component removed.
+    this.continuePoll = false;
+
+    //Uncomment below line if dashboard need to reset to original state
+    // this.props.dispatch(actions.resetDashboard());
+  }
+
+  /**
+ * Method to update Lat and Lang and calculate marker details.
+ * @memberof Dashboard
+ */
+  updateTrackLatLng() {
+    if (this.continuePoll) {
+      getTrackLatLng().then(({ data }) => {
+        this.setState({
+          deviceLatLng: data
+        }, () => {
+          this.setState({
+            makerDetails: AppUtilities.getDeviceDetails(this.state.deviceLatLng, this.state.deviceDetails)
+          });
+        });
+      }).catch(error => {
+        console.error("Error in getting track lat lang details :::", error);
+      });
+
+      // start next poll once update done.
+      setTimeout(() => {
+        this.updateTrackLatLng();
+      }, this.pollInterval);
+    }
+  }
+
+  redirectTrack(data) {
+    this.props.history.push(`/track?id=${data.vehicleId}`);
+  }
+
+  redirectTrace(data) {
+    this.props.history.push(`/trace?id=${data.vehicleId}`);
+  }
+
+  /**
+   * Method to return markers based on filter selected on summary
+   *
+   * @returns [Array of marker objects]
+   * @memberof Dashboard
+   */
+  getMarkers() {
+    return this.props.markerFilter === "all" ?
+      this.state.makerDetails :
+      this.state.makerDetails.filter(item => item.engineStatus === this.props.markerFilter);
+  }
+
+  render() {
+    const baseClass = ["col", "col-md-12", style.dashboard].join(" ");
+    return (
+      <div className={baseClass} ref={c => this.mapDom = c} >
+        <div className="map-container">
+          <MapContainer makerDetails={this.getMarkers()}
+            showButtonOptions={true}
+            onTrack={this.redirectTrack}
+            onTrace={this.redirectTrace} />
+        </div>
+        <Summary makerDetails={this.state.makerDetails}
+          onTrack={this.redirectTrack}
+          onTrace={this.redirectTrace} />
+      </div>
+    )
+  }
+}
+
+export default withRouter(Dashboard);

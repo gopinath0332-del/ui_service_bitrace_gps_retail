@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.DeviceModel" table="device_model">  
+    <id name="id"  column="id">  
+     <generator class="increment"></generator>  
+    </id>  
+    <property name="name"  column="name"></property>
+     
+  </class>  
+            
+ </hibernate-mapping> 

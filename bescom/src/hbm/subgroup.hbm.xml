@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM 
+ "classpath:hbm/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>  
+  <class name="model.SubGroup" table="sub_group1">  
+    <id name="id"  column="id">  
+     <generator class="increment"></generator>  
+    </id>  
+    
+    <many-to-one name="group" class="model.Group"
+    	column="group_id" unique="true" not-null="true" lazy="false"  />
+    <property name="subGroupName"  column="sub_group_name"></property>  
+    <property name="date"  column="created_at"></property>  
+    <property name="deleted"  column="deleted"></property> 
+  </class>  
+ </hibernate-mapping> 
