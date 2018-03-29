@@ -26,7 +26,11 @@ export default class Trace extends Component {
       const baseClass = [style.trace];
       return (
          <div className={baseClass}>
-            <MapContainer ref={c => this.mapContainer = c} />
+            <div className="map-container">
+               <MapContainer ref={c => this.mapContainer = c} />
+            </div>
+            <div className="table-container">
+            </div>
          </div>
       );
    }

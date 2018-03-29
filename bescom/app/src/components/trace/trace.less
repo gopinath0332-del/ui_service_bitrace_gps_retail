@@ -1,3 +1,12 @@
-:local(.trace){
-   width: 100%;
+@tableHeight: 30vh;
+:local(.trace) {
+  width: 100%;
+  .map-container {
+    height: calc(~"100% - " @tableHeight);
+    width: 100%;
+  }
+  .table-container {
+    height: @tableHeight;
+    width: 100%;
+  }
 }
