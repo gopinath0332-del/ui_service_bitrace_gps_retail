@@ -3,6 +3,7 @@ import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
 import queryString from "query-string";
 import { SelectField, MenuItem } from 'material-ui';
+import ReactSpeedometer from "react-d3-speedometer";
 
 import style from "./track.less";
 import * as actions from "../../actions/actions";
@@ -174,6 +175,21 @@ export default class Track extends Component {
                onMarkerCreated={this.onMarkerCreated}
                mapConfig={this.getMapConfig()} />
          </div>
+         {
+            Object.keys(this.state.deviceData).length &&
+            <div className="speedGauge">
+               <ReactSpeedometer maxValue={150}
+                  startColor="yellow"
+                  endColor="red"
+                  height={200}
+                  textColor="black"
+                  needleTransitionDuration={4000}
+                  needleTransition="easeElastic"
+                  value={parseInt(this.state.deviceData.speed)}
+                  valueFormat="d"
+               />
+            </div>
+         }
       </div>)
    }
 }
