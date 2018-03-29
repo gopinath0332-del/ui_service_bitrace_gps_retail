@@ -171,14 +171,10 @@ export default class Track extends Component {
             }
          </div>
          <div className="map-container">
-            {
-               Object.keys(this.state.deviceData).length > 0 ?
-                  <MapContainer ref={c => this.mapContainer = c}
-                     makerDetails={[this.state.deviceData]}
-                     onMarkerCreated={this.onMarkerCreated}
-                     mapConfig={this.getMapConfig()} /> :
-                  <Loader />
-            }
+            <MapContainer ref={c => this.mapContainer = c}
+               makerDetails={[this.state.deviceData]}
+               onMarkerCreated={this.onMarkerCreated}
+               mapConfig={this.getMapConfig()} />
          </div>
          {
             Object.keys(this.state.deviceData).length &&
