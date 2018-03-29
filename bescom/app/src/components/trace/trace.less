@@ -1,15 +1,31 @@
 @tableHeight: 30vh;
+@toggleHeight: 1.5rem;
 :local(.trace) {
   width: 100%;
   .map-container {
     height: calc(~"100% - " @tableHeight);
     width: 100%;
   }
+  .map-container.toggle {
+    height: calc(~"100% - " @toggleHeight);
+  }
   .table-container {
     height: @tableHeight;
     width: 100%;
     .table-context-bar {
       min-height: 0.3rem !important;
+    }
+    .down-icon {
+      padding: 5px 1rem 0 1rem;
+      cursor: pointer;
+    }
+  }
+  .hitory-toggler {
+    height: @toggleHeight;
+    border-top: 1px solid #cccccc;
+    cursor: pointer;
+    .up-icon {
+      padding: 5px 1rem 0 1rem;
     }
   }
 }
