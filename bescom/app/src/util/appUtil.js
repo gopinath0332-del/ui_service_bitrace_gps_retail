@@ -42,6 +42,13 @@ export default class AppUtilites {
   }
 
   /**
+   * Method to get app url for rest service
+   */
+  static getAppUrl(){
+    return ".";
+  }
+
+  /**
    * Method to get device details with give device data and lat lang 
    * 
    * @static
