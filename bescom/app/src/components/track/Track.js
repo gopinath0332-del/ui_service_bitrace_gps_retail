@@ -10,6 +10,7 @@ import * as actions from "../../actions/actions";
 import * as dashboardService from "../../services/dashboardService";
 import * as trackService from "../../services/trackService";
 import AppUtil from "../../util/appUtil";
+import Loader from "../view/Loader"
 
 import MapContainer from "../maps/MapContainer";
 
@@ -72,7 +73,7 @@ export default class Track extends Component {
    getVehicleLatLng(id = this.state.currentDevice) {
       trackService.getVehicleLatLngById(id).then(({ data }) => {
          const [deviceData = {}] = AppUtil.getDeviceDetails(data, this.props.deviceDetails);
-         this.setState({ deviceData },()=>{
+         this.setState({ deviceData }, () => {
             !this.hasPollStarted && this.getLiveLatLng();
             this.hasPollStarted = true;
          });
@@ -91,7 +92,7 @@ export default class Track extends Component {
       if (this.continuePoll) {
          trackService.getVehicleLiveLatLng(this.state.currentDevice, this.state.deviceData.timeString).then(({ data }) => {
             const [deviceData = {}] = AppUtil.getDeviceDetails(data, this.props.deviceDetails);
-            this.setState({deviceData});
+            this.setState({ deviceData });
          }).catch(error => {
             console.error("Error in live locations:::", error);
          });
@@ -132,23 +133,23 @@ export default class Track extends Component {
          console.error("Error in getVechicleById: ", error);
       });
    }
-   getMapConfig(){
-      let config ={
+   getMapConfig() {
+      let config = {
          zoom: 17
       };
-      if(Object.keys(this.state.deviceData).length){
+      if (Object.keys(this.state.deviceData).length) {
          config = {
             ...config,
-            center : {
-               lat : parseFloat(this.state.deviceData.lat),
-               lng : parseFloat(this.state.deviceData.lng)
-             }
+            center: {
+               lat: parseFloat(this.state.deviceData.lat),
+               lng: parseFloat(this.state.deviceData.lng)
+            }
          };
       }
       return config;
    }
 
-   onMarkerCreated(marker){
+   onMarkerCreated(marker) {
       this.currentMarker = marker;
    }
 
@@ -170,10 +171,14 @@ export default class Track extends Component {
             }
          </div>
          <div className="map-container">
-            <MapContainer ref={c => this.mapContainer = c}
-               makerDetails={[this.state.deviceData]}
-               onMarkerCreated={this.onMarkerCreated}
-               mapConfig={this.getMapConfig()} />
+            {
+               Object.keys(this.state.deviceData).length > 0 ?
+                  <MapContainer ref={c => this.mapContainer = c}
+                     makerDetails={[this.state.deviceData]}
+                     onMarkerCreated={this.onMarkerCreated}
+                     mapConfig={this.getMapConfig()} /> :
+                  <Loader />
+            }
          </div>
          {
             Object.keys(this.state.deviceData).length &&

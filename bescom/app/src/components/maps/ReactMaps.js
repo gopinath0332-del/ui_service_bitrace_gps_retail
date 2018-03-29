@@ -1,6 +1,8 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 
+import Loader from "../view/Loader";
+
 /**
  * Class to create google maps.
  * 
@@ -113,8 +115,8 @@ export default class Maps extends Component {
   render() {
     return (
       <div className="map-node" ref={c => this.node = c}>
-        Loading map...
-                {this.state.isMapLoaded && this.renderChildren()}
+        <Loader/>
+        {this.state.isMapLoaded && this.renderChildren()}
       </div>
     )
   }
