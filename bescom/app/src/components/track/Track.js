@@ -243,16 +243,16 @@ export default class Track extends Component {
          this.getLiveLatLng();
          return;
       }
-      var p = this.polyline.GetPointAtDistance(d);
+      let p = this.polyline.GetPointAtDistance(d);
       map.panTo(p);
-      var lastPosn = markerObj.getPosition();
+      let lastPosn = markerObj.getPosition();
       markerObj.setPosition(p);
-      var heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
+      let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
       /* icon.rotation = heading;
       markerObj.setIcon(icon); */
       this.updatePoly(d);
 
-      this.timerHandle = setTimeout(function () { animate((d + step), markerObj, vehicleId, map); }, 100);
+      this.timerHandle = setTimeout(function () { this.animate((d + this.step), markerObj, vehicleId, map); }, 100);
    }
 
    updatePoly(d) {
@@ -281,14 +281,14 @@ export default class Track extends Component {
     * @param {*} p2Lng 
     */
    getDistance(p1Lat, p1Lng, p2Lat, p2Lng) {
-      var R = 6378137; // Earth’s mean radius in meter
-      var dLat = rad(p2Lat - p1Lat);
-      var dLong = rad(p2Lng - p1Lng);
-      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      let R = 6378137; // Earth’s mean radius in meter
+      let dLat = rad(p2Lat - p1Lat);
+      let dLong = rad(p2Lng - p1Lng);
+      let a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
          Math.cos(rad(p1Lat)) * Math.cos(rad(p2Lat)) *
          Math.sin(dLong / 2) * Math.sin(dLong / 2);
-      var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      var d = R * c;
+      let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      let d = R * c;
       return d; // returns the distance in meter
    }
 
