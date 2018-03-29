@@ -37,6 +37,11 @@ export default class Marker extends Component {
       });
     }
     this.props.onMarkerCreated && this.props.onMarkerCreated(this.marker);
+
+    // custom marker data
+    this.marker.id = item.deviceId;
+    this.marker.tempLat = position.lat;
+    this.marker.tempLang = position.lng;
   }
 
   componentDidMount() {

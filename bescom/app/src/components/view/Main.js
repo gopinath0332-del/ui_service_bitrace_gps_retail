@@ -5,6 +5,7 @@ import Dashboard from "../dashboard/Dashboard";
 import PageNotFound from "../view/PageNotFound";
 import Track from "../track/Track";
 import SibeBar from "../view/sidebar/Sidebar";
+import "../../util/mapExtension";
 
 const Main = () => (
   <div className="main-content">
