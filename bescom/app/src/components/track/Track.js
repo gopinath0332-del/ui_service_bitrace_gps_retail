@@ -38,6 +38,7 @@ export default class Track extends Component {
          vehicles: [],
          deviceData: {}
       };
+      this.currentMarker = null;
    }
    componentWillMount() {
       this.initTrack();
@@ -145,6 +146,11 @@ export default class Track extends Component {
       }
       return config;
    }
+
+   onMarkerCreated(marker){
+      this.currentMarker = marker;
+   }
+
    render() {
       return (<div className={style.track}>
          <div className="track-bar">
@@ -163,7 +169,10 @@ export default class Track extends Component {
             }
          </div>
          <div className="map-container">
-            <MapContainer makerDetails={[this.state.deviceData]} mapConfig={this.getMapConfig()} />
+            <MapContainer ref={c => this.mapContainer = c}
+               makerDetails={[this.state.deviceData]}
+               onMarkerCreated={this.onMarkerCreated}
+               mapConfig={this.getMapConfig()} />
          </div>
       </div>)
    }

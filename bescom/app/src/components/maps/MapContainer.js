@@ -29,7 +29,8 @@ class MapContainer extends Component {
       selectedPlace: {},
       makerDetails: [],
       showMore: false
-    }
+    };
+    this.gMap = null;
   }
   componentDidMount() {
     this.setState({
@@ -91,14 +92,22 @@ class MapContainer extends Component {
     this.props.onTrace && this.props.onTrace(data);
   }
 
-  render() {
-    const position = {
-      ...this.state.position
-    };
+  onMarkerCreated(marker) {
+    this.props.onMarkerCreated && this.props.onMarkerCreated(marker);
+  }
 
+  onMapCreated(map) {
+    this.gMap = map;
+  }
+
+  getMap() {
+    return this.gMap;
+  }
+
+  render() {
     return (
       <div className={style.mapContainer}>
-        <ReactMap {...this.props}>
+        <ReactMap {...this.props} onMapCreated={this.onMapCreated}>
           {
             this.props.makerDetails.map(item => {
               const position = {
@@ -107,6 +116,7 @@ class MapContainer extends Component {
               };
               return <MapMarker position={position}
                 item={item}
+                onMarkerCreated={this.onMarkerCreated}
                 key={item.deviceId}
                 title={item.vehicleNumber}
                 onClick={this.onMarkerClick} />
@@ -137,4 +147,4 @@ MapContainer.defaultProps = {
 };
 
 
-export default withRouter(MapContainer);
+export default MapContainer;

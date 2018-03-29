@@ -34,8 +34,9 @@ export default class Marker extends Component {
     if (onClick) {
       this.marker.addListener("click", (e) => {
         onClick(this.props, this.marker, e);
-      })
+      });
     }
+    this.props.onMarkerCreated && this.props.onMarkerCreated(this.marker);
   }
 
   componentDidMount() {

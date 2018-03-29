@@ -51,7 +51,8 @@ export default class Maps extends Component {
         this.setState({
           isMapLoaded: true
         });
-      })
+        this.props.onMapCreated(this.map);
+      });
     } catch (e) {
       console.error("error in loading map ", e);
     }
