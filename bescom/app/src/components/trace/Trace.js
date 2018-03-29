@@ -14,6 +14,8 @@ import Table from "../table/Table";
 import * as trackService from "../../services/trackService";
 import * as traceService from "../../services/traceServices";
 
+import dummyData from "./getTraceDetailsForVehicle";
+
 
 @connect((store) => {
    return {
@@ -22,8 +24,8 @@ import * as traceService from "../../services/traceServices";
 })
 @autobind
 export default class Trace extends Component {
-   defaultStartDate = `${moment().format("YYYY/MM/DD")} 00:00:00`;
-   defaultEndDate = `${moment().format("YYYY/MM/DD")} 23:30:00`;
+   defaultStartDate = moment().format("YYYY/MM/DD") + " 00:00:00";
+   defaultEndDate = moment().format("YYYY/MM/DD") + " 23:30:00";
    constructor(args) {
       super(args);
       const currentVehicle = queryString.parse(this.props.location.search);
@@ -43,8 +45,9 @@ export default class Trace extends Component {
    getTraceHistory(vehicleId = this.state.currentVehicle) {
       traceService.getTraceHistory(vehicleId, this.defaultStartDate, this.defaultEndDate)
          .then(({ data }) => {
+            //TODO: change original data once avaialble 
             this.setState({
-               traceHistory: data
+               traceHistory: dummyData
             });
          })
          .catch(error => {
