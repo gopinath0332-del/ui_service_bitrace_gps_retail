@@ -46,6 +46,7 @@ export default class AppUtilites {
    */
   static getAppUrl(){
     return ".";
+    // return "http://bescom.bitracetech.com:7887/bescom";
   }
 
   /**

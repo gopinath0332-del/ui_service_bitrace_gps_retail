@@ -12,4 +12,4 @@ export const getTrackDetails = () => axios.get(`${AppUtil.getAppUrl()}/getTrackD
  * Api to get track Lat and Lang
  * @returns {AxiosPromise<any>}
  */
-export const getTrackLatLng = () => axios.get(`${AppUtil.getAppUrl()}//getTrackList1LatLong`);
+export const getTrackLatLng = () => axios.get(`${AppUtil.getAppUrl()}/getTrackList1LatLong`);
