@@ -101,7 +101,7 @@ export default class Summary extends Component {
         id: "vehicleNumber",
         desc: false
       }]
-    }
+    };
   }
 
   filterMarker(status) {

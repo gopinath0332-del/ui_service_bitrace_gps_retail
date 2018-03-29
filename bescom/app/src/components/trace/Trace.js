@@ -6,6 +6,7 @@ import queryString from "query-string";
 import style from "./trace.less";
 
 import MapContainer from "../maps/MapContainer";
+import Table from "../table/Table";
 
 
 @connect((store) => {
@@ -22,6 +23,28 @@ export default class Trace extends Component {
          currentVehicle: Object.keys(currentDevice).length ? parseInt(currentDevice.id, 10) : null,
       };
    }
+   getTableProps() {
+      return {
+         data: [],
+         columns: [{
+            Header: "Start Time",
+            accessor: "startTime"
+         },{
+            Header: "Start Location",
+            accessor: "startLocation"
+         },{
+            Header: "End Location",
+            accessor: "endLocation"
+         },{
+            Header: "End Time",
+            accessor: "endTime"
+         }],
+         defaultSorted: [{
+            id: "startTime",
+            desc: false
+          }]
+      };
+   }
    render() {
       const baseClass = [style.trace];
       return (
@@ -30,6 +53,7 @@ export default class Trace extends Component {
                <MapContainer ref={c => this.mapContainer = c} />
             </div>
             <div className="table-container">
+               <Table {...this.getTableProps()} />
             </div>
          </div>
       );
