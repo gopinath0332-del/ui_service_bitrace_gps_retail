@@ -4,6 +4,7 @@ import { connect } from "react-redux";
 import queryString from "query-string";
 import classNames from "classnames";
 import { SelectField, MenuItem } from 'material-ui';
+import moment from "moment";
 
 import style from "./trace.less";
 
@@ -11,6 +12,7 @@ import MapContainer from "../maps/MapContainer";
 import Table from "../table/Table";
 
 import * as trackService from "../../services/trackService";
+import * as traceService from "../../services/traceServices";
 
 
 @connect((store) => {
@@ -20,27 +22,45 @@ import * as trackService from "../../services/trackService";
 })
 @autobind
 export default class Trace extends Component {
+   defaultStartDate = `${moment().format("YYYY/MM/DD")} 00:00:00`;
+   defaultEndDate = `${moment().format("YYYY/MM/DD")} 23:30:00`;
    constructor(args) {
       super(args);
-      const currentDevice = queryString.parse(this.props.location.search);
+      const currentVehicle = queryString.parse(this.props.location.search);
       this.state = {
-         currentVehicle: Object.keys(currentDevice).length ? parseInt(currentDevice.id, 10) : null,
+         currentVehicle: Object.keys(currentVehicle).length ? parseInt(currentVehicle.id, 10) : null,
          showTable: false,
-         vehicles: []
+         vehicles: [],
+         traceHistory: []
       };
+      console.log("defaultStartTime::::", this.defaultStartDate)
    }
 
    componentWillMount() {
       this.initTrace();
    }
 
+   getTraceHistory(vehicleId = this.state.currentVehicle) {
+      traceService.getTraceHistory(vehicleId, this.defaultStartDate, this.defaultEndDate)
+         .then(({ data }) => {
+            this.setState({
+               traceHistory: data
+            });
+         })
+         .catch(error => {
+            console.error("Error in getting trace history:::", error);
+         });
+   }
+
    initTrace() {
       try {
-         trackService.getVehicles().then(({ data }) => {
-            this.setState({ vehicles: data });
-         }).catch(error => {
-            console.error("Error in getting vehicles::", error);
-         });
+         trackService.getVehicles()
+            .then(({ data }) => {
+               this.setState({ vehicles: data });
+            }).catch(error => {
+               console.error("Error in getting vehicles::", error);
+            });
+         this.state.currentVehicle && this.getTraceHistory();
       } catch (error) {
          console.error("Error in creating trace::::", error);
       }
@@ -77,7 +97,8 @@ export default class Trace extends Component {
       this.setState({
          currentVehicle: value
       });
-      this.props.history.push("/trace");
+      this.getTraceHistory(value);
+      // this.props.history.push("/trace");
    }
 
    render() {
