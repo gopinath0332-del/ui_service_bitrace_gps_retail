@@ -31,6 +31,7 @@ export default class Maps extends Component {
       currentLocation: {
         ...this.config.center
       },
+      zoom: this.config.zoom,
       isMapLoaded: false
     };
   }
@@ -40,6 +41,7 @@ export default class Maps extends Component {
       const { maps } = google;
       //default map config
       const mapConfig = {
+        zoom: this.state.zoom,
         ...this.config,
         ...this.props.mapConfig
       };
@@ -64,25 +66,47 @@ export default class Maps extends Component {
         map: this.map,
         google: google,
         mapCenter: this.state.currentLocation
-      })
-    })
+      });
+    });
   }
 
   componentDidMount() {
     this.loadMap();
   }
 
+  componentWillReceiveProps(nextProps){
+    if(nextProps.mapConfig){
+      if ((nextProps.mapConfig.center && (nextProps.mapConfig.center.lat != this.state.currentLocation.lat || nextProps.mapConfig.center.lng != this.state.currentLocation.lng))){
+        // update map center
+        this.map.setCenter(new google.maps.LatLng(nextProps.mapConfig.center.lat, nextProps.mapConfig.center.lng));
+        this.setState({
+          currentLocation: {
+            ...nextProps.mapConfig.center
+          }
+        });
+      }
+
+      //update map zoom 
+      if (nextProps.mapConfig.zoom != this.state.zoom) {
+        this.map.setZoom(nextProps.mapConfig.zoom);
+        this.setState({
+          zoom: nextProps.mapConfig.zoom
+        });
+      }
+    }
+  }
+
   componentDidUpdate(prevProps, prevState) {
-    if (prevProps.mapConfig) {
+   /*  if (prevProps.mapConfig) {
       //update map center
       if ((prevProps.mapConfig.center && (prevProps.mapConfig.center.lat != this.props.mapConfig.center.lat || prevProps.mapConfig.center.lng != this.props.mapConfig.center.lng))) {
+        console.log("update centr");
         this.map.setCenter(new google.maps.LatLng(this.props.mapConfig.center.lat, this.props.mapConfig.center.lng));
       }
-      //update map zoom 
       if (prevProps.mapConfig.zoom != this.props.mapConfig.zoom) {
         this.map.setZoom(this.props.mapConfig.zoom);
       }
-    }
+     }*/
   }
 
   render() {
