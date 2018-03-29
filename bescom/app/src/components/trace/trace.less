@@ -2,6 +2,20 @@
 @toggleHeight: 1.5rem;
 :local(.trace) {
   width: 100%;
+  .trace-bar {
+    height: auto;
+    position: absolute;
+    z-index: 111;
+    background-color: white;
+    box-shadow: 2px 2px 2px 2px #ccc;
+    right: 1vw;
+    padding: 5px 5px 0px 5px;
+    border-radius: 2px;
+    margin-top: 2.5rem;
+    .vehicle-list {
+      width: 10.5rem !important;
+    }
+  }
   .map-container {
     height: calc(~"100% - " @tableHeight);
     width: 100%;
