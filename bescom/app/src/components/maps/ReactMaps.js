@@ -12,11 +12,11 @@ import { autobind } from 'core-decorators';
 export default class Maps extends Component {
   map = null;
   config = {
-    center : {
-      lat : 12.972442,
-      lng : 77.580643
+    center: {
+      lat: 12.972442,
+      lng: 77.580643
     },
-    zoom : 12,
+    zoom: 12,
     mapTypeId: google.maps.MapTypeId.ROADMAP,
     mapTypeControl: true,
     mapTypeControlOptions: {
@@ -73,7 +73,16 @@ export default class Maps extends Component {
   }
 
   componentDidUpdate(prevProps, prevState) {
-    // this.loadMap();
+    if (prevProps.mapConfig) {
+      //update map center
+      if ((prevProps.mapConfig.center && (prevProps.mapConfig.center.lat != this.props.mapConfig.center.lat || prevProps.mapConfig.center.lng != this.props.mapConfig.center.lng))) {
+        this.map.setCenter(new google.maps.LatLng(this.props.mapConfig.center.lat, this.props.mapConfig.center.lng));
+      }
+      //update map zoom 
+      if (prevProps.mapConfig.zoom != this.props.mapConfig.zoom) {
+        this.map.setZoom(this.props.mapConfig.zoom);
+      }
+    }
   }
 
   render() {

@@ -130,6 +130,21 @@ export default class Track extends Component {
          console.error("Error in getVechicleById: ", error);
       });
    }
+   getMapConfig(){
+      let config ={
+         zoom: 17
+      };
+      if(Object.keys(this.state.deviceData).length){
+         config = {
+            ...config,
+            center : {
+               lat : parseFloat(this.state.deviceData.lat),
+               lng : parseFloat(this.state.deviceData.lng)
+             }
+         };
+      }
+      return config;
+   }
    render() {
       return (<div className={style.track}>
          <div className="track-bar">
@@ -148,7 +163,7 @@ export default class Track extends Component {
             }
          </div>
          <div className="map-container">
-            <MapContainer makerDetails={[this.state.deviceData]} />
+            <MapContainer makerDetails={[this.state.deviceData]} mapConfig={this.getMapConfig()} />
          </div>
       </div>)
    }
