@@ -95,6 +95,7 @@
     "process": true,
     "module": true,
     "define": true,
+    "rad": true,
     "_": true,
     "Promise": true,
     "setTimeout": true,

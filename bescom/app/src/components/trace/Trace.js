@@ -118,13 +118,37 @@ export default class Trace extends Component {
             }]
           });
 
-
+          let date = new Date(sTimeStamp).toLocaleDateString();
+          let date1 = sTimeStamp;
+          const polyMarkers = [];
           const parts = responseData.map((item, index) => {
             const [id, lat, lng, timeStamp] = item;
-
-
-
-
+            let markerObj = { lat, lng };
+            if (date != new Date(timeStamp).toLocaleDateString()) {
+              markerObj.icon = "calendar.png";
+              date = new Date(timeStamp)
+                .toLocaleDateString();
+              date1 = timeStamp;
+              polyMarkers.push(markerObj);
+            } else {
+              let dateString = new Date(timeStamp);
+              let dateString1 = new Date(date1);
+              let minutes = (dateString.getTime() - dateString1
+                .getTime())
+                / (1000 * 60);
+              let hours = (dateString.getTime() - dateString1
+                .getTime())
+                / (1000 * 60 * 60);
+              //TODO: condition need to be further enhanced.
+              if (Math.floor(hours) > 0) {
+                markerObj.icon = "stop.png";
+                polyMarkers.push(markerObj);
+              } else if (Math.floor(minutes) > 0) {
+                markerObj.icon = "stop.png";
+                polyMarkers.push(markerObj);
+              }
+              date1 = timeStamp;
+            }
             return {
               lat: parseFloat(lat),
               lng: parseFloat(lng)
@@ -145,6 +169,9 @@ export default class Trace extends Component {
           this.poly2Obj = new google.maps.Polyline({
             path: [],
             strokeWeight: 0
+          });
+          polyMarkers.length > 0 && this.setState({
+            markers: this.state.markers.concat(polyMarkers)
           });
         }
       });
@@ -232,7 +259,7 @@ export default class Trace extends Component {
    */
   getMapConfig() {
     let config = {
-      zoom: 17
+      zoom: 15
     };
     if (Object.keys(this.state.markers).length) {
       const [startMarker] = this.state.markers;
