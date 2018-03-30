@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
 import queryString from "query-string";
@@ -38,6 +38,22 @@ export default class Trace extends Component {
 
   poly2Obj = null;
 
+  eol = null;
+
+  step = 10;
+
+  tick = 100;
+
+  stepnum = 10;
+
+  lastStep = 0;
+
+  lastVertex = 1;
+
+  speed = "";
+
+  markerObj = new google.maps.Marker();
+
   constructor(args) {
     super(args);
     const currentVehicle = queryString.parse(this.props.location.search);
@@ -47,7 +63,8 @@ export default class Trace extends Component {
       vehicles: [],
       markers: [],
       deviceData: {},
-      traceHistory: []
+      traceHistory: [],
+      isPlaying: false
     };
   }
 
@@ -79,6 +96,7 @@ export default class Trace extends Component {
   getTraceHistory(vehicleId = this.state.currentVehicle) {
     traceService.getTraceHistory(vehicleId, this.defaultStartDate, this.defaultEndDate)
       .then(({ data }) => {
+        console.log("response from server::", data);
         //TODO: change original data once avaialble 
         this.setState({
           traceHistory: dummyData
@@ -316,6 +334,27 @@ export default class Trace extends Component {
     return config;
   }
 
+  playTrace() {
+    this.setState({
+      isPlaying: !this.state.isPlaying
+    });
+    this.startAnimation();
+  }
+
+  startAnimation() {
+    const map = this.mapContainer.getMap();
+    this.eol = this.polylineObj.Distance();
+    map.setCenter(this.polylineObj.getPath().getAt(0));
+    this.markerObj.setPosition(this.polylineObj.getPath().getAt(0));
+    this.markerObj.setIcon(AppUtil.getTraceVehicleIcon());
+    this.markerObj.setMap(map);
+
+    this.poly2Obj = new google.maps.Polyline({
+      path: [this.polylineObj.getPath().getAt(0)],
+      strokeWeight: 0
+    });
+  }
+
   render() {
     const baseClass = [style.trace].join(" ");
     const mapContainer = ["map-container", classNames({ "toggle": this.state.showTable == false })].join(" ");
@@ -327,16 +366,27 @@ export default class Trace extends Component {
         <div className="trace-bar">
           {
             this.state.vehicles.length > 0 &&
-            <SelectField hintText="Select a vehicle"
-              className="vehicle-list"
-              floatingLabelFixed
-              value={this.state.currentVehicle}
-              maxHeight={200}
-              onChange={this.handleVehicleChange}>
-              {
-                this.state.vehicles.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
+            <Fragment>
+              <SelectField hintText="Select a vehicle"
+                className="vehicle-list"
+                floatingLabelFixed
+                value={this.state.currentVehicle}
+                maxHeight={200}
+                onChange={this.handleVehicleChange}>
+                {
+                  this.state.vehicles.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
+                }
+              </SelectField>
+              {this.state.currentVehicle &&
+                <i className={
+                  classNames("fa menu-icon", {
+                    "fa-play-circle": !this.state.isPlaying,
+                    "fa-pause-circle": this.state.isPlaying
+                  })
+                } onClick={this.playTrace} />
               }
-            </SelectField>
+              <i className="fa fa-filter menu-icon" />
+            </Fragment>
           }
         </div>
         <div className={mapContainer}>

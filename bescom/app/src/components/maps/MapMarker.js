@@ -42,6 +42,7 @@ export default class Marker extends Component {
     this.marker.id = item.deviceId;
     this.marker.tempLat = position.lat;
     this.marker.tempLang = position.lng;
+    this.marker.item = {...item};
   }
 
   componentDidMount() {

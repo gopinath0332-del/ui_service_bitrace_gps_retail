@@ -164,7 +164,6 @@ export default class Track extends Component {
 
    onMarkerCreated(marker) {
       this.currentMarker = marker;
-      console.log("marker created::");
    }
 
    /**
