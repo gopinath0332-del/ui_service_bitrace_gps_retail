@@ -1,12 +1,15 @@
 import React, {Component} from 'react';
 import {Switch, Route, Redirect} from 'react-router-dom';
+import asyncComponent from "./AsyncComponent";
 
-import Dashboard from "../dashboard/Dashboard";
-import PageNotFound from "../view/PageNotFound";
-import Track from "../track/Track";
-import Trace from "../trace/Trace";
-import SibeBar from "../view/sidebar/Sidebar";
 import "../../util/mapExtension";
+
+const Dashboard = asyncComponent(()=>import("../dashboard/Dashboard"));
+const PageNotFound = asyncComponent(()=>import("../view/PageNotFound"));
+const Track = asyncComponent(()=>import("../track/Track"));
+const Trace = asyncComponent(()=>import("../trace/Trace"));
+const SibeBar = asyncComponent(()=>import("../view/sidebar/Sidebar"));
+
 
 const Main = () => (
   <div className="main-content">

@@ -10,6 +10,9 @@ module.exports = {
     login: "./src/components/login/Login.js",
     app: "./src/index.js"
   },
+  output:{
+    publicPath: "./resources/resources/dist/"
+  },
   plugins: [
     new CleanWebpackPlugin(['dist'])
   ],
