@@ -173,6 +173,7 @@ export default class Trace extends Component {
           polyMarkers.length > 0 && this.setState({
             markers: this.state.markers.concat(polyMarkers)
           });
+          this.showStepPolyLine(responseData);
         }
       });
     } catch (error) {
@@ -180,6 +181,47 @@ export default class Trace extends Component {
     }
   }
 
+  /**
+   * Method to render directions flows.
+   * 
+   * @param {any} responseData 
+   * @memberof Trace
+   */
+  showStepPolyLine(responseData) {
+    const [sId, sLat, sLng, sTimeStamp] = responseData;
+    let startLatLng = new google.maps.LatLng(
+      parseFloat(sLat),
+      parseFloat(sLng));
+    let directionMarkers = responseData.map((item, index) => {
+      const [id, lat, lng, timeStamp] = item;
+      if (index == 0) {
+        return undefined;
+      }
+      let last = new google.maps.LatLng(
+        parseFloat(lat),
+        parseFloat(lng));
+      let dir = ((Math.atan2(last.lng() - startLatLng.lng(), last
+        .lat()
+        - startLatLng.lat()) * 180) / Math.PI) + 360;
+      let ico = ((dir - (dir % 3)) % 120);
+      if (index % 15 == 0) {
+        return {
+          lat,
+          lng,
+          gIcon: new google.maps.MarkerImage(
+            'http://maps.google.com/mapfiles/dir_'
+            + ico + '.png',
+            new google.maps.Size(24, 24),
+            new google.maps.Point(0, 0),
+            new google.maps.Point(12, 12))
+        }
+      }
+      startLatLng = last;
+    }).filter(Boolean);
+    directionMarkers.length > 0 && this.setState({
+      markers: this.state.markers.concat(directionMarkers)
+    });
+  }
   /**
    * method to start trace view
    * 

@@ -28,7 +28,7 @@ export default class Marker extends Component {
       map: map,
       position: position,
       title,
-      icon: item.icon && `resources/resources/images/${item.icon}`
+      icon: item.icon ? `resources/resources/images/${item.icon}` : item.gIcon
     };
     this.marker = new google.maps.Marker(config);
     if (onClick) {
