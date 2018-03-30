@@ -37,7 +37,7 @@ export default class Trace extends Component {
   polylineObj = null;
 
   poly2Obj = null;
-  
+
   constructor(args) {
     super(args);
     const currentVehicle = queryString.parse(this.props.location.search);
@@ -118,8 +118,13 @@ export default class Trace extends Component {
             }]
           });
 
+
           const parts = responseData.map((item, index) => {
             const [id, lat, lng, timeStamp] = item;
+
+
+
+
             return {
               lat: parseFloat(lat),
               lng: parseFloat(lng)
@@ -245,6 +250,9 @@ export default class Trace extends Component {
   render() {
     const baseClass = [style.trace].join(" ");
     const mapContainer = ["map-container", classNames({ "toggle": this.state.showTable == false })].join(" ");
+    const currentVehicle = this.state.vehicles.find(item => item.id == this.state.currentVehicle);
+    const currentFromDate = this.defaultStartDate;
+    const currentToDate = this.defaultEndDate;
     return (
       <div className={baseClass}>
         <div className="trace-bar">
@@ -270,13 +278,20 @@ export default class Trace extends Component {
         </div>
         {this.state.showTable ?
           <div className="table-container">
-            <i className="fa fa-arrow-down down-icon" onClick={this.toggleBar} />
+            <i className="fa fa-arrow-down down-icon" onClick={this.toggleBar} >
+            </i>
+            <span>History for <b>{currentVehicle.vehicleNumber}</b> from {currentFromDate} to {currentToDate}</span>
             <Table {...this.getTableProps()} />
           </div> :
           <div className="hitory-toggler" onClick={this.toggleBar}>
             <i className="fa fa-arrow-up up-icon" />
-            -----
-               </div>
+            {
+              currentVehicle ?
+                <span>History for <b>{currentVehicle.vehicleNumber}</b> from {currentFromDate} to {currentToDate}</span>
+                :
+                <span>-----</span>
+            }
+          </div>
         }
       </div>
     );
