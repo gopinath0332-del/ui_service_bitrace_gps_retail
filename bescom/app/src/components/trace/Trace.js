@@ -25,11 +25,19 @@ import dummyData from "./getTraceDetailsForVehicle";
 })
 @autobind
 export default class Trace extends Component {
-  
+
   defaultStartDate = moment().format("YYYY/MM/DD") + " 00:00:00";
-  
+
   defaultEndDate = moment().format("YYYY/MM/DD") + " 23:30:00";
 
+  tempParts = [];
+
+  endLocation = {};
+
+  polylineObj = null;
+
+  poly2Obj = null;
+  
   constructor(args) {
     super(args);
     const currentVehicle = queryString.parse(this.props.location.search);
@@ -47,13 +55,13 @@ export default class Trace extends Component {
     this.initTrace();
   }
 
-/**
- * Method to get all vehicles
- * 
- * @param {any} [id=this.state.currentDevice] 
- * @memberof Trace
- */
-getVehicleLatLng(id = this.state.currentDevice) {
+  /**
+   * Method to get all vehicles
+   * 
+   * @param {any} [id=this.state.currentDevice] 
+   * @memberof Trace
+   */
+  getVehicleLatLng(id = this.state.currentDevice) {
     trackService.getVehicleLatLngById(id).then(({ data }) => {
       const [deviceData = {}] = AppUtil.getDeviceDetails(data, this.props.deviceDetails);
       this.setState({ deviceData });
@@ -90,25 +98,48 @@ getVehicleLatLng(id = this.state.currentDevice) {
    */
   renderTraceRoute(multipleDeviceResponse) {
     try {
-      console.log("props:::", this.props);
+      const map = this.mapContainer.getMap();
       multipleDeviceResponse.forEach(responseData => {
         if (responseData.length) {
-          console.log("responseData12312:::", responseData);
           const start = 0;
           const end = responseData.length - 1;
           const [startMarker] = responseData;
-          const [vehicleId, sLat, sLng, ...sObj] = startMarker;
-          const [eVehicleId, eLat, eLng, ...eObj] = responseData[end];
+          const [vehicleId, sLat, sLng, sTimeStamp, ...sObj] = startMarker;
+          const [eVehicleId, eLat, eLng, eTimeStand, ...eObj] = responseData[end];
           this.setState({
             markers: [{
               lat: sLat,
               lng: sLng,
               icon: "startflag.png"
-            },{
+            }, {
               lat: eLat,
               lng: eLng,
               icon: "endflag.png"
             }]
+          });
+
+          const parts = responseData.map((item, index) => {
+            const [id, lat, lng, timeStamp] = item;
+            return {
+              lat: parseFloat(lat),
+              lng: parseFloat(lng)
+            };
+          });
+          this.tempParts = parts;
+          this.endLocation = {
+            latlng: new google.maps.LatLng(parseFloat(eLat), parseFloat(eLng))
+          };
+          this.polylineObj = new google.maps.Polyline({
+            path: parts,
+            geodesic: true,
+            strokeColor: '#FF0000',
+            strokeOpacity: 1.0,
+            strokeWeight: 2
+          });
+          this.polylineObj.setMap(map);
+          this.poly2Obj = new google.maps.Polyline({
+            path: [],
+            strokeWeight: 0
           });
         }
       });
