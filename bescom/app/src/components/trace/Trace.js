@@ -375,6 +375,9 @@ export default class Trace extends Component {
     if (d > this.eol) {
       map.panTo(this.endLocation.latlng);
       this.markerObj.setPosition(this.endLocation.latlng);
+      this.setState({
+        isPlaying : false
+      });
       return;
     }
     let p = this.polylineObj.GetPointAtDistance(d);
