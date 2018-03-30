@@ -109,7 +109,7 @@ class MapContainer extends Component {
       <div className={style.mapContainer}>
         <ReactMap {...this.props} onMapCreated={this.onMapCreated}>
           {
-            this.props.makerDetails.map(item => {
+            this.props.makerDetails.map((item,index) => {
               const position = {
                 lat: parseFloat(item.lat),
                 lng: parseFloat(item.lng)
@@ -117,7 +117,7 @@ class MapContainer extends Component {
               return <MapMarker position={position}
                 item={item}
                 onMarkerCreated={this.onMarkerCreated}
-                key={item.deviceId}
+                key={index}
                 title={item.vehicleNumber}
                 onClick={this.onMarkerClick} />
             })
