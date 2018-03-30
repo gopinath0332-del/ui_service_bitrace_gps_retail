@@ -54,6 +54,8 @@ export default class Trace extends Component {
 
   markerObj = new google.maps.Marker();
 
+  timerHandle = null;
+
   constructor(args) {
     super(args);
     const currentVehicle = queryString.parse(this.props.location.search);
@@ -70,6 +72,10 @@ export default class Trace extends Component {
 
   componentWillMount() {
     this.initTrace();
+  }
+
+  componentWillUnmount() {
+    this.timerHandle && clearTimeout(this.timerHandle);
   }
 
   /**
@@ -337,13 +343,20 @@ export default class Trace extends Component {
   playTrace() {
     this.setState({
       isPlaying: !this.state.isPlaying
+    }, () => {
+      this.startAnimation();
     });
-    this.startAnimation();
   }
 
+  /**
+   * Method to handle marker animations
+   * 
+   * @memberof Trace
+   */
   startAnimation() {
     const map = this.mapContainer.getMap();
     this.eol = this.polylineObj.Distance();
+    console.log("this.eol:::", this.eol);
     map.setCenter(this.polylineObj.getPath().getAt(0));
     this.markerObj.setPosition(this.polylineObj.getPath().getAt(0));
     this.markerObj.setIcon(AppUtil.getTraceVehicleIcon());
@@ -353,6 +366,44 @@ export default class Trace extends Component {
       path: [this.polylineObj.getPath().getAt(0)],
       strokeWeight: 0
     });
+    this.animate(this.step);
+  }
+
+  animate(d) {
+    const map = this.mapContainer.getMap();
+    //TODO: handle pause and stop events
+    if (d > this.eol) {
+      map.panTo(this.endLocation.latlng);
+      this.markerObj.setPosition(this.endLocation.latlng);
+      return;
+    }
+    let p = this.polylineObj.GetPointAtDistance(d);
+    map.panTo(p);
+    let lastPosn = this.markerObj.getPosition();
+    this.markerObj.setPosition(p);
+    let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
+    let icon = AppUtil.getTraceVehicleIcon();
+    icon.rotation = heading;
+    this.markerObj.setIcon(icon);
+    this.updatePoly(d);
+    this.timerHandle = setTimeout(() => this.animate(d + this.step), this.tick);
+  }
+
+  updatePoly(d) {
+    // Spawn a new polyline every 20 vertices, because updating a 100-vertex poly is too slow
+    if (this.poly2Obj.getPath().getLength() > 20) {
+      this.poly2Obj = new google.maps.Polyline([this.polylineObj.getPath().getAt(this.lastVertex - 1)]);
+      // map.addOverlay(poly2)
+    }
+
+    if (this.polylineObj.GetIndexAtDistance(d) < this.lastVertex + 2) {
+      if (this.poly2Obj.getPath().getLength() > 1) {
+        this.poly2Obj.getPath().removeAt(this.poly2Obj.getPath().getLength() - 1);
+      }
+      this.poly2Obj.getPath().insertAt(this.poly2Obj.getPath().getLength(), this.polylineObj.GetPointAtDistance(d));
+    } else {
+      this.poly2Obj.getPath().insertAt(this.poly2Obj.getPath().getLength(), this.endLocation.latlng);
+    }
   }
 
   render() {
