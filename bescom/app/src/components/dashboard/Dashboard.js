@@ -104,7 +104,7 @@ class Dashboard extends Component {
   }
 
   render() {
-    const baseClass = ["col", "col-md-12", style.dashboard].join(" ");
+    const baseClass = ["col", "col-md-12", "dashboard", style.dashboard].join(" ");
     return (
       <div className={baseClass} ref={c => this.mapDom = c} >
         <div className="map-container">
