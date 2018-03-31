@@ -480,6 +480,23 @@ export default class Trace extends Component {
     }
   }
 
+  getMarkers() {
+    if (Object.keys(this.state.deviceData).length) {
+      let [startMarker, endMarker, ...markers] = this.state.markers;
+      startMarker = {
+        ...this.state.deviceData,
+        ...startMarker,
+      };
+      endMarker = {
+        ...this.state.deviceData,
+        ...endMarker,
+      };
+      return [startMarker,endMarker,...markers];
+    } else {
+      return this.state.markers;
+    }
+  }
+
   render() {
     const baseClass = [style.trace].join(" ");
     const mapContainer = ["map-container", classNames({ "toggle": this.state.showTable == false })].join(" ");
@@ -517,7 +534,7 @@ export default class Trace extends Component {
         </div>
         <div className={mapContainer}>
           <MapContainer ref={c => this.mapContainer = c}
-            makerDetails={this.state.markers}
+            makerDetails={this.getMarkers()}
             mapConfig={this.getMapConfig()}
           />
         </div>
