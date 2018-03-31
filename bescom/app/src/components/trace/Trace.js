@@ -373,6 +373,8 @@ export default class Trace extends Component {
       isStop: !this.state.isStop,
       isPaused: false,
       isPlaying: false,
+    },()=>{
+      this.markerObj.setMap(null);
     });
   }
 
@@ -400,16 +402,9 @@ export default class Trace extends Component {
     const map = this.mapContainer.getMap();
     //TODO: handle pause and stop events
     if (this.state.isStop) {
-      this.setState({
-        isStop: false
-      });
-      this.markerObj.setMap(null);
       return;
     }
     if (this.state.isPaused) {
-      /* this.setState({
-        isPaused: false
-      }); */
       this.lastStep = d;
       return;
     }
@@ -475,7 +470,7 @@ export default class Trace extends Component {
               </SelectField>
               {this.state.currentVehicle && <Fragment>
                 {!this.state.isPlaying ?
-                  <i className="fa fa-compass menu-icon" title="Play" onClick={this.playTrace} /> :
+                  <i className="fa fa-play-circle menu-icon" title="Play" onClick={this.playTrace} /> :
                   this.state.isPaused ?
                     <i className="fa menu-icon fa-play-circle" title="Resume" onClick={this.resumeTrace} /> :
                     <i className="fa menu-icon fa-pause-circle" title="Pause" onClick={this.pauseTrace} />
