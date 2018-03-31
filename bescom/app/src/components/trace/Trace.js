@@ -312,6 +312,7 @@ export default class Trace extends Component {
   }
 
   handleVehicleChange(event, index, value) {
+    this.stopTrace();
     this.setState({
       currentVehicle: value
     });
