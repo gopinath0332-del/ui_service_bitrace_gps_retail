@@ -68,6 +68,29 @@ export default class AppUtilites {
   }
 
   /**
+   * Method to get geo location by lat and lng
+   * 
+   * @param {any} {lat,lng} 
+   * @memberof AppUtilites
+   */
+  static getGeoLocation({ lat, lng }) {
+    try {
+      const geocoder = new google.maps.Geocoder;
+      const latLng = {
+        location: {
+          lat: parseFloat(lat),
+          lng: parseFloat(lng)
+        }
+      };
+      geocoder.geocode(latLng, (results, status) => {
+        console.log(results, status);
+      })
+    } catch (error) {
+      console.error("Error in geting geo locations:::", error);
+    }
+  }
+
+  /**
    * Method to get device details with give device data and lat lang 
    * 
    * @static

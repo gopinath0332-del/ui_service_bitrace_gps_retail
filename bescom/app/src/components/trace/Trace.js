@@ -154,6 +154,10 @@ export default class Trace extends Component {
 
           let date = new Date(sTimeStamp).toLocaleDateString();
           let date1 = sTimeStamp;
+          let tmpLatLng = {
+            lat: sLat,
+            lng: sLng
+          };
           const polyMarkers = [];
           const parts = responseData.map((item, index) => {
             const [id, lat, lng, timeStamp] = item;
@@ -187,6 +191,14 @@ export default class Trace extends Component {
                   .floor(hours) * 60))} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
                 markerObj.icon = "stop.png";
                 polyMarkers.push(markerObj);
+                tableData.push({
+                  startTime: moment(dateString1).format("MM/DD/YYYY h:mm:ss A"),
+                  endTime: moment(dateString).format("MM/DD/YYYY h:mm:ss A"),
+                  startLocation: "",
+                  endLocation: "",
+                  startLatLng: {...tmpLatLng},
+                  endLatLng: {lat,lng}
+                });
               } else if (Math.floor(minutes) > 0) {
                 markerObj.infoContent = `Stopped for <b>${Math.floor(minutes)} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
                 markerObj.icon = "stop.png";
@@ -194,11 +206,14 @@ export default class Trace extends Component {
                   startTime: moment(dateString1).format("MM/DD/YYYY h:mm:ss A"),
                   endTime: moment(dateString).format("MM/DD/YYYY h:mm:ss A"),
                   startLocation: "",
-                  endLocation: ""
+                  endLocation: "",
+                  startLatLng: {...tmpLatLng},
+                  endLatLng: {lat,lng}
                 });
                 polyMarkers.push(markerObj);
               }
               date1 = timeStamp;
+              tmpLatLng = {lat,lng};
             }
             return {
               lat: parseFloat(lat),
@@ -308,6 +323,9 @@ export default class Trace extends Component {
    */
   getTableProps() {
     console.log("this.state.tableData:::", this.state.tableData);
+    if(this.state.tableData.length){
+      AppUtil.getGeoLocation(this.state.tableData[0].startLatLng);
+    }
     return {
       data: this.state.tableData,
       columns: [{
@@ -491,7 +509,7 @@ export default class Trace extends Component {
         ...this.state.deviceData,
         ...endMarker,
       };
-      return [startMarker,endMarker,...markers];
+      return [startMarker, endMarker, ...markers];
     } else {
       return this.state.markers;
     }
