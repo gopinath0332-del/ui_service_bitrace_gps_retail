@@ -56,6 +56,8 @@ export default class Trace extends Component {
 
   timerHandle = null;
 
+  tableData = [];
+
   constructor(args) {
     super(args);
     const currentVehicle = queryString.parse(this.props.location.search);
@@ -86,7 +88,7 @@ export default class Trace extends Component {
    * @param {any} [id=this.state.currentDevice] 
    * @memberof Trace
    */
-  getVehicleLatLng(id = this.state.currentDevice) {
+  getVehicleLatLng(id = this.state.currentVehicle) {
     trackService.getVehicleLatLngById(id).then(({ data }) => {
       const [deviceData = {}] = AppUtil.getDeviceDetails(data, this.props.deviceDetails);
       this.setState({ deviceData });
@@ -134,10 +136,12 @@ export default class Trace extends Component {
           const [eVehicleId, eLat, eLng, eTimeStand, ...eObj] = responseData[end];
           this.setState({
             markers: [{
+              ...this.state.deviceData,
               lat: sLat,
               lng: sLng,
               icon: "startflag.png"
             }, {
+              ...this.state.deviceData,
               lat: eLat,
               lng: eLng,
               icon: "endflag.png"
@@ -276,7 +280,7 @@ export default class Trace extends Component {
         });
       if (this.state.currentVehicle) {
         this.getTraceHistory();
-        // this.getVehicleLatLng();
+        this.getVehicleLatLng();
       }
     } catch (error) {
       console.error("Error in creating trace::::", error);
@@ -329,6 +333,8 @@ export default class Trace extends Component {
     this.setState({
       currentVehicle: value
     });
+    this.tableData = [];
+    this.getVehicleLatLng();
     this.getTraceHistory(value);
     // this.props.history.push("/trace");
   }

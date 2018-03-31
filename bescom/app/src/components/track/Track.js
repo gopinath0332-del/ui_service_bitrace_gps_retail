@@ -127,7 +127,7 @@ export default class Track extends Component {
             });
          }).catch(error => {
             console.error("Error in getVechicleById: ", error);
-         })
+         });
       } catch (error) {
          console.error("Error in initializing track:::", error);
       }
