@@ -234,6 +234,7 @@ export default class Trace extends Component {
         return {
           lat,
           lng,
+          infoContent: `${new Date(timeStamp).toLocaleDateString()} ${new Date(timeStamp).toLocaleTimeString()}`,
           gIcon: new google.maps.MarkerImage(
             'http://maps.google.com/mapfiles/dir_'
             + ico + '.png',
@@ -374,7 +375,7 @@ export default class Trace extends Component {
       isStop: !this.state.isStop,
       isPaused: false,
       isPlaying: false,
-    },()=>{
+    }, () => {
       this.markerObj.setMap(null);
     });
   }

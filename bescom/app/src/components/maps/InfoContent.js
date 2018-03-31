@@ -40,7 +40,7 @@ class InfoContent extends Component {
         trackBtn.addEventListener("click", function (evt) {
           evt.preventDefault();
           evt.stopImmediatePropagation();
-          _self.props.onTrack && _self.props.onTrack({..._self.props.info.item});
+          _self.props.onTrack && _self.props.onTrack({ ..._self.props.info.item });
         })
       }
       // trace button event
@@ -49,7 +49,7 @@ class InfoContent extends Component {
         traceBtn.addEventListener("click", function (evt) {
           evt.preventDefault();
           evt.stopImmediatePropagation();
-          _self.props.onTrace && _self.props.onTrace({..._self.props.info.item});
+          _self.props.onTrace && _self.props.onTrace({ ..._self.props.info.item });
         })
       }
     }
@@ -57,61 +57,68 @@ class InfoContent extends Component {
 
   render() {
     const { item } = this.props.info;
+    console.log(item);
     const baseClass = ["col", "col-md-12", style.markerInfo].join(" ");
     setTimeout(() => this.registerButtonEvents(), 200);
     return (
       <Fragment>
         {
-          item &&
-          <div className={baseClass}>
-            <div className="row">
-              <div className="col col-md-6 label">Vehicle Number :</div>
-              <div className="col col-md-6">{item.vehicleNumber}</div>
-            </div>
-            <div className="row">
-              <div className="col col-md-6 label">Driver Name :</div>
-              <div className="col col-md-6">{item.employeeName}</div>
-            </div>
-            <div className="row">
-              <div className="col col-md-6 label">Engine Status :</div>
-              <div className="col col-md-6"><i className={classNames("fa", "fa-circle", "engine-status", {
-                "engine-run": item.engineStatus === vehicleRun,
-                "engine-idle": item.engineStatus === vehicleIdle,
-                "engine-off": item.engineStatus === vehicleOff
-              })} />{item.engineStatus}</div>
-            </div>
-            {this.props.showMore &&
-              <Fragment>
-                <div className="row">
-                  <div className="col col-md-6 label">Speed :</div>
-                  <div className="col col-md-6">{`${item.speed} km`}</div>
-                </div>
-                <div className="row">
-                  <div className="col col-md-6 label">Latitude :</div>
-                  <div className="col col-md-6">{item.lat}</div>
-                </div>
-                <div className="row">
-                  <div className="col col-md-6 label">Longitude :</div>
-                  <div className="col col-md-6">{item.lng}</div>
-                </div>
-                <div className="row">
-                  <div className="col col-md-6 label">Last Track Time :</div>
-                  <div className="col col-md-6">{item.lastTrackTime}</div>
-                </div>
-              </Fragment>}
-            <div className="button-group row">
+          (item && item.infoContent) ?
+              <strong>{item.infoContent}</strong> :
+            <Fragment>
               {
-                !this.props.showMore &&
-                <Button bsStyle="link" id="viewMoreBtn">View more</Button>
-              }
-              {this.props.showButtonOptions &&
-                <div className="col col-md-8 button-options">
-                  <button className="btn btn-link" id="trackBtn">Track</button>
-                  <button className="btn btn-link" id="traceBtn">Trace</button>
+                item &&
+                <div className={baseClass}>
+                  <div className="row">
+                    <div className="col col-md-6 label">Vehicle Number :</div>
+                    <div className="col col-md-6">{item.vehicleNumber}</div>
+                  </div>
+                  <div className="row">
+                    <div className="col col-md-6 label">Driver Name :</div>
+                    <div className="col col-md-6">{item.employeeName}</div>
+                  </div>
+                  <div className="row">
+                    <div className="col col-md-6 label">Engine Status :</div>
+                    <div className="col col-md-6"><i className={classNames("fa", "fa-circle", "engine-status", {
+                      "engine-run": item.engineStatus === vehicleRun,
+                      "engine-idle": item.engineStatus === vehicleIdle,
+                      "engine-off": item.engineStatus === vehicleOff
+                    })} />{item.engineStatus}</div>
+                  </div>
+                  {this.props.showMore &&
+                    <Fragment>
+                      <div className="row">
+                        <div className="col col-md-6 label">Speed :</div>
+                        <div className="col col-md-6">{`${item.speed} km`}</div>
+                      </div>
+                      <div className="row">
+                        <div className="col col-md-6 label">Latitude :</div>
+                        <div className="col col-md-6">{item.lat}</div>
+                      </div>
+                      <div className="row">
+                        <div className="col col-md-6 label">Longitude :</div>
+                        <div className="col col-md-6">{item.lng}</div>
+                      </div>
+                      <div className="row">
+                        <div className="col col-md-6 label">Last Track Time :</div>
+                        <div className="col col-md-6">{item.lastTrackTime}</div>
+                      </div>
+                    </Fragment>}
+                  <div className="button-group row">
+                    {
+                      !this.props.showMore &&
+                      <Button bsStyle="link" id="viewMoreBtn">View more</Button>
+                    }
+                    {this.props.showButtonOptions &&
+                      <div className="col col-md-8 button-options">
+                        <button className="btn btn-link" id="trackBtn">Track</button>
+                        <button className="btn btn-link" id="traceBtn">Trace</button>
+                      </div>
+                    }
+                  </div>
                 </div>
               }
-            </div>
-          </div>
+            </Fragment>
         }
       </Fragment>
     )

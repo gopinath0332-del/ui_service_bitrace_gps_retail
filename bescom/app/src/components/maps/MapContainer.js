@@ -49,6 +49,11 @@ class MapContainer extends Component {
       })
     }
   }
+
+  componentDidCatch(error, info) {
+    console.error("Error in map container:::", error);
+  }
+  
   /**
    * Marker click handler
    * 
