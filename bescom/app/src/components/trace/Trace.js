@@ -66,7 +66,9 @@ export default class Trace extends Component {
       markers: [],
       deviceData: {},
       traceHistory: [],
-      isPlaying: false
+      isPlaying: false,
+      isPaused: false,
+      isStop: false
     };
   }
 
@@ -341,10 +343,36 @@ export default class Trace extends Component {
   }
 
   playTrace() {
+    // start animation first time. 
     this.setState({
-      isPlaying: !this.state.isPlaying
+      isPlaying: !this.state.isPlaying,
+      isStop: false,
+      isPaused: false
     }, () => {
       this.startAnimation();
+    });
+  }
+
+  pauseTrace() {
+    this.setState({
+      isPaused: true
+    });
+  }
+
+  resumeTrace() {
+    this.setState({
+      isPaused: false
+    }, () => {
+      this.animate(this.lastStep + this.step);
+    });
+  }
+
+
+  stopTrace() {
+    this.setState({
+      isStop: !this.state.isStop,
+      isPaused: false,
+      isPlaying: false,
     });
   }
 
@@ -356,7 +384,6 @@ export default class Trace extends Component {
   startAnimation() {
     const map = this.mapContainer.getMap();
     this.eol = this.polylineObj.Distance();
-    console.log("this.eol:::", this.eol);
     map.setCenter(this.polylineObj.getPath().getAt(0));
     this.markerObj.setPosition(this.polylineObj.getPath().getAt(0));
     this.markerObj.setIcon(AppUtil.getTraceVehicleIcon());
@@ -372,11 +399,26 @@ export default class Trace extends Component {
   animate(d) {
     const map = this.mapContainer.getMap();
     //TODO: handle pause and stop events
+    if (this.state.isStop) {
+      this.setState({
+        isStop: false
+      });
+      this.markerObj.setMap(null);
+      return;
+    }
+    if (this.state.isPaused) {
+      /* this.setState({
+        isPaused: false
+      }); */
+      this.lastStep = d;
+      return;
+    }
+
     if (d > this.eol) {
       map.panTo(this.endLocation.latlng);
       this.markerObj.setPosition(this.endLocation.latlng);
       this.setState({
-        isPlaying : false
+        isPlaying: false
       });
       return;
     }
@@ -431,14 +473,15 @@ export default class Trace extends Component {
                   this.state.vehicles.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
                 }
               </SelectField>
-              {this.state.currentVehicle &&
-                <i className={
-                  classNames("fa menu-icon", {
-                    "fa-play-circle": !this.state.isPlaying,
-                    "fa-pause-circle": this.state.isPlaying
-                  })
-                } onClick={this.playTrace} />
-              }
+              {this.state.currentVehicle && <Fragment>
+                {!this.state.isPlaying ?
+                  <i className="fa fa-compass menu-icon" title="Play" onClick={this.playTrace} /> :
+                  this.state.isPaused ?
+                    <i className="fa menu-icon fa-play-circle" title="Resume" onClick={this.resumeTrace} /> :
+                    <i className="fa menu-icon fa-pause-circle" title="Pause" onClick={this.pauseTrace} />
+                }
+                {this.state.isPlaying && <i className="fa fa-stop-circle menu-icon" title="Stop" onClick={this.stopTrace} />}
+              </Fragment>}
               <i className="fa fa-filter menu-icon" />
             </Fragment>
           }
