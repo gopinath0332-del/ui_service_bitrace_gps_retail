@@ -56,8 +56,6 @@ export default class Trace extends Component {
 
   timerHandle = null;
 
-  tableData = [];
-
   constructor(args) {
     super(args);
     const currentVehicle = queryString.parse(this.props.location.search);
@@ -70,7 +68,8 @@ export default class Trace extends Component {
       traceHistory: [],
       isPlaying: false,
       isPaused: false,
-      isStop: false
+      isStop: false,
+      tableData: []
     };
   }
 
@@ -80,6 +79,10 @@ export default class Trace extends Component {
 
   componentWillUnmount() {
     this.timerHandle && clearTimeout(this.timerHandle);
+  }
+
+  componentDidCatch(error, info) {
+    console.error("Error in trace component::", error);
   }
 
   /**
@@ -127,6 +130,7 @@ export default class Trace extends Component {
   renderTraceRoute(multipleDeviceResponse) {
     try {
       const map = this.mapContainer.getMap();
+      const tableData = [];
       multipleDeviceResponse.forEach(responseData => {
         if (responseData.length) {
           const start = 0;
@@ -186,6 +190,12 @@ export default class Trace extends Component {
               } else if (Math.floor(minutes) > 0) {
                 markerObj.infoContent = `Stopped for <b>${Math.floor(minutes)} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
                 markerObj.icon = "stop.png";
+                tableData.push({
+                  startTime: moment(dateString1).format("MM/DD/YYYY h:mm:ss A"),
+                  endTime: moment(dateString).format("MM/DD/YYYY h:mm:ss A"),
+                  startLocation: "",
+                  endLocation: ""
+                });
                 polyMarkers.push(markerObj);
               }
               date1 = timeStamp;
@@ -216,6 +226,9 @@ export default class Trace extends Component {
           });
           this.showStepPolyLine(responseData);
         }
+      });
+      this.setState({
+        tableData
       });
     } catch (error) {
       console.error("Error in rendering trace route::", error);
@@ -294,8 +307,9 @@ export default class Trace extends Component {
    * @memberof Trace
    */
   getTableProps() {
+    console.log("this.state.tableData:::", this.state.tableData);
     return {
-      data: [],
+      data: this.state.tableData,
       columns: [{
         Header: "Start Time",
         accessor: "startTime"
@@ -512,7 +526,9 @@ export default class Trace extends Component {
             <i className="fa fa-arrow-down down-icon" onClick={this.toggleBar} >
             </i>
             <span>History for <b>{currentVehicle.vehicleNumber}</b> from {currentFromDate} to {currentToDate}</span>
-            <Table {...this.getTableProps()} />
+            <div className="table-holder">
+              <Table {...this.getTableProps()} />
+            </div>
           </div> :
           <div className="hitory-toggler" onClick={this.toggleBar}>
             <i className="fa fa-arrow-up up-icon" />

@@ -2,6 +2,9 @@ Other:
   ☐ user authentication changes @low 
   ☐ Auto logout and login with invalid url (http://localhost:8080/app/home) @low 
 
+Misc: 
+  ☐ Adjust table body scrol.
+
 Header: 
   ☐ move your account and contact us to user gear icon
 
