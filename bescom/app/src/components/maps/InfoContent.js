@@ -63,7 +63,7 @@ class InfoContent extends Component {
       <Fragment>
         {
           (item && item.infoContent) ?
-              <strong>{item.infoContent}</strong> :
+              <strong dangerouslySetInnerHTML={{__html: item.infoContent}}/> :
             <Fragment>
               {
                 item &&

@@ -175,12 +175,12 @@ export default class Trace extends Component {
               let h21 = (dateString.getHours() < 10 ? '0' : '') + dateString.getHours();
               let m21 = (dateString.getMinutes() < 10 ? '0' : '') + dateString.getMinutes();
               if (Math.floor(hours) > 0) {
-                markerObj.infoContent = `Stopped for ${Math.floor(hours)} hrs ${(Math.floor(minutes) - (Math
-                  .floor(hours) * 60))} minutes (${h11}:${m11} - ${h21}:${m21})`;
+                markerObj.infoContent = `Stopped for <b>${Math.floor(hours)} hrs ${(Math.floor(minutes) - (Math
+                  .floor(hours) * 60))} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
                 markerObj.icon = "stop.png";
                 polyMarkers.push(markerObj);
               } else if (Math.floor(minutes) > 0) {
-                markerObj.infoContent = `Stopped for ${Math.floor(minutes)} minutes (${h11}:${m11} - ${h21}:${m21})`;
+                markerObj.infoContent = `Stopped for <b>${Math.floor(minutes)} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
                 markerObj.icon = "stop.png";
                 polyMarkers.push(markerObj);
               }
