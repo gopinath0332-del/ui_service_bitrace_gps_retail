@@ -57,7 +57,6 @@ class InfoContent extends Component {
 
   render() {
     const { item } = this.props.info;
-    console.log(item);
     const baseClass = ["col", "col-md-12", style.markerInfo].join(" ");
     setTimeout(() => this.registerButtonEvents(), 200);
     return (

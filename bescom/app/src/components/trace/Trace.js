@@ -149,9 +149,14 @@ export default class Trace extends Component {
           const polyMarkers = [];
           const parts = responseData.map((item, index) => {
             const [id, lat, lng, timeStamp] = item;
-            let markerObj = { lat, lng };
+            let markerObj = {
+              lat,
+              lng,
+              events: ["mouseover"]
+            };
             if (date != new Date(timeStamp).toLocaleDateString()) {
               markerObj.icon = "calendar.png";
+              markerObj.infoContent = `On Travel Date: ${new Date(timeStamp).toLocaleDateString()}`;
               date = new Date(timeStamp)
                 .toLocaleDateString();
               date1 = timeStamp;
@@ -165,11 +170,17 @@ export default class Trace extends Component {
               let hours = (dateString.getTime() - dateString1
                 .getTime())
                 / (1000 * 60 * 60);
-              //TODO: condition need to be further enhanced.
+              let h11 = (dateString1.getHours() < 10 ? '0' : '') + dateString1.getHours();
+              let m11 = (dateString1.getMinutes() < 10 ? '0' : '') + dateString1.getMinutes();
+              let h21 = (dateString.getHours() < 10 ? '0' : '') + dateString.getHours();
+              let m21 = (dateString.getMinutes() < 10 ? '0' : '') + dateString.getMinutes();
               if (Math.floor(hours) > 0) {
+                markerObj.infoContent = `Stopped for ${Math.floor(hours)} hrs ${(Math.floor(minutes) - (Math
+                  .floor(hours) * 60))} minutes (${h11}:${m11} - ${h21}:${m21})`;
                 markerObj.icon = "stop.png";
                 polyMarkers.push(markerObj);
               } else if (Math.floor(minutes) > 0) {
+                markerObj.infoContent = `Stopped for ${Math.floor(minutes)} minutes (${h11}:${m11} - ${h21}:${m21})`;
                 markerObj.icon = "stop.png";
                 polyMarkers.push(markerObj);
               }
