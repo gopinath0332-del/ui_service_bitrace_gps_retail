@@ -53,7 +53,7 @@ class MapContainer extends Component {
   componentDidCatch(error, info) {
     console.error("Error in map container:::", error);
   }
-  
+
   /**
    * Marker click handler
    * 
@@ -63,6 +63,14 @@ class MapContainer extends Component {
    * @memberof MapContainer
    */
   onMarkerClick(props, marker, e) {
+    this.setState({
+      selectedPlace: props,
+      activeMarker: marker,
+      showingInfoWindow: true
+    });
+  }
+
+  onMarkerHover(props, marker, e){
     this.setState({
       selectedPlace: props,
       activeMarker: marker,
@@ -124,7 +132,8 @@ class MapContainer extends Component {
                 onMarkerCreated={this.onMarkerCreated}
                 key={index}
                 title={item.vehicleNumber}
-                onClick={this.onMarkerClick} />
+                onClick={this.onMarkerClick}
+                onHover={this.onMarkerHover} />
             })
           }
           <MapInfoWindow

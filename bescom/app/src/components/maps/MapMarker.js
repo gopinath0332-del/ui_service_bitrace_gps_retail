@@ -20,6 +20,7 @@ export default class Marker extends Component {
       position,
       title = "",
       onClick,
+      onHover,
       item = {}
     } = props;
     if (!google)
@@ -35,6 +36,13 @@ export default class Marker extends Component {
       this.marker.addListener("click", (e) => {
         onClick(this.props, this.marker, e);
       });
+    }
+    if(item.events && item.events.length){
+      if(item.events.some(t=>t == "mouseover")){
+        this.marker.addListener("mouseover", (e) => {
+          onHover(this.props, this.marker, e);
+        });
+      }
     }
     this.props.onMarkerCreated && this.props.onMarkerCreated(this.marker);
 

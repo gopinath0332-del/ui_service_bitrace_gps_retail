@@ -235,6 +235,7 @@ export default class Trace extends Component {
           lat,
           lng,
           infoContent: `${new Date(timeStamp).toLocaleDateString()} ${new Date(timeStamp).toLocaleTimeString()}`,
+          events: ["mouseover"],
           gIcon: new google.maps.MarkerImage(
             'http://maps.google.com/mapfiles/dir_'
             + ico + '.png',
