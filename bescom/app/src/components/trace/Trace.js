@@ -3,8 +3,9 @@ import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
 import queryString from "query-string";
 import classNames from "classnames";
-import { SelectField, MenuItem } from 'material-ui';
+import { SelectField, MenuItem, DatePicker, TimePicker } from 'material-ui';
 import moment from "moment";
+import { Button } from "react-bootstrap";
 
 import style from "./trace.less";
 
@@ -69,7 +70,12 @@ export default class Trace extends Component {
       isPlaying: false,
       isPaused: false,
       isStop: false,
-      tableData: []
+      showFilter: false,
+      filterApplied: false,
+      tableData: [],
+      selectedDate: new Date(),
+      startTime: new Date(moment().startOf('day')),
+      endTime: new Date(moment().endOf('day'))
     };
   }
 
@@ -196,8 +202,8 @@ export default class Trace extends Component {
                   endTime: moment(dateString).format("MM/DD/YYYY h:mm:ss A"),
                   startLocation: "",
                   endLocation: "",
-                  startLatLng: {...tmpLatLng},
-                  endLatLng: {lat,lng}
+                  startLatLng: { ...tmpLatLng },
+                  endLatLng: { lat, lng }
                 });
               } else if (Math.floor(minutes) > 0) {
                 markerObj.infoContent = `Stopped for <b>${Math.floor(minutes)} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
@@ -207,13 +213,13 @@ export default class Trace extends Component {
                   endTime: moment(dateString).format("MM/DD/YYYY h:mm:ss A"),
                   startLocation: "",
                   endLocation: "",
-                  startLatLng: {...tmpLatLng},
-                  endLatLng: {lat,lng}
+                  startLatLng: { ...tmpLatLng },
+                  endLatLng: { lat, lng }
                 });
                 polyMarkers.push(markerObj);
               }
               date1 = timeStamp;
-              tmpLatLng = {lat,lng};
+              tmpLatLng = { lat, lng };
             }
             return {
               lat: parseFloat(lat),
@@ -323,7 +329,7 @@ export default class Trace extends Component {
    */
   getTableProps() {
     console.log("this.state.tableData:::", this.state.tableData);
-    if(this.state.tableData.length){
+    if (this.state.tableData.length) {
       AppUtil.getGeoLocation(this.state.tableData[0].startLatLng);
     }
     return {
@@ -368,7 +374,25 @@ export default class Trace extends Component {
     this.tableData = [];
     this.getVehicleLatLng();
     this.getTraceHistory(value);
-    // this.props.history.push("/trace");
+  }
+
+  handleDateChange(event, date) {
+    this.setState({
+      selectedDate: date
+    });
+  }
+
+  handleStartTime(event, time){
+    console.log(time);
+    this.setState({
+      startTime: time
+    });
+  }
+
+  handleEndTime(event, time){
+    this.setState({
+      endTime: time
+    });
   }
 
   /**
@@ -427,6 +451,12 @@ export default class Trace extends Component {
       isPlaying: false,
     }, () => {
       this.markerObj.setMap(null);
+    });
+  }
+
+  toggleFilter() {
+    this.setState({
+      showFilter: !this.state.showFilter
     });
   }
 
@@ -519,8 +549,9 @@ export default class Trace extends Component {
     const baseClass = [style.trace].join(" ");
     const mapContainer = ["map-container", classNames({ "toggle": this.state.showTable == false })].join(" ");
     const currentVehicle = this.state.vehicles.find(item => item.id == this.state.currentVehicle);
-    const currentFromDate = this.defaultStartDate;
-    const currentToDate = this.defaultEndDate;
+    // const currentFromDate = this.defaultStartDate;
+    const currentFromDate = moment(this.state.startTime).format("MM/DD/YYYY hh:mm:ss A");
+    const currentToDate = moment(this.state.endTime).format("MM/DD/YYYY hh:mm:ss A");;
     return (
       <div className={baseClass}>
         <div className="trace-bar">
@@ -546,7 +577,28 @@ export default class Trace extends Component {
                 }
                 {this.state.isPlaying && <i className="fa fa-stop-circle menu-icon" title="Stop" onClick={this.stopTrace} />}
               </Fragment>}
-              <i className="fa fa-filter menu-icon" />
+              <i className={classNames("fa fa-filter menu-icon", {
+                "selected": this.state.filterApplied == true
+              })} onClick={this.toggleFilter} />
+              {this.state.showFilter &&
+                <div className="filter-infoContent">
+                  <DatePicker hintText="Select a date"
+                    floatingLabelText="Date"
+                    defaultDate={this.state.selectedDate}
+                    onChange={this.handleDateChange}
+                    mode="landscape" />
+                  <TimePicker floatingLabelText="Start time" 
+                  defaultTime={this.state.startTime}
+                  onChange={this.handleStartTime} />
+                  <TimePicker floatingLabelText="End time" 
+                  defaultTime={this.state.endTime}
+                  onChange={this.handleEndTime}/>
+                  <div className="button-panel">
+                    <Button  bsStyle="primary">Play</Button>
+                    <Button>View</Button>
+                  </div>
+                </div>
+              }
             </Fragment>
           }
         </div>
