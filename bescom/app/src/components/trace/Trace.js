@@ -74,8 +74,8 @@ export default class Trace extends Component {
       filterApplied: false,
       tableData: [],
       selectedDate: new Date(),
-      startTime: new Date(moment().startOf('day')),
-      endTime: new Date(moment().endOf('day'))
+      startTime: null,
+      endTime: null
     };
   }
 
@@ -113,7 +113,9 @@ export default class Trace extends Component {
    * @memberof Trace
    */
   getTraceHistory(vehicleId = this.state.currentVehicle) {
-    traceService.getTraceHistory(vehicleId, this.defaultStartDate, this.defaultEndDate)
+    const startDate = this.state.startTime ? moment(this.state.startTime).format("YYYY/MM/DD HH:MM:SS") : this.defaultStartDate;
+    const endDate = this.state.endTime ? moment(this.state.endTime).format("YYYY/MM/DD HH:MM:SS") : this.defaultEndDate;
+    traceService.getTraceHistory(vehicleId, startDate, endDate)
       .then(({ data }) => {
         console.log("response from server::", data);
         this.setState({
@@ -137,6 +139,7 @@ export default class Trace extends Component {
       const map = this.mapContainer.getMap();
       const tableData = [];
       this.polylineObj && this.polylineObj.setMap(null);
+      this.setState({markers: []});
       multipleDeviceResponse.forEach(responseData => {
         if (responseData.length) {
           const start = 0;
@@ -382,14 +385,13 @@ export default class Trace extends Component {
     });
   }
 
-  handleStartTime(event, time){
-    console.log(time);
+  handleStartTime(event, time) {
     this.setState({
       startTime: time
     });
   }
 
-  handleEndTime(event, time){
+  handleEndTime(event, time) {
     this.setState({
       endTime: time
     });
@@ -458,6 +460,11 @@ export default class Trace extends Component {
     this.setState({
       showFilter: !this.state.showFilter
     });
+  }
+
+  viewTrace() {
+    this.getVehicleLatLng();
+    this.getTraceHistory();
   }
 
   /**
@@ -550,8 +557,8 @@ export default class Trace extends Component {
     const mapContainer = ["map-container", classNames({ "toggle": this.state.showTable == false })].join(" ");
     const currentVehicle = this.state.vehicles.find(item => item.id == this.state.currentVehicle);
     // const currentFromDate = this.defaultStartDate;
-    const currentFromDate = moment(this.state.startTime).format("MM/DD/YYYY hh:mm:ss A");
-    const currentToDate = moment(this.state.endTime).format("MM/DD/YYYY hh:mm:ss A");
+    const currentFromDate = this.state.startTime ? moment(this.state.startTime).format("MM/DD/YYYY hh:mm:ss A") : this.defaultStartDate;
+    const currentToDate = this.state.endTime ? moment(this.state.endTime).format("MM/DD/YYYY hh:mm:ss A") : this.defaultEndDate;
     return (
       <div className={baseClass}>
         <div className="trace-bar">
@@ -588,15 +595,15 @@ export default class Trace extends Component {
                     defaultDate={this.state.selectedDate}
                     onChange={this.handleDateChange}
                     mode="landscape" />
-                  <TimePicker floatingLabelText="Start time" 
-                  defaultTime={this.state.startTime}
-                  onChange={this.handleStartTime} />
-                  <TimePicker floatingLabelText="End time" 
-                  defaultTime={this.state.endTime}
-                  onChange={this.handleEndTime}/>
+                  <TimePicker floatingLabelText="Start time"
+                    defaultTime={new Date(moment().startOf('day'))}
+                    onChange={this.handleStartTime} />
+                  <TimePicker floatingLabelText="End time"
+                    defaultTime={new Date(moment().endOf('day'))}
+                    onChange={this.handleEndTime} />
                   <div className="button-panel">
-                    <Button  bsStyle="primary">Play</Button>
-                    <Button>View</Button>
+                    <Button bsStyle="primary" onClick={this.playTrace}>Play</Button>
+                    <Button onClick={this.viewTrace}>View</Button>
                   </div>
                 </div>
               }
