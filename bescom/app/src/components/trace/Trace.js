@@ -116,11 +116,10 @@ export default class Trace extends Component {
     traceService.getTraceHistory(vehicleId, this.defaultStartDate, this.defaultEndDate)
       .then(({ data }) => {
         console.log("response from server::", data);
-        //TODO: change original data once avaialble 
         this.setState({
-          traceHistory: dummyData
+          traceHistory: data
         });
-        this.renderTraceRoute(dummyData);
+        this.renderTraceRoute(data);
       })
       .catch(error => {
         console.error("Error in getting trace history:::", error);
@@ -137,6 +136,7 @@ export default class Trace extends Component {
     try {
       const map = this.mapContainer.getMap();
       const tableData = [];
+      this.polylineObj && this.polylineObj.setMap(null);
       multipleDeviceResponse.forEach(responseData => {
         if (responseData.length) {
           const start = 0;
@@ -551,7 +551,7 @@ export default class Trace extends Component {
     const currentVehicle = this.state.vehicles.find(item => item.id == this.state.currentVehicle);
     // const currentFromDate = this.defaultStartDate;
     const currentFromDate = moment(this.state.startTime).format("MM/DD/YYYY hh:mm:ss A");
-    const currentToDate = moment(this.state.endTime).format("MM/DD/YYYY hh:mm:ss A");;
+    const currentToDate = moment(this.state.endTime).format("MM/DD/YYYY hh:mm:ss A");
     return (
       <div className={baseClass}>
         <div className="trace-bar">
@@ -563,6 +563,7 @@ export default class Trace extends Component {
                 floatingLabelFixed
                 value={this.state.currentVehicle}
                 maxHeight={200}
+                autoWidth
                 onChange={this.handleVehicleChange}>
                 {
                   this.state.vehicles.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
