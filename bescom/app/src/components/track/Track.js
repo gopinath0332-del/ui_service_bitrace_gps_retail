@@ -299,6 +299,7 @@ export default class Track extends Component {
                <SelectField hintText="Select a vehicle"
                   className="vehicle-list"
                   floatingLabelFixed
+                  autoWidth
                   value={this.state.currentVehicle}
                   maxHeight={200}
                   onChange={this.handleVehicleChange}>
