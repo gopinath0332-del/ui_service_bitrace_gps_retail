@@ -113,11 +113,10 @@ export default class Trace extends Component {
    * @memberof Trace
    */
   getTraceHistory(vehicleId = this.state.currentVehicle) {
-    const startDate = this.state.startTime ? moment(this.state.startTime).format("YYYY/MM/DD HH:MM:SS") : this.defaultStartDate;
-    const endDate = this.state.endTime ? moment(this.state.endTime).format("YYYY/MM/DD HH:MM:SS") : this.defaultEndDate;
+    const startDate = this.state.startTime ? `${moment(this.state.selectedDate).format("YYYY/MM/DD")} ${moment(this.state.startTime).format("HH:mm:ss")}` : moment(this.state.selectedDate).startOf('day').format("YYYY/MM/DD HH:mm:ss");
+    const endDate = this.state.endTime ? `${moment(this.state.selectedDate).format("YYYY/MM/DD")} ${moment(this.state.endTime).format("HH:mm:ss")}` : moment(this.state.selectedDate).endOf('day').format("YYYY/MM/DD HH:mm:ss");
     traceService.getTraceHistory(vehicleId, startDate, endDate)
       .then(({ data }) => {
-        console.log("response from server::", data);
         this.setState({
           traceHistory: data
         });
@@ -552,13 +551,22 @@ export default class Trace extends Component {
     }
   }
 
+  getStatusDate() {
+    const startTime = this.state.startTime ? `${moment(this.state.selectedDate).format("YYYY/MM/DD")} ${moment(this.state.startTime).format("HH:mm:ss")}` : moment(this.state.selectedDate).startOf('day').format("YYYY/MM/DD HH:mm:ss");
+    const endTime = this.state.endTime ? `${moment(this.state.selectedDate).format("YYYY/MM/DD")} ${moment(this.state.endTime).format("HH:mm:ss")}` : moment(this.state.selectedDate).endOf('day').format("YYYY/MM/DD HH:mm:ss");
+    return {
+      startTime,
+      endTime
+    };
+  }
+
   render() {
     const baseClass = [style.trace].join(" ");
     const mapContainer = ["map-container", classNames({ "toggle": this.state.showTable == false })].join(" ");
     const currentVehicle = this.state.vehicles.find(item => item.id == this.state.currentVehicle);
-    // const currentFromDate = this.defaultStartDate;
-    const currentFromDate = this.state.startTime ? moment(this.state.startTime).format("MM/DD/YYYY hh:mm:ss A") : this.defaultStartDate;
-    const currentToDate = this.state.endTime ? moment(this.state.endTime).format("MM/DD/YYYY hh:mm:ss A") : this.defaultEndDate;
+    const time = this.getStatusDate();
+    const currentFromDate = time.startTime;
+    const currentToDate = time.endTime;
     return (
       <div className={baseClass}>
         <div className="trace-bar">
@@ -594,11 +602,14 @@ export default class Trace extends Component {
                     floatingLabelText="Date"
                     defaultDate={this.state.selectedDate}
                     onChange={this.handleDateChange}
+                    fullWidth
                     mode="landscape" />
                   <TimePicker floatingLabelText="Start time"
+                    fullWidth
                     defaultTime={new Date(moment().startOf('day'))}
                     onChange={this.handleStartTime} />
                   <TimePicker floatingLabelText="End time"
+                    fullWidth
                     defaultTime={new Date(moment().endOf('day'))}
                     onChange={this.handleEndTime} />
                   <div className="button-panel">
