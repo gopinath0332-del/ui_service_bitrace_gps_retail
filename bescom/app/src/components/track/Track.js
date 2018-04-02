@@ -319,8 +319,9 @@ export default class Track extends Component {
             Object.keys(this.state.deviceData).length &&
             <div className="speedGauge">
                <ReactSpeedometer maxValue={150}
-                  startColor="yellow"
+                  startColor="#84e184"
                   endColor="red"
+                  segments={12}
                   height={200}
                   textColor="black"
                   needleTransitionDuration={4000}
