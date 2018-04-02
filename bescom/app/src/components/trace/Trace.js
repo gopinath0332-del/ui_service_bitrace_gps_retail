@@ -139,7 +139,7 @@ export default class Trace extends Component {
       const map = this.mapContainer.getMap();
       const tableData = [];
       this.polylineObj && this.polylineObj.setMap(null);
-      this.setState({markers: []});
+      this.setState({ markers: [] });
       multipleDeviceResponse.forEach(responseData => {
         if (responseData.length) {
           const start = 0;
@@ -422,7 +422,7 @@ export default class Trace extends Component {
 
   playTrace() {
     // start animation first time. 
-    this.setState({
+    this.state.markers.length > 0 && this.setState({
       isPlaying: !this.state.isPlaying,
       isStop: false,
       isPaused: false
