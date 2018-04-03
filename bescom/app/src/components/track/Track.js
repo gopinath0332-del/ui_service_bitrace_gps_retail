@@ -141,6 +141,8 @@ export default class Track extends Component {
       this.setState({
         currentDevice: data[0]
       });
+      this.currentMarker.setMap(null);
+      this.currentMarker = null;
       this.getVehicleLatLng(data[0]);
     }).catch(error => {
       console.error("Error in getVechicleById: ", error);
@@ -198,7 +200,7 @@ export default class Track extends Component {
         });
 
         map.setCenter({ lat: parseFloat(response.lat), lng: parseFloat(response.lng) });
-        // map.setZoom(17);
+        map.setZoom(18);
         this.calcRoute();
       }
     } catch (error) {
