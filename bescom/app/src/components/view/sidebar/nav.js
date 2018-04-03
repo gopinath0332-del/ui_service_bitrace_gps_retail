@@ -1,7 +1,7 @@
 export default {
   items: [{
     name: 'Home',
-    url: '/',
+    url: '/home',
     icon: 'fa fa-home'
   }, {
     name: 'Track',

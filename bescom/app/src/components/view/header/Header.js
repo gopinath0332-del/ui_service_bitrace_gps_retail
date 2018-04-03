@@ -44,7 +44,7 @@ class Header extends Component {
         <NavbarToggler className="d-lg-none" onClick={this.mobileSidebarToggle}>
           <span className="fa fa-bars menu-bars"/>
         </NavbarToggler>
-        <NavbarBrand href="./"/>
+        <NavbarBrand href="./home"/>
         <NavbarToggler className="d-md-down-none" onClick={this.sidebarToggle}>
           <span className="fa fa-bars menu-bars"/>
         </NavbarToggler>
