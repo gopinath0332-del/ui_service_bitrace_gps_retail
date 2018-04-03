@@ -22,315 +22,382 @@ import MapContainer from "../maps/MapContainer";
  * @extends {Component}
  */
 @connect((store) => {
-   return {
-      ...store.app
-   }
+  return {
+    ...store.app
+  }
 })
 @autobind
 export default class Track extends Component {
-   constructor(args) {
-      super(args);
-      this.continuePoll = true;
-      this.hasPollStarted = false;
-      this.pollInterval = 3000;
-      const currentVehicle = queryString.parse(this.props.location.search);
-      this.state = {
-         currentVehicle: Object.keys(currentVehicle).length ? parseInt(currentVehicle.id, 10) : null,
-         currentDevice: null,
-         vehicles: [],
-         deviceData: {}
-      };
-      this.currentMarker = null;
-      this.endLocation = {};
-      this.polyline = null;
-      this.poly2 = null;
-      this.step = 1;
-      this.eol = null;
-      this.timerHandle = null;
-      this.lastVertex = 1;
-   }
-   componentWillMount() {
-      this.initTrack();
-   }
+  constructor(args) {
+    super(args);
+    this.continuePoll = true;
+    this.hasPollStarted = false;
+    this.pollInterval = 3000;
+    const currentVehicle = queryString.parse(this.props.location.search);
+    this.state = {
+      currentVehicle: Object.keys(currentVehicle).length ? parseInt(currentVehicle.id, 10) : null,
+      currentDevice: null,
+      vehicles: [],
+      deviceData: {}
+    };
+    this.currentMarker = null;
+    this.endLocation = {};
+    this.polyline = null;
+    this.poly2 = null;
+    this.step = 1;
+    this.eol = null;
+    this.timerHandle = null;
+    this.lastVertex = 1;
+  }
+  componentWillMount() {
+    this.initTrack();
+  }
 
-   componentDidMount() {
-      dashboardService.getTrackDetails().then(({ data }) => {
-         this.props.dispatch(actions.setDeviceDetails(data));
-      }).catch(error => {
-         console.error("error in getting device track details", error);
+  componentDidMount() {
+    dashboardService.getTrackDetails().then(({ data }) => {
+      this.props.dispatch(actions.setDeviceDetails(data));
+    }).catch(error => {
+      console.error("error in getting device track details", error);
+    });
+    console.log("component did mount::", this.state.currentDevice);
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.currentDevice === null && this.state.currentDevice) {
+      this.getVehicleLatLng();
+    }
+    if (Object.keys(this.state.deviceData).length > 0 && Object.keys(prevState.deviceData).length > 0 && (this.state.deviceData.lat != prevState.deviceData.lat || this.state.deviceData.lng != prevState.deviceData.lng)) {
+      console.log("componet lat & lng updated");
+    }
+  }
+  componentWillUnmount() {
+    // Terminate poll cycle once component removed.
+    this.continuePoll = false;
+    clearTimeout(this.timerHandle);
+  }
+
+  /**
+   * Method to track vehicle lat & lng
+   * 
+   * @memberof Track
+   */
+  getVehicleLatLng(id = this.state.currentDevice) {
+    trackService.getVehicleLatLngById(id).then(({ data }) => {
+      const [deviceData = {}] = AppUtil.getDeviceDetails(data, this.props.deviceDetails);
+      this.setState({ deviceData }, () => {
+        !this.hasPollStarted && this.getLiveLatLng();
+        this.hasPollStarted = true;
       });
-      console.log("component did mount::", this.state.currentDevice);
-   }
+    }).catch(error => {
+      console.error("Error in getting live tracking:::", error);
+    });
+  }
 
-   componentDidUpdate(prevProps, prevState) {
-      if (prevState.currentDevice === null && this.state.currentDevice) {
-         this.getVehicleLatLng();
-      }
-      if (Object.keys(this.state.deviceData).length > 0 && Object.keys(prevState.deviceData).length > 0 && (this.state.deviceData.lat != prevState.deviceData.lat || this.state.deviceData.lng != prevState.deviceData.lng)) {
-         console.log("componet lat & lng updated");
-      }
-   }
-   componentWillUnmount() {
-      // Terminate poll cycle once component removed.
-      this.continuePoll = false;
-      clearTimeout(this.timerHandle);
-   }
-
-   /**
-    * Method to track vehicle lat & lng
-    * 
-    * @memberof Track
-    */
-   getVehicleLatLng(id = this.state.currentDevice) {
-      trackService.getVehicleLatLngById(id).then(({ data }) => {
-         const [deviceData = {}] = AppUtil.getDeviceDetails(data, this.props.deviceDetails);
-         this.setState({ deviceData }, () => {
-            !this.hasPollStarted && this.getLiveLatLng();
-            this.hasPollStarted = true;
-         });
+  /**
+   * Method to track Live Lat & Lng of vehicle
+   * This method runs in conditional polling
+   * 
+   * @memberof Track
+   */
+  getLiveLatLng() {
+    if (this.continuePoll) {
+      trackService.getVehicleLiveLatLng(this.state.currentDevice, this.state.deviceData.timeString).then(({ data }) => {
+        const [deviceData = {}] = AppUtil.getDeviceDetails(data, this.props.deviceDetails);
+        this.setState({ deviceData }, () => {
+          this.updateMarker();
+        });
       }).catch(error => {
-         console.error("Error in getting live tracking:::", error);
+        console.error("Error in live locations:::", error);
       });
-   }
+      setTimeout(() => this.getLiveLatLng(), this.pollInterval);
+    }
+  }
 
-   /**
-    * Method to track Live Lat & Lng of vehicle
-    * This method runs in conditional polling
-    * 
-    * @memberof Track
-    */
-   getLiveLatLng() {
-      if (this.continuePoll) {
-         trackService.getVehicleLiveLatLng(this.state.currentDevice, this.state.deviceData.timeString).then(({ data }) => {
-            const [deviceData = {}] = AppUtil.getDeviceDetails(data, this.props.deviceDetails);
-            this.setState({ deviceData }, () => {
-               this.calcRoute();
-            });
-         }).catch(error => {
-            console.error("Error in live locations:::", error);
-         });
-         setTimeout(() => this.getLiveLatLng(), this.pollInterval);
-      }
-   }
+  initTrack() {
+    try {
+      trackService.getVehicles().then(({ data }) => {
+        this.setState({ vehicles: data });
+      }).catch(error => {
+        console.error("Error in getting vehicles::", error);
+      });
 
-   initTrack() {
-      try {
-         trackService.getVehicles().then(({ data }) => {
-            this.setState({ vehicles: data });
-         }).catch(error => {
-            console.error("Error in getting vehicles::", error);
-         });
+      this.state.currentVehicle && trackService.getVechicleById(this.state.currentVehicle).then(({ data }) => {
+        this.setState({
+          currentDevice: data[0]
+        });
+      }).catch(error => {
+        console.error("Error in getVechicleById: ", error);
+      });
+    } catch (error) {
+      console.error("Error in initializing track:::", error);
+    }
+  }
 
-         this.state.currentVehicle && trackService.getVechicleById(this.state.currentVehicle).then(({ data }) => {
-            this.setState({
-               currentDevice: data[0]
-            });
-         }).catch(error => {
-            console.error("Error in getVechicleById: ", error);
-         });
-      } catch (error) {
-         console.error("Error in initializing track:::", error);
-      }
-   }
-
-   handleVehicleChange(event, index, value) {
+  handleVehicleChange(event, index, value) {
+    this.setState({
+      currentVehicle: value
+    });
+    trackService.getVechicleById(value).then(({ data }) => {
       this.setState({
-         currentVehicle: value
+        currentDevice: data[0]
       });
-      trackService.getVechicleById(value).then(({ data }) => {
-         this.setState({
-            currentDevice: data[0]
-         });
-         this.getVehicleLatLng(data[0]);
-      }).catch(error => {
-         console.error("Error in getVechicleById: ", error);
-      });
-   }
-   getMapConfig() {
-      let config = {
-         zoom: 17
+      this.getVehicleLatLng(data[0]);
+    }).catch(error => {
+      console.error("Error in getVechicleById: ", error);
+    });
+  }
+  getMapConfig() {
+    let config = {
+      zoom: 17
+    };
+    if (Object.keys(this.state.deviceData).length) {
+      config = {
+        ...config,
+        center: {
+          lat: parseFloat(this.state.deviceData.lat),
+          lng: parseFloat(this.state.deviceData.lng)
+        }
       };
-      if (Object.keys(this.state.deviceData).length) {
-         config = {
-            ...config,
-            center: {
-               lat: parseFloat(this.state.deviceData.lat),
-               lng: parseFloat(this.state.deviceData.lng)
-            }
-         };
-      }
-      return config;
-   }
+    }
+    return config;
+  }
 
-   onMarkerCreated(marker) {
-      this.currentMarker = marker;
-   }
-
-   /**
-    * Method to calculate route
-    * 
-    * @param {any} [marker=this.currentMarker] 
-    * @memberof Track
-    */
-   calcRoute(marker = this.currentMarker) {
-      try {
-         this.timerHandle && clearTimeout(this.timerHandle);
-         const map = this.mapContainer.getMap();
-         if (marker.tempLat != this.state.deviceData.lat && marker.tempLang != this.state.deviceData.lng) {
-            console.log("calculating route");
-            let path = [{
-               lat: parseFloat(marker.tempLat),
-               lng: parseFloat(marker.tempLang)
-            }, {
-               lat: parseFloat(this.state.deviceData.lat),
-               lng: parseFloat(this.state.deviceData.lng)
-            }];
-            this.endLocation = {
-               latlng: new google.maps.LatLng(parseFloat(this.state.deviceData.lat), parseFloat(this.state.deviceData.lng))
-            };
-            this.polyline = new google.maps.Polyline({
-               path,
-               geodesic: true,
-               strokeWeight: 0
-            });
-            this.polyline.setMap(map);
-
-            //calculate distance
-            /* let distance = this.getDistance(marker.tempLat, marker.tempLang, this.state.deviceData.lat, this.state.deviceData.lng);
-            this.step = parseInt(distance/50); */
-            marker.tempLat = this.state.deviceData.lat;
-            marker.tempLang = this.state.deviceData.lng;
-            this.startAnimation(marker, map);
-         }
-      } catch (error) {
-         console.error("Error in calculating routes::", error);
-      }
-   }
-
-   /**
-    * start animation
-    * 
-    * @param {any} marker 
-    * @param {any} map 
-    * @memberof Track
-    */
-   startAnimation(marker, map) {
-      this.eol = this.polyline.Distance();
-      map.setCenter(this.polyline.getPath().getAt(0));
-      marker.setPosition(this.polyline.getPath().getAt(0));
-      marker.setMap(map);
-      this.poly2 = new google.maps.Polyline({
-         path: [this.polyline.getPath().getAt(0)],
-         strokeWeight: 0
-      });
-      setTimeout(() => this.animate(1, marker, this.state.currentVehicle, map), 100);
-   }
-
-   /**
-    * function to animate marker
-    * 
-    * @param {any} d 
-    * @param {any} markerObj 
-    * @param {any} [vehicleId=this.state.currentVehicle] 
-    * @memberof Track
-    */
-   animate(d, markerObj, vehicleId = this.state.currentVehicle, map) {
-      if (d > this.eol) {
-         map.panTo(this.endLocation.latlng);
-         markerObj.setPosition(this.endLocation.latlng);
-         //TODO: check this method b4 firing live lat lng
-         this.getLiveLatLng();
-         return;
-      }
-      let p = this.polyline.GetPointAtDistance(d);
-      map.panTo(p);
-      let lastPosn = markerObj.getPosition();
-      markerObj.setPosition(p);
-      let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
-      /* icon.rotation = heading;
-      markerObj.setIcon(icon); */
-      this.updatePoly(d);
-
-      this.timerHandle = setTimeout(function () { this.animate((d + this.step), markerObj, vehicleId, map); }, 100);
-   }
-
-   updatePoly(d) {
-      // Spawn a new polyline every 20 vertices, because updating a 100-vertex poly is too slow
-      if (this.poly2.getPath().getLength() > 20) {
-         this.poly2 = new google.maps.Polyline([this.polyline.getPath().getAt(this.lastVertex - 1)]);
-         // map.addOverlay(poly2)
-      }
-
-      if (this.polyline.GetIndexAtDistance(d) < this.lastVertex + 2) {
-         if (this.poly2.getPath().getLength() > 1) {
-            this.poly2.getPath().removeAt(this.poly2.getPath().getLength() - 1);
-         }
-         this.poly2.getPath().insertAt(this.poly2.getPath().getLength(), this.polyline.GetPointAtDistance(d));
+  /**
+   * Method to create/update marker on map
+   * 
+   * @param {any} [response=this.state.deviceData] 
+   * @memberof Track
+   */
+  updateMarker(response = this.state.deviceData) {
+    try {
+      const map = this.mapContainer.getMap();
+      let infoWindow = new google.maps.InfoWindow();
+      const infoContent = this.getMarkerInfoWindow(response);
+      if (this.currentMarker) {
+        infoWindow = this.currentMarker.infoWindow;
+        infoWindow.setContent(infoContent);
       } else {
-         this.poly2.getPath().insertAt(this.poly2.getPath().getLength(), this.endLocation.latlng);
+        this.currentMarker = new google.maps.Marker({
+          position: new google.maps.LatLng(response.lat, response.lng),
+          map: map,
+          icon: `resources/resources/images/${response.icon}`
+        });
+        this.currentMarker.item = { ...response };
+        this.currentMarker.id = response.deviceId;
+        this.currentMarker.infoWindow = infoWindow;
+        this.currentMarker.tempLat = response.lat;
+        this.currentMarker.tempLang = response.lng;
+
+        infoWindow.setContent(infoContent);
+        infoWindow.open(map, this.currentMarker);
+
+
+        google.maps.event.addListener(this.currentMarker, "click", () => {
+          infoWindow.setContent(infoContent);
+          infoWindow.open(map, this.currentMarker);
+        });
+
+        map.setCenter({ lat: parseFloat(response.lat), lng: parseFloat(response.lng) });
+        // map.setZoom(17);
+        this.calcRoute();
       }
-   }
+    } catch (error) {
+      console.error("Error in create/update marker:::", error);
+    }
+  }
 
-   /**
-    * Method to calculate dsistance between two points
-    * 
-    * @param {*} p1Lat 
-    * @param {*} p1Lng 
-    * @param {*} p2Lat 
-    * @param {*} p2Lng 
-    */
-   getDistance(p1Lat, p1Lng, p2Lat, p2Lng) {
-      let R = 6378137; // Earth’s mean radius in meter
-      let dLat = rad(p2Lat - p1Lat);
-      let dLong = rad(p2Lng - p1Lng);
-      let a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-         Math.cos(rad(p1Lat)) * Math.cos(rad(p2Lat)) *
-         Math.sin(dLong / 2) * Math.sin(dLong / 2);
-      let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      let d = R * c;
-      return d; // returns the distance in meter
-   }
+  getMarkerInfoWindow(item) {
+    return `<div class="col col-md-12 marker-info-content">
+      <div class="row">
+        <div class="col col-md-6 label">Vehicle Number :</div>
+        <div class="col col-md-6">${item.vehicleNumber}</div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Driver Name :</div>
+        <div class="col col-md-6">${item.employeeName}</div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Speed :</div>
+        <div class="col col-md-6">${item.speed} km</div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Latitude :</div>
+        <div class="col col-md-6">${item.lat}</div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Longitude :</div>
+        <div class="col col-md-6">${item.lng}</div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Last Track Time :</div>
+        <div class="col col-md-6">${item.lastTrackTime}</div>
+      </div>
+    </div>`;
+  }
 
-   render() {
-      return (<div className={style.track}>
-         <div className="track-bar">
+  /**
+   * Method to calculate route
+   * 
+   * @param {any} [marker=this.currentMarker] 
+   * @memberof Track
+   */
+  calcRoute(marker = this.currentMarker) {
+    try {
+      this.timerHandle && clearTimeout(this.timerHandle);
+      const map = this.mapContainer.getMap();
+      if (marker.tempLat != this.state.deviceData.lat && marker.tempLang != this.state.deviceData.lng) {
+        console.log("calculating route");
+        let path = [{
+          lat: parseFloat(marker.tempLat),
+          lng: parseFloat(marker.tempLang)
+        }, {
+          lat: parseFloat(this.state.deviceData.lat),
+          lng: parseFloat(this.state.deviceData.lng)
+        }];
+        this.endLocation = {
+          latlng: new google.maps.LatLng(parseFloat(this.state.deviceData.lat), parseFloat(this.state.deviceData.lng))
+        };
+        this.polyline = new google.maps.Polyline({
+          path,
+          geodesic: true,
+          strokeWeight: 0
+        });
+        this.polyline.setMap(map);
+
+        //calculate distance
+        /* let distance = this.getDistance(marker.tempLat, marker.tempLang, this.state.deviceData.lat, this.state.deviceData.lng);
+        this.step = parseInt(distance/50); */
+        marker.tempLat = this.state.deviceData.lat;
+        marker.tempLang = this.state.deviceData.lng;
+        this.startAnimation(marker, map);
+      }
+    } catch (error) {
+      console.error("Error in calculating routes::", error);
+    }
+  }
+
+  /**
+   * start animation
+   * 
+   * @param {any} marker 
+   * @param {any} map 
+   * @memberof Track
+   */
+  startAnimation(marker, map) {
+    this.eol = this.polyline.Distance();
+    map.setCenter(this.polyline.getPath().getAt(0));
+    marker.setPosition(this.polyline.getPath().getAt(0));
+    marker.setMap(map);
+    this.poly2 = new google.maps.Polyline({
+      path: [this.polyline.getPath().getAt(0)],
+      strokeWeight: 0
+    });
+    setTimeout(() => this.animate(1, marker, this.state.currentVehicle, map), 100);
+  }
+
+  /**
+   * function to animate marker
+   * 
+   * @param {any} d 
+   * @param {any} markerObj 
+   * @param {any} [vehicleId=this.state.currentVehicle] 
+   * @memberof Track
+   */
+  animate(d, markerObj, vehicleId = this.state.currentVehicle, map) {
+    if (d > this.eol) {
+      map.panTo(this.endLocation.latlng);
+      markerObj.setPosition(this.endLocation.latlng);
+      //TODO: check this method b4 firing live lat lng
+      this.getLiveLatLng();
+      return;
+    }
+    let p = this.polyline.GetPointAtDistance(d);
+    map.panTo(p);
+    let lastPosn = markerObj.getPosition();
+    markerObj.setPosition(p);
+    let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
+    /* icon.rotation = heading;
+    markerObj.setIcon(icon); */
+    this.updatePoly(d);
+
+    this.timerHandle = setTimeout(function () { this.animate((d + this.step), markerObj, vehicleId, map); }, 100);
+  }
+
+  updatePoly(d) {
+    // Spawn a new polyline every 20 vertices, because updating a 100-vertex poly is too slow
+    if (this.poly2.getPath().getLength() > 20) {
+      this.poly2 = new google.maps.Polyline([this.polyline.getPath().getAt(this.lastVertex - 1)]);
+      // map.addOverlay(poly2)
+    }
+
+    if (this.polyline.GetIndexAtDistance(d) < this.lastVertex + 2) {
+      if (this.poly2.getPath().getLength() > 1) {
+        this.poly2.getPath().removeAt(this.poly2.getPath().getLength() - 1);
+      }
+      this.poly2.getPath().insertAt(this.poly2.getPath().getLength(), this.polyline.GetPointAtDistance(d));
+    } else {
+      this.poly2.getPath().insertAt(this.poly2.getPath().getLength(), this.endLocation.latlng);
+    }
+  }
+
+  /**
+   * Method to calculate dsistance between two points
+   * 
+   * @param {*} p1Lat 
+   * @param {*} p1Lng 
+   * @param {*} p2Lat 
+   * @param {*} p2Lng 
+   */
+  getDistance(p1Lat, p1Lng, p2Lat, p2Lng) {
+    let R = 6378137; // Earth’s mean radius in meter
+    let dLat = rad(p2Lat - p1Lat);
+    let dLong = rad(p2Lng - p1Lng);
+    let a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(rad(p1Lat)) * Math.cos(rad(p2Lat)) *
+      Math.sin(dLong / 2) * Math.sin(dLong / 2);
+    let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    let d = R * c;
+    return d; // returns the distance in meter
+  }
+
+  render() {
+    return (<div className={style.track}>
+      <div className="track-bar">
+        {
+          this.state.vehicles.length > 0 &&
+          <SelectField hintText="Select a vehicle"
+            className="vehicle-list"
+            floatingLabelFixed
+            autoWidth
+            value={this.state.currentVehicle}
+            maxHeight={200}
+            onChange={this.handleVehicleChange}>
             {
-               this.state.vehicles.length > 0 &&
-               <SelectField hintText="Select a vehicle"
-                  className="vehicle-list"
-                  floatingLabelFixed
-                  autoWidth
-                  value={this.state.currentVehicle}
-                  maxHeight={200}
-                  onChange={this.handleVehicleChange}>
-                  {
-                     this.state.vehicles.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
-                  }
-               </SelectField>
+              this.state.vehicles.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
             }
-         </div>
-         <div className="map-container">
-            <MapContainer ref={c => this.mapContainer = c}
-               makerDetails={[this.state.deviceData]}
-               onMarkerCreated={this.onMarkerCreated}
-               mapConfig={this.getMapConfig()} />
-         </div>
-         {
-            Object.keys(this.state.deviceData).length &&
-            <div className="speedGauge">
-               <ReactSpeedometer maxValue={150}
-                  startColor="#84e184"
-                  endColor="red"
-                  segments={12}
-                  height={200}
-                  textColor="black"
-                  needleTransitionDuration={4000}
-                  needleTransition="easeElastic"
-                  value={parseInt(this.state.deviceData.speed)}
-                  valueFormat="d"
-               />
-            </div>
-         }
-      </div>)
-   }
+          </SelectField>
+        }
+      </div>
+      <div className="map-container">
+        <MapContainer ref={c => this.mapContainer = c}
+          mapConfig={this.getMapConfig()} />
+      </div>
+      {
+        Object.keys(this.state.deviceData).length &&
+        <div className="speedGauge">
+          <ReactSpeedometer maxValue={150}
+            startColor="#84e184"
+            endColor="red"
+            segments={12}
+            height={200}
+            textColor="black"
+            needleTransitionDuration={4000}
+            needleTransition="easeElastic"
+            value={parseInt(this.state.deviceData.speed)}
+            valueFormat="d"
+          />
+        </div>
+      }
+    </div>)
+  }
 }
