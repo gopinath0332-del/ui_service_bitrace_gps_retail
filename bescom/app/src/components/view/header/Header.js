@@ -1,12 +1,16 @@
-import React, {Component} from "react";
-import {withRouter} from "react-router-dom";
-import {autobind} from 'core-decorators';
+import React, { Component } from "react";
+import { withRouter } from "react-router-dom";
+import { autobind } from 'core-decorators';
 import {
   NavbarToggler,
   NavbarBrand,
+  DropdownMenu,
+  DropdownItem
 } from 'reactstrap';
 import util from "../../../util/appUtil";
 import styles from "./header.less";
+
+import * as appService from "../../../services/appService";
 
 /**
  * App header class
@@ -17,6 +21,12 @@ import styles from "./header.less";
 @autobind
 class Header extends Component {
 
+  constructor(args) {
+    super(args);
+    this.state = {
+      isOpen: false
+    };
+  }
   sidebarToggle(e) {
     e.preventDefault();
     document.body.classList.toggle('sidebar-hidden');
@@ -35,6 +45,16 @@ class Header extends Component {
   asideToggle(e) {
     e.preventDefault();
     document.body.classList.toggle('aside-menu-hidden');
+    this.setState({
+      isOpen: !this.state.isOpen
+    });
+  }
+
+  logout(){
+    this.setState({
+      isOpen: false
+    });
+    appService.logout();
   }
 
   render() {
@@ -42,17 +62,22 @@ class Header extends Component {
     return (
       <header className={baseClass}>
         <NavbarToggler className="d-lg-none" onClick={this.mobileSidebarToggle}>
-          <span className="fa fa-bars menu-bars"/>
+          <span className="fa fa-bars menu-bars" />
         </NavbarToggler>
-        <NavbarBrand href="./home"/>
+        <NavbarBrand href="./home" />
         <NavbarToggler className="d-md-down-none" onClick={this.sidebarToggle}>
-          <span className="fa fa-bars menu-bars"/>
+          <span className="fa fa-bars menu-bars" />
         </NavbarToggler>
         <h4 className="app-title mr-auto">Vehicle Monitoring System</h4>
         <label className="app-user-name"> {util.getUsername()}</label>
         <NavbarToggler className="d-md-down-none" onClick={this.asideToggle}>
-          <i className="fa fa-cog settings"/>
+          <i className="fa fa-user settings" />
         </NavbarToggler>
+        {
+          this.state.isOpen && <div className="menu-container">
+            <DropdownItem onClick={this.logout}><i className="fa fa-lock"/>Logout</DropdownItem>
+          </div>
+        }
       </header>
     );
   }
