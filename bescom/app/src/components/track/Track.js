@@ -152,7 +152,7 @@ export default class Track extends Component {
     let config = {
       zoom: 15
     };
-    if (Object.keys(this.state.deviceData).length) {
+    /* if (Object.keys(this.state.deviceData).length) {
       config = {
         ...config,
         center: {
@@ -160,7 +160,7 @@ export default class Track extends Component {
           lng: parseFloat(this.state.deviceData.lng)
         }
       };
-    }
+    } */
     return config;
   }
 
@@ -182,7 +182,7 @@ export default class Track extends Component {
         this.currentMarker = new google.maps.Marker({
           position: new google.maps.LatLng(response.lat, response.lng),
           map: map,
-          icon: `resources/resources/images/${response.icon}`
+          icon: AppUtil.getTraceVehicleIcon()
         });
         this.currentMarker.item = { ...response };
         this.currentMarker.id = response.deviceId;
@@ -200,7 +200,7 @@ export default class Track extends Component {
         });
 
         map.setCenter({ lat: parseFloat(response.lat), lng: parseFloat(response.lng) });
-        map.setZoom(18);
+        map.setZoom(16);
       }
       this.calcRoute();
     } catch (error) {
@@ -324,11 +324,9 @@ export default class Track extends Component {
     let lastPosn = markerObj.getPosition();
     markerObj.setPosition(p);
     let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
-    // const icon = markerObj.getIcon();
-    // const icon = markerObj.getIcon();
-    
-    /* icon.rotation = heading;
-    markerObj.setIcon(icon); */
+    const icon = markerObj.getIcon();
+    icon.rotation = heading;
+    markerObj.setIcon(icon);
     this.updatePoly(d);
 
     this.timerHandle = setTimeout(() => { this.animate((d + this.step), markerObj, vehicleId, map); }, 100);
