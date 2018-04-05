@@ -16,7 +16,6 @@ import AppUtil from "../../util/appUtil";
 import * as trackService from "../../services/trackService";
 import * as traceService from "../../services/traceServices";
 
-import dummyData from "./getTraceDetailsForVehicle";
 
 
 @connect((store) => {
@@ -535,7 +534,7 @@ export default class Trace extends Component {
   }
 
   getMarkers() {
-    if (Object.keys(this.state.deviceData).length) {
+    if (Object.keys(this.state.deviceData).length && this.state.markers.length) {
       let [startMarker, endMarker, ...markers] = this.state.markers;
       startMarker = {
         ...this.state.deviceData,
