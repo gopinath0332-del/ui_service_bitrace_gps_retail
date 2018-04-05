@@ -50,11 +50,15 @@ class Header extends Component {
     });
   }
 
-  logout(){
+  logout() {
     this.setState({
       isOpen: false
     });
-    appService.logout();
+    appService.logout().then(response => {
+      window.location.href = location.origin + window.location.pathname.substr(0, window.location.pathname.lastIndexOf('/'));
+    }).catch(error => {
+      console.error("Error in log out applications::", error);
+    });
   }
 
   render() {
@@ -75,7 +79,7 @@ class Header extends Component {
         </NavbarToggler>
         {
           this.state.isOpen && <div className="menu-container">
-            <DropdownItem onClick={this.logout}><i className="fa fa-lock"/>Logout</DropdownItem>
+            <DropdownItem onClick={this.logout}><i className="fa fa-lock" />Logout</DropdownItem>
           </div>
         }
       </header>
