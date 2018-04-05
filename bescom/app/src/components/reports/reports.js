@@ -14,12 +14,13 @@ import style from "./reports.less";
  */
 @connect((store) => {
    return {
-      ...store.dashboard
+      ...store.reports
    }
 })
 @autobind
 class Reports extends Component {
    render() {
+      console.log(this.props);
       const baseClass = ["col", "col-md-12", "dashboard", style.reports].join(" ");
       return (<div className={baseClass}>Reports pge</div>);
    }
