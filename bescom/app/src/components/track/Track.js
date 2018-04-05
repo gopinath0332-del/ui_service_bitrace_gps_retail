@@ -11,6 +11,7 @@ import * as dashboardService from "../../services/dashboardService";
 import * as trackService from "../../services/trackService";
 import AppUtil from "../../util/appUtil";
 import Loader from "../view/Loader"
+import * as constants from "../../util/constants";
 
 import MapContainer from "../maps/MapContainer";
 
@@ -179,10 +180,19 @@ export default class Track extends Component {
         infoWindow = this.currentMarker.infoWindow;
         infoWindow.setContent(infoContent);
       } else {
+        let fillColor = "#2d862d";
+        if (response.engineStatus == constants.vehicleOff) {
+          fillColor = "#990000";
+        } else if (response.engineStatus == constants.vehicleIdle) {
+          fillColor = "#2929a3";
+        }
         this.currentMarker = new google.maps.Marker({
           position: new google.maps.LatLng(response.lat, response.lng),
           map: map,
-          icon: AppUtil.getTraceVehicleIcon()
+          icon: {
+            ...AppUtil.getTraceVehicleIcon(),
+            fillColor
+          }
         });
         this.currentMarker.item = { ...response };
         this.currentMarker.id = response.deviceId;
