@@ -150,7 +150,7 @@ export default class Track extends Component {
   }
   getMapConfig() {
     let config = {
-      zoom: 17
+      zoom: 15
     };
     if (Object.keys(this.state.deviceData).length) {
       config = {
@@ -201,8 +201,8 @@ export default class Track extends Component {
 
         map.setCenter({ lat: parseFloat(response.lat), lng: parseFloat(response.lng) });
         map.setZoom(18);
-        this.calcRoute();
       }
+      this.calcRoute();
     } catch (error) {
       console.error("Error in create/update marker:::", error);
     }
@@ -267,8 +267,11 @@ export default class Track extends Component {
         this.polyline.setMap(map);
 
         //calculate distance
-        /* let distance = this.getDistance(marker.tempLat, marker.tempLang, this.state.deviceData.lat, this.state.deviceData.lng);
-        this.step = parseInt(distance/50); */
+        let distance = this.getDistance(marker.tempLat, marker.tempLang, this.state.deviceData.lat, this.state.deviceData.lng);
+        this.step = parseInt(distance / 50);
+        if (this.step == 0 || this.step == "0") {
+          this.step = 1;
+        }
         marker.tempLat = this.state.deviceData.lat;
         marker.tempLang = this.state.deviceData.lng;
         this.startAnimation(marker, map);
@@ -294,7 +297,10 @@ export default class Track extends Component {
       path: [this.polyline.getPath().getAt(0)],
       strokeWeight: 0
     });
-    setTimeout(() => this.animate(1, marker, this.state.currentVehicle, map), 100);
+
+    setTimeout(() => {
+      this.animate(1, marker, this.state.currentVehicle, map);
+    }, 100);
   }
 
   /**
@@ -318,11 +324,14 @@ export default class Track extends Component {
     let lastPosn = markerObj.getPosition();
     markerObj.setPosition(p);
     let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
+    // const icon = markerObj.getIcon();
+    // const icon = markerObj.getIcon();
+    
     /* icon.rotation = heading;
     markerObj.setIcon(icon); */
     this.updatePoly(d);
 
-    this.timerHandle = setTimeout(function () { this.animate((d + this.step), markerObj, vehicleId, map); }, 100);
+    this.timerHandle = setTimeout(() => { this.animate((d + this.step), markerObj, vehicleId, map); }, 100);
   }
 
   updatePoly(d) {
@@ -341,7 +350,9 @@ export default class Track extends Component {
       this.poly2.getPath().insertAt(this.poly2.getPath().getLength(), this.endLocation.latlng);
     }
   }
-
+  rad(x) {
+    return x * Math.PI / 180;
+  }
   /**
    * Method to calculate dsistance between two points
    * 
@@ -352,10 +363,10 @@ export default class Track extends Component {
    */
   getDistance(p1Lat, p1Lng, p2Lat, p2Lng) {
     let R = 6378137; // Earth’s mean radius in meter
-    let dLat = rad(p2Lat - p1Lat);
-    let dLong = rad(p2Lng - p1Lng);
+    let dLat = this.rad(p2Lat - p1Lat);
+    let dLong = this.rad(p2Lng - p1Lng);
     let a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(rad(p1Lat)) * Math.cos(rad(p2Lat)) *
+      Math.cos(this.rad(p1Lat)) * Math.cos(this.rad(p2Lat)) *
       Math.sin(dLong / 2) * Math.sin(dLong / 2);
     let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     let d = R * c;
