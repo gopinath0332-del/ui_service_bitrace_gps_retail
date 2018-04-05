@@ -34,13 +34,14 @@ class Reports extends Component {
          console.error("Error in getting vehicle list:::", error);
       })
    }
-   handleVehicleChange(value) {
+   handleVehicleChange(event, index, value) {
       this.props.dispatch(actions.setReportVehicle(value));
    }
    render() {
       const baseClass = ["col", "col-md-12", "reports", style.reports].join(" ");
       return (<div className={baseClass}>
          <Filter selectedVehicle={this.props.selectedVehicle}
+            handleVehicleChange={this.handleVehicleChange}
             vehicleList={this.props.vehicleList}
          />
          <div className="report-content">

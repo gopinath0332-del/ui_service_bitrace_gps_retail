@@ -4,6 +4,11 @@
   .filter-bar {
     border-bottom: 1px solid #ccc;
     height: @filterHeight;
+    display: flex;
+    label {
+      padding-top: 0.8rem;
+      margin-right: 0.5rem;
+    }
   }
   .report-content {
     height: calc(~"100% - " @filterHeight);
