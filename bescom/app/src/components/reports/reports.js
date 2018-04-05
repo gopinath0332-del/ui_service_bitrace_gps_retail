@@ -25,25 +25,18 @@ import * as trackService from "../../services/trackService";
 class Reports extends Component {
    constructor(args) {
       super(args);
-      this.state = {};
+      this.state = {
+         vehicles: []
+      };
    }
-   componentDidMount() {
-      trackService.getVehicles().then(({ data }) => {
-         this.props.dispatch(actions.setReportVehicles(data));
-      }).catch(error => {
-         console.error("Error in getting vehicle list:::", error);
-      })
-   }
-   handleVehicleChange(event, index, value) {
+   handleVehicleChange(value) {
       this.props.dispatch(actions.setReportVehicle(value));
    }
    render() {
       const baseClass = ["col", "col-md-12", "reports", style.reports].join(" ");
       return (<div className={baseClass}>
          <Filter selectedVehicle={this.props.selectedVehicle}
-            handleVehicleChange={this.handleVehicleChange}
-            vehicleList={this.props.vehicleList}
-         />
+            handleVehicleChange={this.handleVehicleChange} />
          <div className="report-content">
          </div>
       </div>);

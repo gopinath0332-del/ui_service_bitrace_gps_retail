@@ -1,8 +1,9 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
-
-
 import { SelectField, MenuItem, DatePicker, TimePicker, Popover, Menu } from 'material-ui';
+
+
+import * as trackService from "../../services/trackService";
 
 /**
  * Reports filter bar
@@ -17,8 +18,19 @@ export default class Filter extends Component {
       super(args);
       this.state = {
          filter: 0,
-         open: false
+         open: false,
+         vehicles: [],
+         selectedVechicle: null
       };
+   }
+   componentDidMount() {
+      trackService.getVehicles().then(({ data }) => {
+         this.setState({
+            vehicles: data
+         });
+      }).catch(error => {
+         console.error("Error in getting vehicle list:::", error);
+      })
    }
    handleTimeChange(event, index, value) {
       this.setState({
@@ -39,18 +51,25 @@ export default class Filter extends Component {
       });
    }
 
+   handleVehicleChange(evt, index, value) {
+      this.setState({
+         selectedVechicle: value
+      });
+      this.props.handleVehicleChange(value);
+   }
+
    render() {
       return (<div className="filter-bar">
          <label>Vehicles: </label>
          <SelectField hintText="Select a vehicle"
             className="vehicle-list"
             floatingLabelFixed
-            value={this.props.selectedVehicle}
+            value={this.state.selectedVechicle}
             maxHeight={200}
             autoWidth
-            onChange={this.props.handleVehicleChange}>
+            onChange={this.handleVehicleChange}>
             {
-               this.props.vehicleList.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
+               this.state.vehicles.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
             }
          </SelectField>
          <label>Filter:</label>
@@ -58,10 +77,11 @@ export default class Filter extends Component {
             value={this.state.filter}
             style={{ width: 150 }}
             onChange={this.handleTimeChange}>
-            <MenuItem value={0} primaryText="Weekly" />
-            <MenuItem value={1} primaryText="Monthly" />
-            <MenuItem value={2} primaryText="Quarterly" />
-            <MenuItem value={3} primaryText="Custom" />
+            <MenuItem value={0} primaryText="1 Week" />
+            <MenuItem value={1} primaryText="3 Weeks" />
+            <MenuItem value={2} primaryText="1 Month" />
+            <MenuItem value={3} primaryText="3 Months" />
+            <MenuItem value={4} primaryText="Custom" />
          </SelectField>
       </div>)
    }
