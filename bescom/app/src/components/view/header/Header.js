@@ -7,6 +7,7 @@ import {
   DropdownMenu,
   DropdownItem
 } from 'reactstrap';
+import { IconMenu, MenuItem, IconButton } from "material-ui";
 import util from "../../../util/appUtil";
 import styles from "./header.less";
 
@@ -74,14 +75,10 @@ class Header extends Component {
         </NavbarToggler>
         <h4 className="app-title mr-auto">Vehicle Monitoring System</h4>
         <label className="app-user-name"> {util.getUsername()}</label>
-        <NavbarToggler className="d-md-down-none" onClick={this.asideToggle}>
-          <i className="fa fa-user settings" />
-        </NavbarToggler>
-        {
-          this.state.isOpen && <div className="menu-container">
-            <DropdownItem onClick={this.logout}><i className="fa fa-lock" />Logout</DropdownItem>
-          </div>
-        }
+        <IconMenu iconButtonElement={<i className="fa fa-user settings" />}>
+          <MenuItem primaryText="About" className="app-info" leftIcon={<i className="fa fa-info" />} />
+          <MenuItem className="log-out" primaryText="Logout" onClick={this.logout} leftIcon={<i className="fa fa-lock" />} />
+        </IconMenu>
       </header>
     );
   }

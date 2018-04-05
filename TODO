@@ -1,6 +1,6 @@
 Other: 
   ☐ user authentication changes @low 
-  ☐ Auto logout and login with invalid url (http://localhost:8080/app/home) @low 
+  ✔ Auto logout and login with invalid url (http://localhost:8080/app/home) @low @done(05/04/2018)
 
 Misc: 
   ☐ Adjust table body scrol.
@@ -16,7 +16,7 @@ Dashboard:
   ☐ Add name for icons (veh num)
   ✔ Status column to color icon @done(14/03/2018)
   ☐ hyper link in table veh number -> open info window
-  ☐ change side men icon colors - more white
+  ✔ change side men icon colors - more white @done(05/04/2018)
 
 Login: 
   ✔ small login & password reset  button @done(14/03/2018)
