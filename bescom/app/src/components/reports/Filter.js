@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 
 
-import { SelectField, MenuItem, DatePicker, TimePicker } from 'material-ui';
+import { SelectField, MenuItem, DatePicker, TimePicker, Popover, Menu } from 'material-ui';
 
 /**
  * Reports filter bar
@@ -16,12 +16,26 @@ export default class Filter extends Component {
    constructor(args) {
       super(args);
       this.state = {
-         filter: 0
+         filter: 0,
+         open: false
       };
    }
    handleTimeChange(event, index, value) {
       this.setState({
          filter: value
+      });
+   }
+
+   onCalenderClick(evt) {
+      this.setState({
+         anchorEl: evt.currentTarget,
+         open: true
+      });
+   }
+
+   handleRequestClose() {
+      this.setState({
+         open: false,
       });
    }
 
@@ -42,7 +56,7 @@ export default class Filter extends Component {
          <label>Filter:</label>
          <SelectField className="filter-time"
             value={this.state.filter}
-            autoWidth
+            style={{ width: 150 }}
             onChange={this.handleTimeChange}>
             <MenuItem value={0} primaryText="Weekly" />
             <MenuItem value={1} primaryText="Monthly" />
@@ -52,3 +66,17 @@ export default class Filter extends Component {
       </div>)
    }
 }
+
+/* 
+{
+   this.state.filter == 3 && <i class="fa fa-calendar filter-options" onClick={this.onCalenderClick} />
+}
+<Popover
+   open={this.state.open}
+   anchorEl={this.state.anchorEl}
+   anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+   targetOrigin={{ horizontal: 'left', vertical: 'top' }}
+   onRequestClose={this.handleRequestClose}>
+   <DatePicker hintText="Landscape Dialog" mode="landscape" />
+   <DatePicker hintText="Landscape Dialog" mode="landscape" />
+</Popover> */
