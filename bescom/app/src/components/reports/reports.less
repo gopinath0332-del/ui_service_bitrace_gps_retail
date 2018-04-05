@@ -1,3 +1,11 @@
+@filterHeight: 3rem;
 :local(.reports) {
   width: 100%;
+  .filter-bar {
+    border-bottom: 1px solid #ccc;
+    height: @filterHeight;
+  }
+  .report-content {
+    height: calc(~"100% - " @filterHeight);
+  }
 }

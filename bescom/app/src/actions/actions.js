@@ -25,3 +25,23 @@ export const setDeviceDetails = (payload) => ({
   type: actionTypes.SET_DEVICE_DETAILS,
   payload
 });
+
+
+/**
+ * Method to set vehicle in report
+ * @param {string} payload 
+ */
+export const setReportVehicle = (payload) => ({
+  type: actionTypes.SET_REPORT_VEHICLE,
+  payload
+})
+
+
+/**
+ * Method to set vehicles list in report screen
+ * @param {Array of objects} payload 
+ */
+export const setReportVehicles = (payload) => ({
+  type: actionTypes.SET_REPORT_VEHICLES_LIST,
+  payload
+});

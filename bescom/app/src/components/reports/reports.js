@@ -4,10 +4,14 @@ import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
 
 
+import Filter from "./Filter";
 
 import style from "./reports.less";
+import * as actions from "../../actions/actions";
+import * as trackService from "../../services/trackService";
+
 /**
- * 
+ * Class file for report screen
  * 
  * @class Reports
  * @extends {Component}
@@ -15,14 +19,33 @@ import style from "./reports.less";
 @connect((store) => {
    return {
       ...store.reports
-   }
+   };
 })
 @autobind
 class Reports extends Component {
+   constructor(args) {
+      super(args);
+      this.state = {};
+   }
+   componentDidMount() {
+      trackService.getVehicles().then(({ data }) => {
+         this.props.dispatch(actions.setReportVehicles(data));
+      }).catch(error => {
+         console.error("Error in getting vehicle list:::", error);
+      })
+   }
+   handleVehicleChange(value) {
+      this.props.dispatch(actions.setReportVehicle(value));
+   }
    render() {
-      console.log(this.props);
-      const baseClass = ["col", "col-md-12", "dashboard", style.reports].join(" ");
-      return (<div className={baseClass}>Reports pge</div>);
+      const baseClass = ["col", "col-md-12", "reports", style.reports].join(" ");
+      return (<div className={baseClass}>
+         <Filter selectedVehicle={this.props.selectedVehicle}
+            vehicleList={this.props.vehicleList}
+         />
+         <div className="report-content">
+         </div>
+      </div>);
    }
 }
 

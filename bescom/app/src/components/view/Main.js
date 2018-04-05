@@ -9,7 +9,7 @@ const PageNotFound = asyncComponent(() => import("../view/PageNotFound"));
 const Track = asyncComponent(() => import("../track/Track"));
 const Trace = asyncComponent(() => import("../trace/Trace"));
 const SibeBar = asyncComponent(() => import("../view/sidebar/Sidebar"));
-const Reports = asyncComponent(() => import("../reports/reports"));
+const Reports = asyncComponent(() => import("../reports/Reports"));
 
 
 const Main = () => (
