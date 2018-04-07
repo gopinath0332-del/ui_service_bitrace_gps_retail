@@ -1,0 +1,47 @@
+@barHeight: 4rem;
+:local(.track) {
+  width: 100%;
+  overflow: hidden;
+  .track-bar {
+    height: auto;
+    max-height: 3rem;
+    position: absolute;
+    z-index: 111;
+    background-color: white;
+    box-shadow: 2px 2px 2px 2px #ccc;
+    right: 1vw;
+    padding: 5px 5px 0px 5px;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+    .vehicle-list {
+      // width: 10.5rem !important;
+    }
+  }
+  .map-container {
+    // height: calc(~"100% - " @barHeight);
+  }
+  .speedGauge{
+    height: 210px;
+    width: 300px;
+    position: absolute;
+    right: 3rem;
+    bottom: 2px;
+  }
+  .marker-info-content{
+    width: 300px;
+    .row {
+      padding: 5px 0;
+      div {
+        font-size: 14px;
+        padding-left: 0;
+      }
+      .engine-status {
+        margin: 0 5px;
+      }
+      .label {
+        font-weight: bold;
+        text-align: right;
+      }
+    }
+  }
+}

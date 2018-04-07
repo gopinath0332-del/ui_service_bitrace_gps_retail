@@ -1,0 +1,36 @@
+Other: 
+  ☐ user authentication changes @low 
+  ✔ Auto logout and login with invalid url (http://localhost:8080/app/home) @low @done(05/04/2018)
+
+Misc: 
+  ☐ Adjust table body scrol.
+
+Header: 
+  ☐ move your account and contact us to user gear icon
+
+Dashboard:
+  ✔ Add filter on counts @done(14/03/2018)
+  ✔ move filter inside button toggle @done(14/03/2018)
+  ☐ Add box-shadow for info windows
+  ✔ remove group info in Infow window @done(14/03/2018)
+  ☐ Add name for icons (veh num)
+  ✔ Status column to color icon @done(14/03/2018)
+  ☐ hyper link in table veh number -> open info window
+  ✔ change side men icon colors - more white @done(05/04/2018)
+
+Login: 
+  ✔ small login & password reset  button @done(14/03/2018)
+  ✔ reset-password link alignment @done(14/03/2018)
+  ☐ Add some background image -> more related to navigation
+
+
+
+  Trace:
+    ☐ Reduce filter icon font size
+    ☐ reduce direction arrow (blue) size
+    ☐ Modifiy filter contents - date picker
+
+
+API changes: 
+  ☐ v1/trace/vehicle/id/1 - needs from/to date query params
+  ☐ confirm /track/vehicle/id/${id} is for live tracking

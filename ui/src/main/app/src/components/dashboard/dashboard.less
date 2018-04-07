@@ -1,0 +1,104 @@
+@engineOff: red;
+@engineIdle: royalblue;
+@engineRunning: mediumseagreen;
+.idle-count {
+  color: @engineIdle;
+}
+
+.running-count {
+  color: @engineRunning;
+}
+
+.stop-count {
+  color: @engineOff;
+}
+
+:local(.dashboard) {
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  .map-container {
+    width: 100%;
+    height: 100%;
+    border-right: 1px solid #ccc;
+  }
+}
+
+:local(.summary) {
+  flex-grow: 1;
+  min-width: 25rem;
+  padding: 0.5rem 5px 0 0;
+  font-size: 14px;
+  .summary-title {
+    text-align: center;
+  }
+  .title-count {
+    padding: 0;
+    margin: 1rem 0 5px 0;
+    height: 5rem;
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+    .title-status-count.selected {
+      border-bottom: 3px solid #4CAF50;
+    }
+    .title-status-count {
+      padding: 0;
+      margin: 0;
+      min-width: 6rem;
+      text-align: center;
+      cursor: pointer;
+      &::before {
+        border-left: 1px solid #ADB2B5;
+        height: 5rem;
+      }
+      .count-label {
+        font-size: 14px;
+      }
+      .count {
+        font-size: 40px;
+      }
+    }
+  }
+  .total-count {
+    padding: 0 5px;
+    margin: 0 0 5px 0;
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .table-container {
+    height: 72%;
+    width: 100%;
+    overflow: auto;
+    .list-label {
+      text-align: center;
+    }
+    .table-track {
+      cursor: pointer;
+      font-style: 1rem;
+    }
+    .status-clm {
+      text-align: center;
+      .vehicle-status {
+        font-size: 17px;
+      }
+    }
+    .row-detail {
+      border-top: 1px solid #0000000d;
+      .row {
+        padding: 0;
+        margin: 2px 0;
+        .label {
+          font-size: 14px;
+          margin: 5px 0;
+          font-weight: bold;
+        }
+        .values {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+}
