@@ -1,9 +1,21 @@
-import React, { Component } from "react";
-import { withRouter } from "react-router-dom";
-import { autobind } from 'core-decorators';
-import { connect } from "react-redux";
+import React, {
+  Component
+} from "react";
+import {
+  withRouter
+} from "react-router-dom";
+import {
+  autobind
+} from 'core-decorators';
+import {
+  connect
+} from "react-redux";
 
-import { getTrackDetails, getTrackLatLng, getDeviceData } from "../../services/dashboardService";
+import {
+  getTrackDetails,
+  getTrackLatLng,
+  getDeviceData
+} from "../../services/dashboardService";
 import AppUtilities from "../../util/appUtil";
 
 import * as actions from "../../actions/actions";
@@ -54,6 +66,10 @@ class Dashboard extends Component {
     this.updateTrackLatLng();
   }
 
+  componentDidUpdate(prevProps, prevState, ) {
+
+  }
+
   componentWillUnmount() {
     // Terminate poll cycle once component removed.
     this.continuePoll = false;
@@ -67,26 +83,38 @@ class Dashboard extends Component {
   }
 
   /**
- * Method to update Lat and Lang and calculate marker details.
- * @memberof Dashboard
- */
+   * Method to update Lat and Lang and calculate marker details.
+   * @memberof Dashboard
+   */
   updateTrackLatLng() {
     if (this.continuePoll) {
-      getTrackLatLng().then(({ data }) => {
+      getTrackLatLng().then(({
+        data
+      }) => {
         const makerDetails = AppUtilities.getMarkerDetails(data);
         const [marker] = makerDetails;
-        this.setState({
-          vehicles: data,
-          center: {
+        let stateData = {
+          vehicles: data
+        };
+        if (Object.keys(this.state.center).length == 0) {
+          stateData["center"] = {
             lat: parseFloat(marker.lat),
             lng: parseFloat(marker.lng)
           }
-        }, () => {
+          const map = this.mapContainer.getMap();
+          map.setCenter({
+            lat: parseFloat(marker.lat),
+            lng: parseFloat(marker.lng)
+          });
+        }
+        if (Object.keys(this.state.center).length && (parseFloat(marker.lat) != this.state.center.lat || parseFloat(marker.lng) != this.state.center.lng)) {
+          const map = this.mapContainer.getMap();
+          map.setCenter(this.state.center);
+        }
+        this.setState(stateData, () => {
           this.setState({
             makerDetails
           });
-          const map = this.mapContainer.getMap();
-          map.setCenter(this.state.center);
         });
       }).catch(error => {
         console.error("Error in getting track lat lang details :::", error);
@@ -121,21 +149,47 @@ class Dashboard extends Component {
 
   render() {
     const baseClass = ["col", "col-md-12", "dashboard", style.dashboard].join(" ");
-    return (
-      <div className={baseClass} ref={c => this.mapDom = c} >
-        <div className="map-container">
-          <MapContainer makerDetails={this.getMarkers()}
-            ref={c => this.mapContainer = c}
-            showButtonOptions={true}
-            onTrack={this.redirectTrack}
-            onTrace={this.redirectTrace} />
-        </div>
-        <Summary makerDetails={this.state.makerDetails}
-          onTrack={this.redirectTrack}
-          onTrace={this.redirectTrace} />
-      </div>
+    return ( <
+      div className = {
+        baseClass
+      }
+      ref = {
+        c => this.mapDom = c
+      } >
+      <
+      div className = "map-container" >
+      <
+      MapContainer makerDetails = {
+        this.getMarkers()
+      }
+      ref = {
+        c => this.mapContainer = c
+      }
+      showButtonOptions = {
+        true
+      }
+      onTrack = {
+        this.redirectTrack
+      }
+      onTrace = {
+        this.redirectTrace
+      }
+      /> <
+      /div> <
+      Summary makerDetails = {
+        this.state.makerDetails
+      }
+      onTrack = {
+        this.redirectTrack
+      }
+      onTrace = {
+        this.redirectTrace
+      }
+      /> <
+      /div>
     )
   }
 }
 
 export default withRouter(Dashboard);
+

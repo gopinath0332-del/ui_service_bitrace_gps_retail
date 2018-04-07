@@ -1,5 +1,4 @@
 Other: 
-  ☐ user authentication changes @low 
   ✔ Auto logout and login with invalid url (http://localhost:8080/app/home) @low @done(05/04/2018)
 
 Misc: 
@@ -34,3 +33,6 @@ Login:
 API changes: 
   ☐ v1/trace/vehicle/id/1 - needs from/to date query params
   ☐ confirm /track/vehicle/id/${id} is for live tracking
+  ☐ /login api
+  ☐ /forgot passwod api
+  ☐ /logout api
