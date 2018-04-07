@@ -322,12 +322,15 @@ export default class Trace extends Component {
    * @memberof Trace
    */
   getTableProps() {
-    if (this.state.tableData.length) {
+    /* if (this.state.tableData.length) {
       AppUtil.getGeoLocation(this.state.tableData[0].startLatLng);
-    }
+    } */
     // this.getGeoLocation();
     return {
       data: this.state.tableData,
+      style: {
+        maxHeight: "23vh"
+      },
       columns: [{
         Header: "Start Time",
         accessor: "startTime"
@@ -339,7 +342,8 @@ export default class Trace extends Component {
         accessor: "endLocation"
       }, {
         Header: "End Time",
-        accessor: "endTime"
+        accessor: "endTime",
+        className: "end-time"
       }],
       defaultSorted: [{
         id: "startTime",

@@ -20,7 +20,7 @@
       color: @selectedFilter;
     }
     .menu-icon {
-      font-size: 2.5rem;
+      font-size: 1.6rem;
       position: relative;
       bottom: 1.5rem;
       cursor: pointer;
@@ -62,6 +62,11 @@
     .table-holder {
       overflow: auto;
       height: 88%;
+      .ReactTable{
+        .rt-td.end-time{
+          max-width: 24%;
+        }
+      }
     }
   }
   .hitory-toggler {

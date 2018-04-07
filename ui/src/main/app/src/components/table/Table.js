@@ -37,7 +37,13 @@ export default class Table extends Component {
     let props = {
       ...defaultProps,
       ...this.props,
-      filterable: this.state.filterable
+      filterable: this.state.filterable,
+      columns: this.props.columns.map(item=>{
+        return{
+          ...item,
+          headerClassName: item.headerClassName ? `${item.headerClassName} col-head`: "col-head"
+        };
+      })
     };
     if (this.props.SubComponent) {
       let { SubComponent } = this.props;
