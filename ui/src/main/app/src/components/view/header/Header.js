@@ -55,11 +55,9 @@ class Header extends Component {
     this.setState({
       isOpen: false
     });
-    appService.logout().then(response => {
-      window.location.href = location.origin + window.location.pathname.substr(0, window.location.pathname.lastIndexOf('/'));
-    }).catch(error => {
-      console.error("Error in log out applications::", error);
-    });
+    appService.logout();
+    util.clearUsername();
+    window.location.reload();
   }
 
   render() {

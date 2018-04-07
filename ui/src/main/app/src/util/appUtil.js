@@ -35,7 +35,7 @@ export default class AppUtilites {
    * @memberof AppUtilites
    */
   static isLogged() {
-    return Boolean(sessionStorage.isLogged);
+    return JSON.parse(sessionStorage.isLogged);
   }
 
   /**
