@@ -149,44 +149,19 @@ class Dashboard extends Component {
 
   render() {
     const baseClass = ["col", "col-md-12", "dashboard", style.dashboard].join(" ");
-    return ( <
-      div className = {
-        baseClass
-      }
-      ref = {
-        c => this.mapDom = c
-      } >
-      <
-      div className = "map-container" >
-      <
-      MapContainer makerDetails = {
-        this.getMarkers()
-      }
-      ref = {
-        c => this.mapContainer = c
-      }
-      showButtonOptions = {
-        true
-      }
-      onTrack = {
-        this.redirectTrack
-      }
-      onTrace = {
-        this.redirectTrace
-      }
-      /> <
-      /div> <
-      Summary makerDetails = {
-        this.state.makerDetails
-      }
-      onTrack = {
-        this.redirectTrack
-      }
-      onTrace = {
-        this.redirectTrace
-      }
-      /> <
-      /div>
+    return (<div className={baseClass}
+      ref={c => this.mapDom = c} >
+      <div className="map-container" >
+        <MapContainer makerDetails={this.getMarkers()}
+          ref={c => this.mapContainer = c}
+          showButtonOptions
+          onTrack={this.redirectTrack}
+          onTrace={this.redirectTrace} />
+      </div>
+      <Summary makerDetails={this.state.makerDetails}
+        onTrack={this.redirectTrack}
+        onTrace={this.redirectTrace} />
+    </div>
     )
   }
 }
