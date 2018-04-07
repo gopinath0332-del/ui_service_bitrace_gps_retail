@@ -32,7 +32,8 @@ Login:
 
 API changes: 
   ☐ v1/trace/vehicle/id/1 - needs from/to date query params
-  ☐ confirm /track/vehicle/id/${id} is for live tracking
+  ✔ confirm /track/vehicle/id/${id} is for live tracking @done(07/04/2018)
   ☐ /login api
   ☐ /forgot passwod api
   ☐ /logout api
+  ☐ v1/track/vehicles - add start and end lat/lng of device to calculate total run time and last location

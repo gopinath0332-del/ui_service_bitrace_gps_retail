@@ -322,10 +322,10 @@ export default class Trace extends Component {
    * @memberof Trace
    */
   getTableProps() {
-    console.log("this.state.tableData:::", this.state.tableData);
     if (this.state.tableData.length) {
       AppUtil.getGeoLocation(this.state.tableData[0].startLatLng);
     }
+    // this.getGeoLocation();
     return {
       data: this.state.tableData,
       columns: [{
@@ -346,6 +346,36 @@ export default class Trace extends Component {
         desc: false
       }]
     };
+  }
+
+  getGeoLocation() {
+    try {
+      const udpateData = [];
+      let geocoder = new google.maps.Geocoder;
+      this.state.tableData.forEach(item => {
+        if (!item.startLocation) {
+          geocoder.geocode({
+            location: {
+              lat: parseFloat(item.startLatLng.lat),
+              lng: parseFloat(item.startLatLng.lng)
+            }
+          }, function (results, status) {
+            if (status === 'OK') {
+              const [address] = results;
+              udpateData.push({
+                ...item,
+                startLocation: address.formatted_address
+              });
+              this.state.tableData.length == udpateData.length && this.setState({
+                tableData: udpateData
+              });
+            }
+          })
+        }
+      });
+    } catch (error) {
+      console.log("Error in getting geo location:::", error);
+    }
   }
 
 
@@ -624,7 +654,7 @@ export default class Trace extends Component {
           <div className="table-container">
             <i className="fa fa-arrow-down down-icon" onClick={this.toggleBar} >
             </i>
-            <span>History for <b>{currentVehicle.vehicleNumber}</b> from {currentFromDate} to {currentToDate}</span>
+            <span>History for <b>{currentVehicle.vehicle_number}</b> from {currentFromDate} to {currentToDate}</span>
             <div className="table-holder">
               <Table {...this.getTableProps()} />
             </div>
