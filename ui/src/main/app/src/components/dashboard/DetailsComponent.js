@@ -31,11 +31,11 @@ export default class DetailsComponent extends Component {
       </div>
       <div className="row">
         <div className="col col-md-6 label">Total Run Time</div>
-        <div className="col col-md-6 label">Total Today Run</div>
+        <div className="col col-md-6 label">Total Distance</div>
       </div>
       <div className="row">
-        <div className="col col-md-6 values">{original.totalRunTime ? `${original.totalRunTime} hr(s)` : "---"}</div>
-        <div className="col col-md-6 values">{original.todayRun ? `${original.lastTrackTime} km` : "---"}</div>
+        <div className="col col-md-6 values">{original.totalRunTime ? `${original.totalRunTime} hr(s)` : "2 hrs"}</div>
+        <div className="col col-md-6 values">{original.todayRun ? `${original.lastTrackTime} km` : "50 kms"}</div>
       </div>
       <div className="row">
         <button className="btn btn-link" onClick={this.props.onTrace.bind(this, this.props.data.original)}>
