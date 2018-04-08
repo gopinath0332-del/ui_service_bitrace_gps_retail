@@ -77,6 +77,7 @@ class Header extends Component {
           <MenuItem primaryText="About" className="app-info" leftIcon={<i className="fa fa-info" />} />
           <MenuItem className="log-out" primaryText="Logout" onClick={this.logout} leftIcon={<i className="fa fa-lock" />} />
         </IconMenu>
+        <span className="powered-by">Powered by Bitrace Technologies</span>
       </header>
     );
   }

@@ -113,7 +113,9 @@ class Login extends Component {
         marginTop: "15vh",
         padding: "1rem",
         minWidth: "400px",
-        minHeight: "390px"
+        minHeight: "390px",
+        position: "absolute",
+        left: "6vw"
       },
       logBtn: {
         textAlign: "center"
@@ -131,6 +133,7 @@ class Login extends Component {
         <Paper zDepth={5} style={style.paperStyle}>
           <div className="wrapper">
             <div className="form-signin">
+            <div className="login-logo"/>
               <h4 className="form-signin-heading">Vehicle Monitoring System</h4>
               {this.state.view === "login" ?
                 <Fragment>
@@ -153,17 +156,18 @@ class Login extends Component {
                     <div style={style.logBtn}>
                       <button className="btn btn-primary" onClick={this.login}>Login</button>
                     </div>
-                    <div style={style.resetPass}>
+                    {/* <div style={style.resetPass}>
                       <button style={style.resetBtn} className="btn btn-link" onClick={t => this.setState({ view: "forgetPassword" })}>Reset
                           Password
                     </button>
-                    </div>
+                    </div> */ }
                   </div>
                 </Fragment>
                 : <ForgetPassword backToLogin={this.backToLogin} />
               }
             </div>
           </div>
+          <div className="powered-by"> Powered by Bitrace Technologies</div>
         </Paper>
       </div>
     )
