@@ -1,5 +1,7 @@
-import axios from "axios";
+import {getService} from "./clientService"
 import AppUtil from "../util/appUtil";
+
+const axios = getService();
 
 export const getTraceHistory = (vehicleId, fromDate, toDate) => axios.get(`${AppUtil.getAppUrl()}/trace/vehicle/id/${vehicleId}`);
 

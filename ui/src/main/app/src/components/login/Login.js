@@ -64,28 +64,24 @@ class Login extends Component {
    */
   login() {
     const { name, password } = this.state;
-    if (this.validateForm()) {
-      login({
-        username: name,
-        password
-      }).then(({ data }) => {
-        AppUtil.setUsername(name, "admin");
-        this.setState({
-          loginMsg: "Login Successful !!!",
-          loginStatus: "success"
-        }, () => {
-          window.location.reload();
-        });
-      }).catch(error => {
-        this.setState({
-          loginMsg: "Login Failed",
-          loginStatus: "warning"
-        });
-        //TODO: move below snippet to success once original login avaialable.
-        AppUtil.setUsername(name);
+    // if (this.validateForm()) {
+    login({
+      username: name,
+      password
+    }).then((response) => {
+      AppUtil.setUsername(name, "admin");
+      this.setState({
+        loginMsg: "Login Successful !!!",
+        loginStatus: "success"
+      }, () => {
         window.location.reload();
       });
-    }
+    }).catch(error => {
+      this.setState({
+        loginMsg: "Login Failed",
+        loginStatus: "warning"
+      });
+    });
   }
 
   setUsername(evt, name) {

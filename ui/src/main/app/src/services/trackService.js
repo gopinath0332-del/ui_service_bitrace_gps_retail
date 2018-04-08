@@ -1,5 +1,9 @@
-import axios from "axios";
+import {getService} from "./clientService"
+
 import AppUtil from "../util/appUtil";
+
+const axios = getService();
+
 
 /**
  * Api to get all vehicles list

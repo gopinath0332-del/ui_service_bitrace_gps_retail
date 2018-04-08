@@ -1,6 +1,7 @@
-import axios from "axios";
 import AppUtil from "../util/appUtil";
+import {getService} from "./clientService"
 
+const axios = getService();
 /**
  * api to get track details
  * @returns {AxiosPromise<any>}

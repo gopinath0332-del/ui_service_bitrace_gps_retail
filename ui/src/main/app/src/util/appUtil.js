@@ -35,7 +35,7 @@ export default class AppUtilites {
    * @memberof AppUtilites
    */
   static isLogged() {
-    return JSON.parse(sessionStorage.isLogged);
+    return sessionStorage.isLogged ? JSON.parse(sessionStorage.isLogged) : false;
   }
 
   /**
@@ -64,7 +64,8 @@ export default class AppUtilites {
    */
   static getAppUrl() {
     // return ".";
-    return "http://35.190.137.70:8080/VMS/v1";
+    // return "http://35.190.137.70:8080/VMS/v1";
+    return "http://35.190.137.70:8080/vms_auth/v1";
   }
 
   /**

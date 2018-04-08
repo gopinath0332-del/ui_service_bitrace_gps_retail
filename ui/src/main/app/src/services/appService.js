@@ -1,5 +1,7 @@
-import axios from "axios";
+import {getService} from "./clientService"
+
 import AppUtil from "../util/appUtil";
+const axios = getService();
 
 /**
  * api to logout application
