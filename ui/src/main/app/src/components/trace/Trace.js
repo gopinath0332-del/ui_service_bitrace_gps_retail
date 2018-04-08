@@ -58,10 +58,11 @@ export default class Trace extends Component {
 
   constructor(args) {
     super(args);
-    const currentVehicle = queryString.parse(this.props.location.search);
+    let currentVehicle = queryString.parse(this.props.location.search);
+    currentVehicle = Object.keys(currentVehicle).length ? parseInt(currentVehicle.id, 10) : null;
     this.state = {
-      currentVehicle: Object.keys(currentVehicle).length ? parseInt(currentVehicle.id, 10) : null,
-      showTable: false,
+      currentVehicle,
+      showTable: currentVehicle != null,
       vehicles: [],
       markers: [],
       deviceData: {},
@@ -124,6 +125,11 @@ export default class Trace extends Component {
       })
       .catch(error => {
         console.error("Error in getting trace history:::", error);
+        this.setState({
+          traceHistory: [],
+          tableData: []
+        })
+        this.renderTraceRoute([]);
       });
   }
 
@@ -407,7 +413,8 @@ export default class Trace extends Component {
     this.stopTrace();
     this.setState({
       currentVehicle: value,
-      currentPlace: {}
+      currentPlace: {},
+      showTable: true
     });
     this.tableData = [];
     this.getVehicleLatLng();
@@ -700,7 +707,9 @@ export default class Trace extends Component {
           <div className="table-container">
             <i className="fa fa-arrow-down down-icon" onClick={this.toggleBar} >
             </i>
-            <span>History for <b>{currentVehicle.vehicle_number}</b> from {currentFromDate} to {currentToDate}</span>
+            {currentVehicle &&
+              <span>History for <b>{currentVehicle.vehicle_number}</b> from {currentFromDate} to {currentToDate}</span>
+            }
             <div className="table-holder">
               <Table {...this.getTableProps()} />
             </div>
