@@ -74,7 +74,8 @@ export default class Trace extends Component {
       tableData: [],
       selectedDate: new Date(),
       startTime: null,
-      endTime: null
+      endTime: null,
+      currentPlace: {}
     };
   }
 
@@ -193,23 +194,25 @@ export default class Trace extends Component {
             markerObj.infoContent = `Stopped for <b>${Math.floor(hours)} hrs ${(Math.floor(minutes) - (Math
               .floor(hours) * 60))} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
             markerObj.icon = "stop.png";
+            markerObj.stopFlag = true;
             polyMarkers.push(markerObj);
             tableData.push({
               startTime: moment(dateString1).format("MM/DD/YYYY h:mm:ss A"),
               endTime: moment(dateString).format("MM/DD/YYYY h:mm:ss A"),
-              startLocation: "",
-              endLocation: "",
+              startLocation: `${tmpLatLng.lat} - ${tmpLatLng.lng}`, //TODO: update with geo code
+              endLocation: `${lat} - ${lng}`,
               startLatLng: { ...tmpLatLng },
               endLatLng: { lat, lng }
             });
           } else if (Math.floor(minutes) > 0) {
             markerObj.infoContent = `Stopped for <b>${Math.floor(minutes)} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
             markerObj.icon = "stop.png";
+            markerObj.stopFlag = true;
             tableData.push({
               startTime: moment(dateString1).format("MM/DD/YYYY h:mm:ss A"),
               endTime: moment(dateString).format("MM/DD/YYYY h:mm:ss A"),
-              startLocation: "",
-              endLocation: "",
+              startLocation: `${tmpLatLng.lat} - ${tmpLatLng.lng}`, //TODO: update with geo code
+              endLocation: `${lat} - ${lng}`,
               startLatLng: { ...tmpLatLng },
               endLatLng: { lat, lng }
             });
@@ -341,6 +344,13 @@ export default class Trace extends Component {
         Header: "End Time",
         accessor: "endTime"
       }],
+      getTrProps: (state, rowInfo, column) => {
+        return {
+          style: {
+            background: rowInfo.original.colorRow ? "#b6dbec" : "white"
+          }
+        };
+      },
       defaultSorted: [{
         id: "startTime",
         desc: false
@@ -385,15 +395,19 @@ export default class Trace extends Component {
    * @memberof Trace
    */
   toggleBar() {
-    this.setState({
-      showTable: !this.state.showTable
-    });
+    const currentVehicle = this.state.vehicles.find(item => item.vehicle_id == this.state.currentVehicle);
+    if (currentVehicle) {
+      this.setState({
+        showTable: !this.state.showTable
+      });
+    }
   }
 
   handleVehicleChange(event, index, value) {
     this.stopTrace();
     this.setState({
-      currentVehicle: value
+      currentVehicle: value,
+      currentPlace: {}
     });
     this.tableData = [];
     this.getVehicleLatLng();
@@ -443,10 +457,12 @@ export default class Trace extends Component {
 
   playTrace() {
     // start animation first time. 
+    const tableData = this.state.tableData.map(item => ({ ...item, colorRow: false }));
     this.state.markers.length > 0 && this.setState({
       isPlaying: !this.state.isPlaying,
       isStop: false,
-      isPaused: false
+      isPaused: false,
+      tableData
     }, () => {
       this.startAnimation();
     });
@@ -531,6 +547,27 @@ export default class Trace extends Component {
     map.panTo(p);
     let lastPosn = this.markerObj.getPosition();
     this.markerObj.setPosition(p);
+    const updatedLat = `${lastPosn.lat()}`;
+    const updatedLng = `${lastPosn.lng()}`;
+    const currentMarkerPosition = this.state.markers.find(item => {
+      return (item.stopFlag) && (updatedLat.indexOf(item.lat) >= 0 || updatedLng.indexOf(item.lng) >= 0);
+    });
+    if (currentMarkerPosition) {
+      const tableRunData = this.state.tableData.find(item => {
+        return item.endLatLng.lat == currentMarkerPosition.lat && item.endLatLng.lng == currentMarkerPosition.lng
+      });
+      const tableData = JSON.parse(JSON.stringify(this.state.tableData)).map(item => {
+        item.colorRow = item.endLatLng.lat == currentMarkerPosition.lat && item.endLatLng.lng == currentMarkerPosition.lng;
+        return item;
+      });
+      this.setState({
+        tableData,
+        currentPlace: {
+          lat: currentMarkerPosition.lat,
+          lng: currentMarkerPosition.lng
+        }
+      });
+    }
     let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
     let icon = AppUtil.getTraceVehicleIcon();
     icon.rotation = heading;
@@ -663,7 +700,12 @@ export default class Trace extends Component {
             <i className="fa fa-arrow-up up-icon" />
             {
               currentVehicle ?
-                <span>History for <b>{currentVehicle.vehicle_number}</b> from {currentFromDate} to {currentToDate}</span>
+                <span>History for <b>{currentVehicle.vehicle_number}</b> from {currentFromDate} to {currentToDate}
+                  {Object.keys(this.state.currentPlace).length > 0 &&
+                    <span className="last-position"> <strong>Last Position</strong> - {`${this.state.currentPlace.lat} - ${this.state.currentPlace.lng}`}</span>
+                  }
+                </span>
+
                 :
                 <span>-----</span>
             }

@@ -33,7 +33,7 @@ export default class Track extends Component {
     super(args);
     this.continuePoll = true;
     this.hasPollStarted = false;
-    this.pollInterval = 3000;
+    this.pollInterval = 8000;
     const currentVehicle = queryString.parse(this.props.location.search);
     this.state = {
       currentVehicle: Object.keys(currentVehicle).length ? parseInt(currentVehicle.id, 10) : null,

@@ -16,6 +16,6 @@
     </dependency>
   </dependencies>
   <build>
-    <finalName>vms</finalName>
+    <finalName>bitrace-vms</finalName>
   </build>
 </project>

@@ -20,6 +20,7 @@ class Sidebar extends Component {
     this.handleClick = this.handleClick.bind(this);
     this.activeRoute = this.activeRoute.bind(this);
     this.hideMobile = this.hideMobile.bind(this);
+    this.onMenuClick = this.onMenuClick.bind(this);
   }
 
 
@@ -38,6 +39,11 @@ class Sidebar extends Component {
     if (document.body.classList.contains('sidebar-mobile-show')) {
       document.body.classList.toggle('sidebar-mobile-show')
     }
+  }
+
+  onMenuClick(e){
+    e.preventDefault();
+    document.body.classList.toggle('sidebar-hidden');
   }
 
   // todo Sidebar nav secondLevel
@@ -111,7 +117,7 @@ class Sidebar extends Component {
     const navLink = (item, key, classes) => {
       const url = item.url ? item.url : '';
       return (
-        <NavItem key={key} className={classes.item}>
+        <NavItem key={key} className={classes.item} onClick={this.onMenuClick}>
           {isExternal(url) ?
             <RsNavLink href={url} className={classes.link} active>
               <i className={classes.icon}></i>{item.name}{badge(item.badge)}
