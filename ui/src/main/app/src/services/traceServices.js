@@ -3,7 +3,10 @@ import AppUtil from "../util/appUtil";
 
 const axios = getService();
 
-export const getTraceHistory = (vehicleId, fromDate, toDate) => axios.get(`${AppUtil.getAppUrl()}/trace/vehicle/id/${vehicleId}`);
+export const getTraceHistory = (vehicleId, fromDate, toDate) => {
+   const url = `${AppUtil.getAppUrl()}/trace/vehicle/id/${vehicleId}/start/${fromDate}/end/${toDate}`;
+   return axios.get(url);
+};
 
 /**
  * Api to get trace vehicles list

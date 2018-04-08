@@ -113,8 +113,8 @@ export default class Trace extends Component {
    * @memberof Trace
    */
   getTraceHistory(vehicleId = this.state.currentVehicle) {
-    const startDate = this.state.startTime ? `${moment(this.state.selectedDate).format("YYYY/MM/DD")} ${moment(this.state.startTime).format("HH:mm:ss")}` : moment(this.state.selectedDate).startOf('day').format("YYYY/MM/DD HH:mm:ss");
-    const endDate = this.state.endTime ? `${moment(this.state.selectedDate).format("YYYY/MM/DD")} ${moment(this.state.endTime).format("HH:mm:ss")}` : moment(this.state.selectedDate).endOf('day').format("YYYY/MM/DD HH:mm:ss");
+    const startDate = this.state.startTime ? `${moment(this.state.selectedDate).format("YYYY-MM-DD")} ${moment(this.state.startTime).format("HH:mm:ss")}` : moment(this.state.selectedDate).startOf('day').format("YYYY-MM-DD HH:mm:ss");
+    const endDate = this.state.endTime ? `${moment(this.state.selectedDate).format("YYYY-MM-DD")} ${moment(this.state.endTime).format("HH:mm:ss")}` : moment(this.state.selectedDate).endOf('day').format("YYYY-MM-DD HH:mm:ss");
     traceService.getTraceHistory(vehicleId, startDate, endDate)
       .then(({ data }) => {
         this.setState({
