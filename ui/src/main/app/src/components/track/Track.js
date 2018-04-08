@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
 import queryString from "query-string";
@@ -382,18 +382,29 @@ export default class Track extends Component {
       <div className="track-bar">
         {
           this.state.vehicles.length > 0 &&
-          <SelectField hintText="Select a vehicle"
-            className="vehicle-list"
-            floatingLabelFixed
-            autoWidth
-            style={{ width: 150 }}
-            value={this.state.currentVehicle}
-            maxHeight={200}
-            onChange={this.handleVehicleChange}>
-            {
-              this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
-            }
-          </SelectField>
+          <Fragment>
+            <SelectField className="vehicle-group"
+              floatingLabelFixed
+              hintText="Select group"
+              value={1}
+              maxHeight={200}
+              style={{ width: 150 }}
+              autoWidth>
+              <MenuItem value={1} primaryText="Default" />
+            </SelectField>
+            <SelectField hintText="Select a vehicle"
+              className="vehicle-list"
+              floatingLabelFixed
+              autoWidth
+              style={{ width: 150 }}
+              value={this.state.currentVehicle}
+              maxHeight={200}
+              onChange={this.handleVehicleChange}>
+              {
+                this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
+              }
+            </SelectField>
+          </Fragment>
         }
       </div>
       <MapContainer ref={c => this.mapContainer = c}

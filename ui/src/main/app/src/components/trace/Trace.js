@@ -632,6 +632,15 @@ export default class Trace extends Component {
           {
             this.state.vehicles.length > 0 &&
             <Fragment>
+              <SelectField className="vehicle-group"
+                floatingLabelFixed
+                hintText="Select group"
+                value={1}
+                maxHeight={200}
+                style={{ width: 150 }}
+                autoWidth>
+                <MenuItem value={1} primaryText="Default" />
+              </SelectField>
               <SelectField hintText="Select a vehicle"
                 className="vehicle-list"
                 floatingLabelFixed

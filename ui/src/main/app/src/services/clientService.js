@@ -2,7 +2,7 @@ import axios from "axios";
 const defaultOptios ={
    headers: {
       'Content-Type': 'application/json',
-      "authorization": "Basic dm1zOnZtcw=="
+      "authorization": "Basic dm1zOnZtczEyMw=="
    }
 }
 let instance = axios.create(defaultOptios);

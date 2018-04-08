@@ -72,6 +72,7 @@ class Header extends Component {
           <span className="fa fa-bars menu-bars" />
         </NavbarToggler>
         <h4 className="app-title mr-auto">Vehicle Monitoring System</h4>
+        <i className="fa fa-bell app-alarm" />
         <label className="app-user-name"> {util.getUsername()}</label>
         <IconMenu iconButtonElement={<i className="fa fa-user settings" />}>
           <MenuItem primaryText="About" className="app-info" leftIcon={<i className="fa fa-info" />} />

@@ -64,24 +64,25 @@ class Login extends Component {
    */
   login() {
     const { name, password } = this.state;
-    // if (this.validateForm()) {
-    login({
-      username: name,
-      password
-    }).then((response) => {
-      AppUtil.setUsername(name, "admin");
-      this.setState({
-        loginMsg: "Login Successful !!!",
-        loginStatus: "success"
-      }, () => {
-        window.location.reload();
+    if (this.validateForm()) {
+      login({
+        username: name,
+        password
+      }).then((response) => {
+        AppUtil.setUsername(name, "admin");
+        this.setState({
+          loginMsg: "Login Successful !!!",
+          loginStatus: "success"
+        }, () => {
+          window.location.reload();
+        });
+      }).catch(error => {
+        this.setState({
+          loginMsg: "Login Failed",
+          loginStatus: "warning"
+        });
       });
-    }).catch(error => {
-      this.setState({
-        loginMsg: "Login Failed",
-        loginStatus: "warning"
-      });
-    });
+    }
   }
 
   setUsername(evt, name) {
@@ -133,7 +134,7 @@ class Login extends Component {
         <Paper zDepth={5} style={style.paperStyle}>
           <div className="wrapper">
             <div className="form-signin">
-            <div className="login-logo"/>
+              <div className="login-logo" />
               <h4 className="form-signin-heading">Vehicle Monitoring System</h4>
               {this.state.view === "login" ?
                 <Fragment>
