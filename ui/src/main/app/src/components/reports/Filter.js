@@ -43,6 +43,12 @@ export default class Filter extends Component {
     })
   }
   handleTimeChange(event, index, value) {
+    if(!this.state.selectedVechicle){
+      this.setState({
+        vehicleErrorMsg: "Select a vehicle"
+      });
+      return;
+    }
     this.setState({
       filter: value
     });
