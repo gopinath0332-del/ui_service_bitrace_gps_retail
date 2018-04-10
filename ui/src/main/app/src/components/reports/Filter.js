@@ -1,6 +1,8 @@
 import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
 import { SelectField, MenuItem, DatePicker, TimePicker, Popover, Menu } from 'material-ui';
+import moment from "moment";
+import InputMoment from "input-moment";
 
 
 import * as trackService from "../../services/trackService";
@@ -21,6 +23,8 @@ export default class Filter extends Component {
          openStart: false,
          openEnd: false,
          vehicles: [],
+         startDate: moment().startOf("day"),
+         endDate: moment().startOf("day"),
          selectedVechicle: null
       };
    }
