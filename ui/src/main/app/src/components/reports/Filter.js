@@ -142,6 +142,7 @@ export default class Filter extends Component {
         targetOrigin={{ horizontal: 'left', vertical: 'top' }}
         onRequestClose={this.handleRequestClose}>
         <InputMoment moment={startDate}
+          showTime={false}
           onChange={this.handleDateChange.bind(this, "start")} />
       </Popover>
       <Popover open={this.state.openEnd}
@@ -150,6 +151,7 @@ export default class Filter extends Component {
         targetOrigin={{ horizontal: 'left', vertical: 'top' }}
         onRequestClose={this.handleEndRequestClose}>
         <InputMoment moment={endDate}
+          showTime={false}
           onChange={this.handleDateChange.bind(this, "end")} />
       </Popover>
 

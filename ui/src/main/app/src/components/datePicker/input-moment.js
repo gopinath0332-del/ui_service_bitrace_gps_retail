@@ -13,7 +13,8 @@ export default class InputMoment extends Component {
     prevMonthIcon: 'fa fa-angle-left',
     nextMonthIcon: 'fa fa-angle-right',
     minStep: 1,
-    hourStep: 1
+    hourStep: 1,
+    showTime: true
   };
 
   state = {
@@ -44,28 +45,25 @@ export default class InputMoment extends Component {
       minStep,
       hourStep,
       onSave,
+      showTime,
       ...props
     } = this.props;
     const cls = cx('m-input-moment', className);
 
     return (
       <div className={cls} {...props}>
-        <div className="options">
-          <button
-            type="button"
-            className={cx('fa fa-calendar-1 im-btn', { 'is-active': tab === 0 })}
-            onClick={e => this.handleClickTab(e, 0)}
-          >
-            Date
-          </button>
-          <button
-            type="button"
-            className={cx('fa fa-clock im-btn', { 'is-active': tab === 1 })}
-            onClick={e => this.handleClickTab(e, 1)}
-          >
-            Time
-          </button>
-        </div>
+        {
+          showTime &&
+          <div className="options">
+            <button type="button"
+              className={cx('fa fa-calendar-1 im-btn', { 'is-active': tab === 0 })}
+              onClick={e => this.handleClickTab(e, 0)}>Date </button>
+
+            <button type="button"
+              className={cx('fa fa-clock im-btn', { 'is-active': tab === 1 })}
+              onClick={e => this.handleClickTab(e, 1)}>Time </button>
+          </div>
+        }
 
         <div className="tabs">
           <Calendar
@@ -73,15 +71,16 @@ export default class InputMoment extends Component {
             moment={m}
             onChange={this.handleOnChange}
             prevMonthIcon={this.props.prevMonthIcon}
-            nextMonthIcon={this.props.nextMonthIcon}
-          />
-          <Time
-            className={cx('tab', { 'is-active': tab === 1 })}
-            moment={m}
-            minStep={this.props.minStep}
-            hourStep={this.props.hourStep}
-            onChange={this.handleOnChange}
-          />
+            nextMonthIcon={this.props.nextMonthIcon} />
+          {
+            showTime &&
+            <Time
+              className={cx('tab', { 'is-active': tab === 1 })}
+              moment={m}
+              minStep={this.props.minStep}
+              hourStep={this.props.hourStep}
+              onChange={this.handleOnChange} />
+          }
         </div>
 
         {this.props.onSave ? (
