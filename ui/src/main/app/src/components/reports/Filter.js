@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
 import { SelectField, MenuItem, DatePicker, TimePicker, Popover, Menu } from 'material-ui';
 
@@ -18,7 +18,8 @@ export default class Filter extends Component {
       super(args);
       this.state = {
          filter: 0,
-         open: false,
+         openStart: false,
+         openEnd: false,
          vehicles: [],
          selectedVechicle: null
       };
@@ -38,16 +39,27 @@ export default class Filter extends Component {
       });
    }
 
-   onCalenderClick(evt) {
+   onCalenderClick() {
       this.setState({
-         anchorEl: evt.currentTarget,
-         open: true
+         openStart: true
+      });
+   }
+
+   onEndCalenderClick() {
+      this.setState({
+         openEnd: true
       });
    }
 
    handleRequestClose() {
       this.setState({
-         open: false,
+         openStart: false,
+      });
+   }
+
+   handleEndRequestClose() {
+      this.setState({
+         openEnd: false,
       });
    }
 
@@ -87,7 +99,32 @@ export default class Filter extends Component {
                <MenuItem value={3} primaryText="3 Months" />
                <MenuItem value={4} primaryText="Custom" />
             </SelectField>
-         </div>
+         </div>{
+            this.state.filter == 4 && <Fragment> <div className="filter-item">
+               <label >Start date: </label>
+               <div className="text-anchor" ref={c => this.startAnchorEl = c}> 123213 <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
+            </div>
+               <div className="filter-item">
+                  <label >End date: </label>
+                  <div className="text-anchor" ref={c => this.endAnchorEl = c}> end - 123 <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
+               </div>
+            </Fragment>
+         }
+         <Popover open={this.state.openStart}
+            anchorEl={this.startAnchorEl}
+            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+            targetOrigin={{ horizontal: 'left', vertical: 'top' }}
+            onRequestClose={this.handleRequestClose}>
+            Popvercontent - start date
+         </Popover>
+         <Popover open={this.state.openEnd}
+            anchorEl={this.endAnchorEl}
+            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+            targetOrigin={{ horizontal: 'left', vertical: 'top' }}
+            onRequestClose={this.handleEndRequestClose}>
+            Popvercontent - End date
+         </Popover>
+
       </div>)
    }
 }
