@@ -37,3 +37,11 @@ API changes:
   ☐ /forgot passwod api
   ☐ /logout api
   ☐ v1/track/vehicles - add start and end lat/lng of device to calculate total run time and last location
+
+
+  Pending: 
+    ☐ Alarm list
+    ☐ reports - vechls list, Boundary cross, over speed
+    ☐ Boundary
+    ☐ Track icon color
+    ☐ menu close with body click
