@@ -17,135 +17,142 @@ import InputMoment from "../datePicker/input-moment";
  */
 @autobind
 export default class Filter extends Component {
-   defaultStartDate = moment().startOf("day");
-   defaultEndDate = moment().endOf("day");
-   constructor(args) {
-      super(args);
-      this.state = {
-         filter: 0,
-         openStart: false,
-         openEnd: false,
-         vehicles: [],
-         startDate: moment(),
-         endDate: moment(),
-         selectedVechicle: null
-      };
-   }
-   componentDidMount() {
-      trackService.getVehicles().then(({ data }) => {
-         this.setState({
-            vehicles: data
-         });
-      }).catch(error => {
-         console.error("Error in getting vehicle list:::", error);
-      })
-   }
-   handleTimeChange(event, index, value) {
+  defaultStartDate = moment(moment().startOf("day"));
+  defaultEndDate = moment(moment().endOf("day"));
+  constructor(args) {
+    super(args);
+    this.state = {
+      filter: 0,
+      openStart: false,
+      openEnd: false,
+      vehicles: [],
+      startDate: null,
+      endDate: null,
+      selectedVechicle: null
+    };
+  }
+  componentDidMount() {
+    trackService.getVehicles().then(({ data }) => {
       this.setState({
-         filter: value
+        vehicles: data
       });
-   }
+    }).catch(error => {
+      console.error("Error in getting vehicle list:::", error);
+    })
+  }
+  handleTimeChange(event, index, value) {
+    this.setState({
+      filter: value
+    });
+  }
 
-   onCalenderClick() {
+  onCalenderClick() {
+    this.setState({
+      openStart: true
+    });
+  }
+
+  onEndCalenderClick() {
+    this.setState({
+      openEnd: true
+    });
+  }
+
+  handleRequestClose() {
+    this.setState({
+      openStart: false,
+    });
+  }
+
+  handleEndRequestClose() {
+    this.setState({
+      openEnd: false,
+    });
+  }
+
+  handleVehicleChange(evt, index, value) {
+    this.setState({
+      selectedVechicle: value
+    });
+    this.props.handleVehicleChange(value);
+  }
+
+  handleDateChange(type, m) {
+    if (type == "start") {
       this.setState({
-         openStart: true
+        startDate: m
       });
-   }
-
-   onEndCalenderClick() {
+    } else {
       this.setState({
-         openEnd: true
+        endDate: m
       });
-   }
+    }
+  }
+  getCalenderDate() {
+    return {
+      startDate: this.state.startDate ? this.state.startDate : this.defaultStartDate,
+      endDate: this.state.endDate ? this.state.endDate : this.defaultEndDate
+    };
+  }
 
-   handleRequestClose() {
-      this.setState({
-         openStart: false,
-      });
-   }
-
-   handleEndRequestClose() {
-      this.setState({
-         openEnd: false,
-      });
-   }
-
-   handleVehicleChange(evt, index, value) {
-      this.setState({
-         selectedVechicle: value
-      });
-      this.props.handleVehicleChange(value);
-   }
-
-   handleDateChange(type, m) {
-      if (type == "start") {
-         this.setState({
-            startDate: m
-         });
-      } else {
-         this.setState({
-            endDate: m
-         });
+  render() {
+    const { startDate, endDate } = this.getCalenderDate();
+    return (<div className="filter-bar">
+      <div className="filter-item">
+        <label>Vehicles: </label>
+        <SelectField hintText="Select a vehicle"
+          className="vehicle-list"
+          floatingLabelFixed
+          value={this.state.selectedVechicle}
+          maxHeight={200}
+          style={{ width: 150 }}
+          autoWidth
+          onChange={this.handleVehicleChange}>
+          {
+            this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
+          }
+        </SelectField>
+      </div>
+      <div className="filter-item">
+        <label>Filter:</label>
+        <SelectField className="filter-time"
+          value={this.state.filter}
+          style={{ width: 150 }}
+          onChange={this.handleTimeChange}>
+          <MenuItem value={0} primaryText="1 Week" />
+          <MenuItem value={1} primaryText="3 Weeks" />
+          <MenuItem value={2} primaryText="1 Month" />
+          <MenuItem value={3} primaryText="3 Months" />
+          <MenuItem value={4} primaryText="Custom" />
+        </SelectField>
+      </div>{
+        this.state.filter == 4 && <Fragment> <div className="filter-item">
+          <label >Start date: </label>
+          <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
+        </div>
+          <div className="filter-item">
+            <label >End date: </label>
+            <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(endDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
+          </div>
+        </Fragment>
       }
-   }
+      <Popover open={this.state.openStart}
+        anchorEl={this.startAnchorEl}
+        anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+        targetOrigin={{ horizontal: 'left', vertical: 'top' }}
+        onRequestClose={this.handleRequestClose}>
+        <InputMoment moment={startDate}
+          onChange={this.handleDateChange.bind(this, "start")} />
+      </Popover>
+      <Popover open={this.state.openEnd}
+        anchorEl={this.endAnchorEl}
+        anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+        targetOrigin={{ horizontal: 'left', vertical: 'top' }}
+        onRequestClose={this.handleEndRequestClose}>
+        <InputMoment moment={endDate}
+          onChange={this.handleDateChange.bind(this, "end")} />
+      </Popover>
 
-   render() {
-      return (<div className="filter-bar">
-         <div className="filter-item">
-            <label>Vehicles: </label>
-            <SelectField hintText="Select a vehicle"
-               className="vehicle-list"
-               floatingLabelFixed
-               value={this.state.selectedVechicle}
-               maxHeight={200}
-               style={{ width: 150 }}
-               autoWidth
-               onChange={this.handleVehicleChange}>
-               {
-                  this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
-               }
-            </SelectField>
-         </div>
-         <div className="filter-item">
-            <label>Filter:</label>
-            <SelectField className="filter-time"
-               value={this.state.filter}
-               style={{ width: 150 }}
-               onChange={this.handleTimeChange}>
-               <MenuItem value={0} primaryText="1 Week" />
-               <MenuItem value={1} primaryText="3 Weeks" />
-               <MenuItem value={2} primaryText="1 Month" />
-               <MenuItem value={3} primaryText="3 Months" />
-               <MenuItem value={4} primaryText="Custom" />
-            </SelectField>
-         </div>{
-            this.state.filter == 4 && <Fragment> <div className="filter-item">
-               <label >Start date: </label>
-               <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(this.state.startDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
-            </div>
-               <div className="filter-item">
-                  <label >End date: </label>
-                  <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(this.state.endDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
-               </div>
-            </Fragment>
-         }
-         <Popover open={this.state.openStart}
-            anchorEl={this.startAnchorEl}
-            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-            targetOrigin={{ horizontal: 'left', vertical: 'top' }}
-            onRequestClose={this.handleRequestClose}>
-            <InputMoment moment={this.state.startDate}
-               onChange={this.handleDateChange.bind(this, "start")} />
-         </Popover>
-         <Popover open={this.state.openEnd}
-            anchorEl={this.endAnchorEl}
-            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-            targetOrigin={{ horizontal: 'left', vertical: 'top' }}
-            onRequestClose={this.handleEndRequestClose}>
-            <InputMoment moment={this.state.endDate}
-               onChange={this.handleDateChange.bind(this, "end")} />
-         </Popover>
-
-      </div>)
-   }
+    </div>)
+  }
 }
