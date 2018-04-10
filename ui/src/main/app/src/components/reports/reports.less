@@ -1,6 +1,7 @@
 @filterHeight: 3rem;
 :local(.reports) {
   width: 100%;
+  padding: 0;
   .filter-bar {
     // border-bottom: 1px solid #ccc;
     height: @filterHeight;
@@ -25,7 +26,7 @@
         line-height: 2.8rem;
       }
     }
-    .apply-btn{
+    .apply-btn {
       padding: 5px 0;
     }
     .divider {
@@ -36,5 +37,15 @@
   }
   .report-content {
     height: calc(~"100% - " @filterHeight);
+    background-color: #eae8e8cc;
+    .row-1 {
+      height: 45%;
+      display: flex;
+      margin-bottom: 10px;
+    }
+    .row-2 {
+      height: 50%;
+      display: flex;
+    }
   }
 }
