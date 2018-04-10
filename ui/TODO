@@ -43,5 +43,5 @@ API changes:
     ☐ Alarm list
     ☐ reports - vechls list, Boundary cross, over speed
     ☐ Boundary
-    ☐ Track icon color
-    ☐ menu close with body click
+    ✔ Track icon color @done(10/04/2018)
+    ✔ menu close with body click @done(10/04/2018)

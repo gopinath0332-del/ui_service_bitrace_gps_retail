@@ -172,16 +172,21 @@ export default class Track extends Component {
       const map = this.mapContainer.getMap();
       let infoWindow = new google.maps.InfoWindow();
       const infoContent = this.getMarkerInfoWindow(response);
+      let fillColor = "#2d862d";
+      if (response.engineStatus == constants.vehicleOff) {
+        fillColor = "#990000";
+      } else if (response.engineStatus == constants.vehicleIdle) {
+        fillColor = "#2929a3";
+      }
       if (this.currentMarker) {
+        let icon = {
+          ...this.currentMarker.icon,
+          fillColor
+        };
         infoWindow = this.currentMarker.infoWindow;
+        this.currentMarker.setIcon(icon);
         infoWindow.setContent(infoContent);
       } else {
-        let fillColor = "#2d862d";
-        if (response.engineStatus == constants.vehicleOff) {
-          fillColor = "#990000";
-        } else if (response.engineStatus == constants.vehicleIdle) {
-          fillColor = "#2929a3";
-        }
         this.currentMarker = new google.maps.Marker({
           position: new google.maps.LatLng(response.lat, response.lng),
           map: map,
