@@ -60,29 +60,34 @@ export default class Filter extends Component {
 
    render() {
       return (<div className="filter-bar">
-         <label>Vehicles: </label>
-         <SelectField hintText="Select a vehicle"
-            className="vehicle-list"
-            floatingLabelFixed
-            value={this.state.selectedVechicle}
-            maxHeight={200}
-            autoWidth
-            onChange={this.handleVehicleChange}>
-            {
-               this.state.vehicles.map(item => (<MenuItem value={item.id} key={item.id} primaryText={item.vehicleNumber} />))
-            }
-         </SelectField>
-         <label>Filter:</label>
-         <SelectField className="filter-time"
-            value={this.state.filter}
-            style={{ width: 150 }}
-            onChange={this.handleTimeChange}>
-            <MenuItem value={0} primaryText="1 Week" />
-            <MenuItem value={1} primaryText="3 Weeks" />
-            <MenuItem value={2} primaryText="1 Month" />
-            <MenuItem value={3} primaryText="3 Months" />
-            <MenuItem value={4} primaryText="Custom" />
-         </SelectField>
+         <div className="filter-item">
+            <label>Vehicles: </label>
+            <SelectField hintText="Select a vehicle"
+               className="vehicle-list"
+               floatingLabelFixed
+               value={this.state.selectedVechicle}
+               maxHeight={200}
+               style={{ width: 150 }}
+               autoWidth
+               onChange={this.handleVehicleChange}>
+               {
+                  this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
+               }
+            </SelectField>
+         </div>
+         <div className="filter-item">
+            <label>Filter:</label>
+            <SelectField className="filter-time"
+               value={this.state.filter}
+               style={{ width: 150 }}
+               onChange={this.handleTimeChange}>
+               <MenuItem value={0} primaryText="1 Week" />
+               <MenuItem value={1} primaryText="3 Weeks" />
+               <MenuItem value={2} primaryText="1 Month" />
+               <MenuItem value={3} primaryText="3 Months" />
+               <MenuItem value={4} primaryText="Custom" />
+            </SelectField>
+         </div>
       </div>)
    }
 }
