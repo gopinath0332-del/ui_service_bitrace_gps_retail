@@ -43,7 +43,7 @@ class Sidebar extends Component {
 
   onMenuClick(e){
     e.preventDefault();
-    document.body.classList.toggle('sidebar-hidden');
+    document.body.classList.add('sidebar-hidden');
   }
 
   // todo Sidebar nav secondLevel

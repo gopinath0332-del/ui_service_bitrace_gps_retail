@@ -9,6 +9,14 @@ import style from "./app.less";
 
 import store from "./store";
 
+
+// register body click event to handle all the misc operations
+
+document.body.addEventListener("click", (e) => {
+  // hide side bar on anywhere click
+  document.body.classList.add('sidebar-hidden');
+});
+
 /**
  *  Main entry file for App
 */
