@@ -17,6 +17,8 @@ import InputMoment from "../datePicker/input-moment";
  */
 @autobind
 export default class Filter extends Component {
+   defaultStartDate = moment().startOf("day");
+   defaultEndDate = moment().endOf("day");
    constructor(args) {
       super(args);
       this.state = {
@@ -24,8 +26,8 @@ export default class Filter extends Component {
          openStart: false,
          openEnd: false,
          vehicles: [],
-         startDate: moment().startOf("day"),
-         endDate: moment().endOf("day"),
+         startDate: moment(),
+         endDate: moment(),
          selectedVechicle: null
       };
    }
@@ -75,6 +77,18 @@ export default class Filter extends Component {
       this.props.handleVehicleChange(value);
    }
 
+   handleDateChange(type, m) {
+      if (type == "start") {
+         this.setState({
+            startDate: m
+         });
+      } else {
+         this.setState({
+            endDate: m
+         });
+      }
+   }
+
    render() {
       return (<div className="filter-bar">
          <div className="filter-item">
@@ -120,14 +134,16 @@ export default class Filter extends Component {
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             targetOrigin={{ horizontal: 'left', vertical: 'top' }}
             onRequestClose={this.handleRequestClose}>
-            <InputMoment moment={this.state.startDate} />
+            <InputMoment moment={this.state.startDate}
+               onChange={this.handleDateChange.bind(this, "start")} />
          </Popover>
          <Popover open={this.state.openEnd}
             anchorEl={this.endAnchorEl}
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             targetOrigin={{ horizontal: 'left', vertical: 'top' }}
             onRequestClose={this.handleEndRequestClose}>
-            <InputMoment moment={this.state.endDate} />
+            <InputMoment moment={this.state.endDate}
+               onChange={this.handleDateChange.bind(this, "end")} />
          </Popover>
 
       </div>)
