@@ -1,6 +1,6 @@
 import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
-import { SelectField, MenuItem, DatePicker, TimePicker, Popover, Menu } from 'material-ui';
+import { RefreshIndicator, CircularProgress, SelectField, MenuItem, DatePicker, TimePicker, Popover, Menu } from 'material-ui';
 import moment from "moment";
 
 import * as trackService from "../../services/trackService";
@@ -43,7 +43,7 @@ export default class Filter extends Component {
     })
   }
   handleTimeChange(event, index, value) {
-    if(!this.state.selectedVechicle){
+    if (!this.state.selectedVechicle) {
       this.setState({
         vehicleErrorMsg: "Select a vehicle"
       });
@@ -59,15 +59,15 @@ export default class Filter extends Component {
         endDate = moment().subtract(1, "days");
         break;
       case 1:
-      startDate = moment().subtract(22, "days");
+        startDate = moment().subtract(22, "days");
         endDate = moment().subtract(1, "days");
         break;
       case 2:
-      startDate = moment().subtract(31, "days");
+        startDate = moment().subtract(31, "days");
         endDate = moment().subtract(1, "days");
         break;
       case 3:
-      startDate = moment().subtract(61, "days");
+        startDate = moment().subtract(61, "days");
         endDate = moment().subtract(1, "days");
         break;
       case 5:
@@ -177,22 +177,26 @@ export default class Filter extends Component {
           <MenuItem value={3} primaryText="3 Months" />
           <MenuItem value={4} primaryText="Custom" />
         </SelectField>
-      </div>{
-        this.state.filter == 4 && <Fragment>
-          <span className="divider" />
-          <div className="filter-item">
-            <label >Start date: </label>
-            <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
-          </div>
-          <div className="filter-item">
-            <label >End date: </label>
-            <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(endDate).format("YYYY/MM/DD")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
-          </div>
-          <div className="filter-item apply-btn">
-            <button className="btn btn-primary"
-              onClick={this.onApply}>Apply</button>
-          </div>
-        </Fragment>
+      </div>
+      {this.props.showLoader && <div className="filter-item">
+        <CircularProgress size={30}
+        style={{top: 5}}/>
+      </div>}
+      {this.state.filter == 4 && <Fragment>
+        <span className="divider" />
+        <div className="filter-item">
+          <label >Start date: </label>
+          <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
+        </div>
+        <div className="filter-item">
+          <label >End date: </label>
+          <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(endDate).format("YYYY/MM/DD")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
+        </div>
+        <div className="filter-item apply-btn">
+          <button className="btn btn-primary"
+            onClick={this.onApply}>Apply</button>
+        </div>
+      </Fragment>
       }
       <Popover open={this.state.openStart}
         anchorEl={this.startAnchorEl}

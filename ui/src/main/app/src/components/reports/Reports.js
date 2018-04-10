@@ -24,7 +24,8 @@ class Reports extends Component {
    constructor(args) {
       super(args);
       this.state = {
-         vehicles: []
+         vehicles: [],
+         showLoader: false
       };
    }
    handleVehicleChange(value) {
@@ -42,7 +43,8 @@ class Reports extends Component {
    render() {
       const baseClass = ["col", "col-md-12", "reports", style.reports].join(" ");
       return (<div className={baseClass}>
-         <Filter selectedVehicle={this.props.selectedVehicle}
+         <Filter showLoader={this.state.showLoader}
+         selectedVehicle={this.props.selectedVehicle}
             handleFilterChange={this.handleFilterChange}
             handleVehicleChange={this.handleVehicleChange}
             updateVehicleList={this.updateVehicleList} />
