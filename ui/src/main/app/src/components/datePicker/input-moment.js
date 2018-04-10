@@ -4,6 +4,8 @@ import React, { Component } from 'react';
 import Calendar from './calendar';
 import Time from './time';
 
+import style from "./less/input-moment.less";
+
 export default class InputMoment extends Component {
   static defaultProps = {
     prevMonthIcon: 'ion-ios-arrow-left',

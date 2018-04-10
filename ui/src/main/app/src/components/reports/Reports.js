@@ -8,8 +8,6 @@ import Filter from "./Filter";
 
 import style from "./reports.less";
 import * as actions from "../../actions/actions";
-import * as trackService from "../../services/trackService";
-
 /**
  * Class file for report screen
  * 

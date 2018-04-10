@@ -2,10 +2,11 @@ import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
 import { SelectField, MenuItem, DatePicker, TimePicker, Popover, Menu } from 'material-ui';
 import moment from "moment";
-import InputMoment from "input-moment";
-
 
 import * as trackService from "../../services/trackService";
+
+import InputMoment from "../datePicker/input-moment";
+
 
 /**
  * Reports filter bar
@@ -24,7 +25,7 @@ export default class Filter extends Component {
          openEnd: false,
          vehicles: [],
          startDate: moment().startOf("day"),
-         endDate: moment().startOf("day"),
+         endDate: moment().endOf("day"),
          selectedVechicle: null
       };
    }
@@ -106,11 +107,11 @@ export default class Filter extends Component {
          </div>{
             this.state.filter == 4 && <Fragment> <div className="filter-item">
                <label >Start date: </label>
-               <div className="text-anchor" ref={c => this.startAnchorEl = c}> 123213 <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
+               <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(this.state.startDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
             </div>
                <div className="filter-item">
                   <label >End date: </label>
-                  <div className="text-anchor" ref={c => this.endAnchorEl = c}> end - 123 <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
+                  <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(this.state.endDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
                </div>
             </Fragment>
          }
@@ -119,30 +120,16 @@ export default class Filter extends Component {
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             targetOrigin={{ horizontal: 'left', vertical: 'top' }}
             onRequestClose={this.handleRequestClose}>
-            Popvercontent - start date
+            <InputMoment moment={this.state.startDate} />
          </Popover>
          <Popover open={this.state.openEnd}
             anchorEl={this.endAnchorEl}
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             targetOrigin={{ horizontal: 'left', vertical: 'top' }}
             onRequestClose={this.handleEndRequestClose}>
-            Popvercontent - End date
+            <InputMoment moment={this.state.endDate} />
          </Popover>
 
       </div>)
    }
 }
-
-/* 
-{
-   this.state.filter == 3 && <i class="fa fa-calendar filter-options" onClick={this.onCalenderClick} />
-}
-<Popover
-   open={this.state.open}
-   anchorEl={this.state.anchorEl}
-   anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-   targetOrigin={{ horizontal: 'left', vertical: 'top' }}
-   onRequestClose={this.handleRequestClose}>
-   <DatePicker hintText="Landscape Dialog" mode="landscape" />
-   <DatePicker hintText="Landscape Dialog" mode="landscape" />
-</Popover> */
