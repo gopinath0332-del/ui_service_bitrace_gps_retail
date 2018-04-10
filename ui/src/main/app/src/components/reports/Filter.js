@@ -126,13 +126,18 @@ export default class Filter extends Component {
           <MenuItem value={4} primaryText="Custom" />
         </SelectField>
       </div>{
-        this.state.filter == 4 && <Fragment> <div className="filter-item">
-          <label >Start date: </label>
-          <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
-        </div>
+        this.state.filter == 4 && <Fragment>
+          <span className="divider" />
+          <div className="filter-item">
+            <label >Start date: </label>
+            <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
+          </div>
           <div className="filter-item">
             <label >End date: </label>
             <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(endDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
+          </div>
+          <div className="filter-item apply-btn">
+            <button className="btn btn-primary">Apply</button>
           </div>
         </Fragment>
       }
