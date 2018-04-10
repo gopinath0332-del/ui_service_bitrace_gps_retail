@@ -30,11 +30,22 @@ class Reports extends Component {
    handleVehicleChange(value) {
       this.props.dispatch(actions.setReportVehicle(value));
    }
+
+   handleFilterChange({ startDate, endDate }) {
+      console.log("filter:::", startDate, endDate);
+   }
+
+   updateVehicleList(vehicles) {
+      this.props.dispatch(actions.setReportVehicles(vehicles));
+   }
+
    render() {
       const baseClass = ["col", "col-md-12", "reports", style.reports].join(" ");
       return (<div className={baseClass}>
          <Filter selectedVehicle={this.props.selectedVehicle}
-            handleVehicleChange={this.handleVehicleChange} />
+            handleFilterChange={this.handleFilterChange}
+            handleVehicleChange={this.handleVehicleChange}
+            updateVehicleList={this.updateVehicleList} />
          <div className="report-content">
          </div>
       </div>);

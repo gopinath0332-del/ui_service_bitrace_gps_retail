@@ -28,7 +28,8 @@ export default class Filter extends Component {
       vehicles: [],
       startDate: null,
       endDate: null,
-      selectedVechicle: null
+      selectedVechicle: null,
+      vehicleErrorMsg: ""
     };
   }
   componentDidMount() {
@@ -36,6 +37,7 @@ export default class Filter extends Component {
       this.setState({
         vehicles: data
       });
+      this.props.updateVehicleList(data);
     }).catch(error => {
       console.error("Error in getting vehicle list:::", error);
     })
@@ -44,6 +46,31 @@ export default class Filter extends Component {
     this.setState({
       filter: value
     });
+    let { startDate, endDate } = this.getCalenderDate();
+    switch (value) {
+      case 0:
+        startDate = moment().subtract(8, "days");
+        endDate = moment().subtract(1, "days");
+        break;
+      case 1:
+      startDate = moment().subtract(22, "days");
+        endDate = moment().subtract(1, "days");
+        break;
+      case 2:
+      startDate = moment().subtract(31, "days");
+        endDate = moment().subtract(1, "days");
+        break;
+      case 3:
+      startDate = moment().subtract(61, "days");
+        endDate = moment().subtract(1, "days");
+        break;
+      case 5:
+        startDate = endDate = moment();
+        break;
+    }
+    startDate = startDate.format("YYYY/MM/DD");
+    endDate = endDate.format("YYYY/MM/DD");
+    this.props.handleFilterChange({ startDate, endDate });
   }
 
   onCalenderClick() {
@@ -72,7 +99,8 @@ export default class Filter extends Component {
 
   handleVehicleChange(evt, index, value) {
     this.setState({
-      selectedVechicle: value
+      selectedVechicle: value,
+      vehicleErrorMsg: ""
     });
     this.props.handleVehicleChange(value);
   }
@@ -95,6 +123,22 @@ export default class Filter extends Component {
     };
   }
 
+  onApply() {
+    if (!this.state.selectedVechicle) {
+      this.setState({
+        vehicleErrorMsg: "Select a vehicle"
+      });
+      return;
+    }
+    this.setState({
+      vehicleErrorMsg: ""
+    });
+    let { startDate, endDate } = this.getCalenderDate();
+    startDate = startDate.format("YYYY/MM/DD");
+    endDate = endDate.format("YYYY/MM/DD");
+    this.props.handleFilterChange({ startDate, endDate });
+  }
+
   render() {
     const { startDate, endDate } = this.getCalenderDate();
     return (<div className="filter-bar">
@@ -107,6 +151,7 @@ export default class Filter extends Component {
           maxHeight={200}
           style={{ width: 150 }}
           autoWidth
+          errorText={this.state.vehicleErrorMsg}
           onChange={this.handleVehicleChange}>
           {
             this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
@@ -119,6 +164,7 @@ export default class Filter extends Component {
           value={this.state.filter}
           style={{ width: 150 }}
           onChange={this.handleTimeChange}>
+          <MenuItem value={5} primaryText="Today" />
           <MenuItem value={0} primaryText="1 Week" />
           <MenuItem value={1} primaryText="3 Weeks" />
           <MenuItem value={2} primaryText="1 Month" />
@@ -130,14 +176,15 @@ export default class Filter extends Component {
           <span className="divider" />
           <div className="filter-item">
             <label >Start date: </label>
-            <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
+            <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
           </div>
           <div className="filter-item">
             <label >End date: </label>
-            <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(endDate).format("YYYY/MM/DD hh:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
+            <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(endDate).format("YYYY/MM/DD")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
           </div>
           <div className="filter-item apply-btn">
-            <button className="btn btn-primary">Apply</button>
+            <button className="btn btn-primary"
+              onClick={this.onApply}>Apply</button>
           </div>
         </Fragment>
       }
