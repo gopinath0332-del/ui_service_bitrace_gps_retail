@@ -32,7 +32,7 @@ class Reports extends Component {
    }
 
    handleFilterChange({ startDate, endDate }) {
-      console.log("filter:::", startDate, endDate);
+      this.props.dispatch(actions.setReportFilter({ startDate, endDate }));
    }
 
    updateVehicleList(vehicles) {

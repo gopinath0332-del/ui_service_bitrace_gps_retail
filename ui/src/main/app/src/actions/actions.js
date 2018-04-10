@@ -4,7 +4,7 @@ import * as actionTypes from "./actionTypes";
  * action method to set filter type
  * @param {String} payload
  */
-export const setDashboardFilter = (payload) => ({
+export const setDashboardFilter = payload => ({
   type: actionTypes.SET_DASHBOARD_FILTER,
   payload
 });
@@ -21,7 +21,7 @@ export const resetDashboard = () => ({
  * Method to save device details to store
  * @param {Object} payload 
  */
-export const setDeviceDetails = (payload) => ({
+export const setDeviceDetails = payload => ({
   type: actionTypes.SET_DEVICE_DETAILS,
   payload
 });
@@ -31,7 +31,7 @@ export const setDeviceDetails = (payload) => ({
  * Method to set vehicle in report
  * @param {string} payload 
  */
-export const setReportVehicle = (payload) => ({
+export const setReportVehicle = payload => ({
   type: actionTypes.SET_REPORT_VEHICLE,
   payload
 })
@@ -41,7 +41,12 @@ export const setReportVehicle = (payload) => ({
  * Method to set vehicles list in report screen
  * @param {Array of objects} payload 
  */
-export const setReportVehicles = (payload) => ({
+export const setReportVehicles = payload => ({
   type: actionTypes.SET_REPORT_VEHICLES_LIST,
   payload
 });
+
+export const setReportFilter = payload =>({
+  type: actionTypes.SET_REPORT_FILTERS,
+  payload
+})

@@ -1,9 +1,13 @@
 import * as actionTypes from "../actions/actionTypes";
+import moment from "moment";
 
 const defaultState = {
   selectedVehicle: null,
   vehicleList: [],
-  filter: {}
+  filter: {
+    startDate: moment().subtract(8, "days").format("YYYY/MM/DD"),
+    endDate: moment().subtract(1, "days").format("YYYY/MM/DD")
+  }
 };
 export default function reducer(state = defaultState, action) {
   switch (action.type) {
@@ -17,6 +21,14 @@ export default function reducer(state = defaultState, action) {
       return {
         ...state,
         vehicleList: action.payload.map(item => ({ ...item }))
+      };
+    }
+    case actionTypes.SET_REPORT_FILTERS: {
+      return {
+        ...state,
+        filter: {
+          ...action.payload
+        }
       };
     }
     default:
