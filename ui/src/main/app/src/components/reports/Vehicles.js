@@ -15,30 +15,20 @@ import Table from "../table/Table";
 export default class Vehicles extends Component {
   getTableProps() {
     return {
-      data: this.props.vehicles,
+      data: [],
       filter: true,
       columns: [{
-        Header: "Vehicle Number",
-        accessor: "vehicle_number"
+        Header: "Start Time",
+        accessor: "start_time"
       }, {
-        Header: "Driver Name",
-        accessor: "driver_name"
+        Header: "Start Locatoin",
+        accessor: "start_location"
       }, {
         Header: "Vehicle Type",
         accessor: "vechicle_type"
       }, {
-        Header: "Max. Speed",
-        accessor: "max_speed"
-      }, {
-        Header: "Latitude",
-        accessor: "latitude"
-      }, {
-        Header: "Longitude",
-        accessor: "longitude"
-      }, {
-        Header: "Last Rec. Time",
-        accessor: "recorded_at",
-        Cell: row => (<span>{moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}</span>)
+        Header: "Speed",
+        accessor: "speed"
       }],
       defaultSorted: [{
         id: "vehicle_number",
@@ -49,8 +39,8 @@ export default class Vehicles extends Component {
   render() {
     return (
       <div className="vehicles-list">
-        Vehicles component
-      <Table {...this.getTableProps()} />
+        <div>Vehicle Running History</div>
+        <Table {...this.getTableProps()} />
       </div>
     );
   }

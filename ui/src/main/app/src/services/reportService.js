@@ -1,6 +1,24 @@
-import {getService} from "./clientService"
+import { getService } from "./clientService"
 
 import AppUtil from "../util/appUtil";
 
 const axios = getService();
 
+/**
+ * method to get vehicles history
+ * @param {object} param0 
+ */
+export const getVehicleHistory = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/report/vehicles`);
+
+
+/**
+ * Method to get geo fence  by vehicle id.
+ * @param {object} param0 
+ */
+export const getGeoFence = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/report/geo-fence`);
+
+/**
+ * Method to get over speed  by vehicle id.
+ * @param {object} param0 
+ */
+export const getSpeed = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/report/speed`);
