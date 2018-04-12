@@ -12,6 +12,8 @@ import Filter from "./Filter";
 
 import style from "./reports.less";
 import * as actions from "../../actions/actions";
+
+import Vehicles from "./Vehicles";
 /**
  * Class file for report screen
  * 
@@ -69,7 +71,7 @@ class Reports extends Component {
                <Paper style={{ height: "100%", width: "100%", margin: 8 }}
                   rounded
                   zDepth={1} >
-                  <h3>Vehicles</h3>
+                  <Vehicles vehicles={this.props.vehicleList} />
                </Paper>
             </div>
          </div>
