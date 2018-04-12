@@ -12,6 +12,8 @@ import * as actions from "../../actions/actions";
 import * as reportService from "../../services/reportService";
 
 import Vehicles from "./Vehicles";
+import Fence from "./Fence";
+import Speed from "./Speed";
 /**
  * Class file for report screen
  * 
@@ -25,6 +27,9 @@ import Vehicles from "./Vehicles";
 })
 @autobind
 class Reports extends Component {
+  vehicleLoader = false;
+  fenceLoader = false;
+  overSpeedLoader = false;
   constructor(args) {
     super(args);
     this.state = {
@@ -56,26 +61,35 @@ class Reports extends Component {
     const { startDate, endDate } = this.props.filter;
     const payload = { vehicleId, startDate, endDate };
     if (vehicleId) {
+        this.vehicleLoader = true;
+        this.fenceLoader = true;
+        this.overSpeedLoader = true;
       reportService.getVehicleHistory(payload).then(({ data }) => {
         this.setState({
           vehiclesHistory: data
         });
+        this.vehicleLoader = false;
       }).catch(error => {
         console.log("Error in getting vehicles history:::", error);
+        this.vehicleLoader = false;
       });
       reportService.getGeoFence(payload).then(({ data }) => {
         this.setState({
           geoFence: data
         });
+        this.fenceLoader = false;
       }).catch(error => {
+        this.fenceLoader = false;
         console.log("Error in getting vehicles geoFence:::", error);
       });
       reportService.getSpeed(payload).then(({ data }) => {
         this.setState({
           overSpeed: data
         });
+        this.overSpeedLoader = false;
       }).catch(error => {
         console.log("Error in getting vehicles over speed history:::", error);
+        this.overSpeedLoader = false;
       });
     }
   }
@@ -93,19 +107,22 @@ class Reports extends Component {
           <Paper style={{ height: "100%", width: "100%", margin: 8 }}
             rounded
             zDepth={1} >
-            <h3>Geo Fence</h3>
+            <Fence showLoader={this.fenceLoader}
+              data={this.state.geoFence} />
           </Paper>
           <Paper style={{ height: "100%", width: "100%", margin: 8 }}
             rounded
             zDepth={1} >
-            <h3>Over Speed</h3>
+            <Speed showLoader={this.overSpeedLoader}
+              data={this.state.overSpeed} />
           </Paper>
         </div>
         <div className="row-2">
           <Paper style={{ height: "100%", width: "100%", margin: 8 }}
             rounded
             zDepth={1} >
-            <Vehicles vehicles={this.state.vehiclesHistory} />
+            <Vehicles showLoader={this.vehicleLoader}
+              vehicles={this.state.vehiclesHistory} />
           </Paper>
         </div>
       </div>

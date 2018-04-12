@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 import moment from "moment";
+import { CircularProgress } from 'material-ui';
 
 import Table from "../table/Table";
 
@@ -39,7 +40,11 @@ export default class Vehicles extends Component {
   render() {
     return (
       <div className="vehicles-list">
-        <div>Vehicle Running History</div>
+        <div className="title">Vehicle Running History</div>
+        {this.props.showLoader && <span className="loader">
+          <CircularProgress size={30}
+            style={{ top: 5 }} />
+        </span>}
         <Table {...this.getTableProps()} />
       </div>
     );

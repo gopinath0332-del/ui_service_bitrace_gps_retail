@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 import moment from "moment";
+import { CircularProgress } from 'material-ui';
 
 import Table from "../table/Table";
 
@@ -15,11 +16,14 @@ import Table from "../table/Table";
 export default class Fence extends Component {
   getTableProps() {
     return {
-      data: this.props.vehicles,
+      data: this.props.data,
       filter: true,
       columns: [{
-        Header: "Vehicle Number",
-        accessor: "vehicle_number"
+        Header: "Location",
+        accessor: "location"
+      },{
+        Header: "Time",
+        accessor: "time"
       }],
       defaultSorted: [{
         id: "vehicle_number",
@@ -29,9 +33,13 @@ export default class Fence extends Component {
   }
   render() {
     return (
-      <div className="vehicles-list">
-        Vehicles component
-      <Table {...this.getTableProps()} />
+      <div className="geo-fence">
+        <div className="title">Geo Fence</div>
+        {this.props.showLoader && <span className="loader">
+          <CircularProgress size={30}
+            style={{ top: 5 }} />
+        </span>}
+        <Table {...this.getTableProps()} />
       </div>
     );
   }

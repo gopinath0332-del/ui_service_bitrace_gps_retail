@@ -1,6 +1,6 @@
 import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
-import { RefreshIndicator, CircularProgress, SelectField, MenuItem, DatePicker, TimePicker, Popover, Menu } from 'material-ui';
+import {  CircularProgress, SelectField, MenuItem, Popover } from 'material-ui';
 import moment from "moment";
 
 import * as trackService from "../../services/trackService";
