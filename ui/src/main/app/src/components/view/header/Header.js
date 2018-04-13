@@ -7,9 +7,11 @@ import {
   DropdownMenu,
   DropdownItem
 } from 'reactstrap';
-import { IconMenu, MenuItem, IconButton } from "material-ui";
+import { IconMenu, MenuItem, Dialog } from "material-ui";
 import util from "../../../util/appUtil";
 import styles from "./header.less";
+
+import Notification from "../../notification/Notification";
 
 import * as appService from "../../../services/appService";
 
@@ -25,7 +27,8 @@ class Header extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      isOpen: false
+      isOpen: false,
+      showNotification: false
     };
   }
   sidebarToggle(e) {
@@ -59,6 +62,26 @@ class Header extends Component {
     util.clearUsername();
     window.location.reload();
   }
+  showNotificationSettings() {
+    this.setState({
+      showNotification: true
+    });
+  }
+  handleClose() {
+    this.setState({
+      showNotification: false
+    });
+  }
+  saveSettings() {
+
+  }
+
+  getDialogActions() {
+    return [
+      <button className="btn btn-link" onClick={this.handleClose}>Cancel</button>,
+      <button className="btn btn-primary" onClick={this.saveSettings}>Save</button>
+    ];
+  }
 
   render() {
     const baseClass = ["app-header", "navbar", styles.header].join(" ");
@@ -75,10 +98,22 @@ class Header extends Component {
         <i className="fa fa-bell app-alarm" />
         <label className="app-user-name"> {util.getUsername()}</label>
         <IconMenu iconButtonElement={<i className="fa fa-user settings" />}>
-          <MenuItem primaryText="About" className="app-info" leftIcon={<i className="fa fa-info" />} />
+          <MenuItem primaryText="Notification Settings"
+            className="app-info"
+            leftIcon={<i className="fa fa-info" />}
+            onClick={this.showNotificationSettings} />
           <MenuItem className="log-out" primaryText="Logout" onClick={this.logout} leftIcon={<i className="fa fa-lock" />} />
         </IconMenu>
         <span className="powered-by">Powered by Bitrace Technologies</span>
+        <Dialog
+          title="Notification Settings"
+          modal={false}
+          actions={this.getDialogActions()}
+          open={this.state.showNotification}
+          onRequestClose={this.handleClose}
+        >
+          <Notification/>
+      </Dialog>
       </header>
     );
   }
