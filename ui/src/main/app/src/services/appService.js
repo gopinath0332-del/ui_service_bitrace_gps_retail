@@ -9,3 +9,8 @@ const axios = getService();
  */
 export const logout = () => axios.get(`${AppUtil.getAppUrl()}/logout`);
 
+/**
+ * api to get notification 
+ */
+export const getNotification = () => axios.get(`${AppUtil.getAppUrl()}/notification`);
+
