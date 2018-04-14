@@ -2,6 +2,8 @@ import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 import { Checkbox, TextField, Dialog } from 'material-ui';
 
+import style from "./notification.less";
+
 @autobind
 export default class Notification extends Component {
   constructor(args) {
@@ -85,40 +87,40 @@ export default class Notification extends Component {
         validationErrors["sms1Error"] = "Invalid phone number";
       }
 
-      if (!this.state.sms2) {
-        validationErrors["sms2Error"] = "Enter phone number";
-      } else if (this.state.sms2.length > 10 || this.state.sms2.length < 10) {
+      if (this.state.sms2 && (this.state.sms2.length > 10 || this.state.sms2.length < 10)) {
         validationErrors["sms2Error"] = "Invalid phone number";
       }
     }
-    console.log("validationErrors:::", validationErrors);
     this.setState(validationErrors);
 
-    if (!validationErrors.emailError && !validationErrors.sms1Error && !validationErrors.sms2Error) {
+    if (!validationErrors.emailError && !validationErrors.sms1Error) {
       this.props.handleClose();
     }
   }
 
   render() {
+
     return (
       <Dialog
+        className={style.notifications}
         title="Notification Settings"
         modal={false}
         actions={this.getDialogActions()}
         open={this.props.showNotification}
-        onRequestClose={this.handleClose}
-      >
+        onRequestClose={this.handleClose}>
         <div className="notification-settings col col-md-12">
           <div className="row">
             <Checkbox label="SMS"
               checked={this.state.smsChecked}
               onCheck={this.onSmsCheck} />
-            <div className="sms-fields">
+            <div className="field-container">
               <TextField floatingLabelText="SMS No 1"
+                className="sms-fields"
                 disabled={!this.state.smsChecked}
                 errorText={this.state.sms1Error}
                 onChange={this.onSmsChange.bind(this, 1)} />
               <TextField floatingLabelText="SMS No 2"
+                className="sms-fields"
                 disabled={!this.state.smsChecked}
                 errorText={this.state.sms2Error}
                 onChange={this.onSmsChange.bind(this, 2)} />
