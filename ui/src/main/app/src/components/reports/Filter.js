@@ -1,6 +1,6 @@
 import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
-import {  CircularProgress, SelectField, MenuItem, Popover } from 'material-ui';
+import { CircularProgress, SelectField, MenuItem, Popover } from 'material-ui';
 import moment from "moment";
 
 import * as trackService from "../../services/trackService";
@@ -50,7 +50,8 @@ export default class Filter extends Component {
       return;
     }
     this.setState({
-      filter: value
+      filter: value,
+      customError: null
     });
     let { startDate, endDate } = this.getCalenderDate();
     switch (value) {
@@ -112,13 +113,28 @@ export default class Filter extends Component {
   }
 
   handleDateChange(type, m) {
+    const { startDate, endDate } = this.getCalenderDate();
     if (type == "start") {
+      if (m.isAfter(endDate)) {
+        this.setState({
+          customError: "Invalid Date. Start date is after End date"
+        });
+        return;
+      }
       this.setState({
-        startDate: m
+        startDate: m,
+        customError: null
       });
     } else {
+      if (m.isBefore(startDate)) {
+        this.setState({
+          customError: "Invalid Date. End date is before Start date"
+        });
+        return;
+      }
       this.setState({
-        endDate: m
+        endDate: m,
+        customError: null
       });
     }
   }
@@ -139,10 +155,12 @@ export default class Filter extends Component {
     this.setState({
       vehicleErrorMsg: ""
     });
-    let { startDate, endDate } = this.getCalenderDate();
-    startDate = startDate.format("YYYY/MM/DD");
-    endDate = endDate.format("YYYY/MM/DD");
-    this.props.handleFilterChange({ startDate, endDate });
+    if (!this.state.customError) {
+      let { startDate, endDate } = this.getCalenderDate();
+      startDate = startDate.format("YYYY/MM/DD");
+      endDate = endDate.format("YYYY/MM/DD");
+      this.props.handleFilterChange({ startDate, endDate });
+    }
   }
 
   render() {
@@ -180,7 +198,7 @@ export default class Filter extends Component {
       </div>
       {this.props.showLoader && <div className="filter-item">
         <CircularProgress size={30}
-        style={{top: 5}}/>
+          style={{ top: 5 }} />
       </div>}
       {this.state.filter == 4 && <Fragment>
         <span className="divider" />
@@ -196,6 +214,9 @@ export default class Filter extends Component {
           <button className="btn btn-primary"
             onClick={this.onApply}>Apply</button>
         </div>
+        {
+          this.state.customError && <div className="custom-report-error">{this.state.customError}</div>
+        }
       </Fragment>
       }
       <Popover open={this.state.openStart}
