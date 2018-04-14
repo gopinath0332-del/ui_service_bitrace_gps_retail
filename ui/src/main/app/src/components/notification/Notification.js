@@ -1,40 +1,141 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
-import { Checkbox } from 'material-ui';
+import { Checkbox, TextField, Dialog } from 'material-ui';
 
 @autobind
 export default class Notification extends Component {
-   constructor(args) {
-      super(args);
-      this.state = {
-         smsChecked: false,
-         emailChecked: false
-      };
-   }
-   onEmailCheck() {
-      this.setState({
-         emailChecked: !this.state.emailChecked
-      });
-   }
-   onSmsCheck() {
-      this.setState({
-         smsChecked: !this.state.smsChecked
-      });
-   }
-   render() {
-      return (
-         <div className="notification-settings col col-md-12">
-            <div className="row">
-               <Checkbox label="SMS"
-                  checked={this.state.smsChecked}
-                  onCheck={this.onSmsCheck} />
+  constructor(args) {
+    super(args);
+    this.state = {
+      smsChecked: false,
+      emailChecked: false,
+      sms1: null,
+      sms2: null,
+      email: null,
+      emailError: "",
+      sms1Error: "",
+      sms2Error: ""
+    };
+  }
+  onEmailCheck() {
+    this.setState({
+      emailChecked: !this.state.emailChecked
+    });
+  }
+  onSmsCheck() {
+    this.setState({
+      smsChecked: !this.state.smsChecked
+    });
+  }
+
+  onSmsChange(num, evt, smsNum) {
+    let val = {};
+    if (num == 1) {
+      val["sms1"] = smsNum;
+      val["sms1Error"] = "";
+    } else if (num == 2) {
+      val["sms2"] = smsNum;
+      val["sms2Error"] = "";
+    }
+    this.setState(val);
+  }
+
+  onEmailChange(evt, value) {
+    this.setState({
+      email: value,
+      emailError: ""
+    });
+  }
+
+  getDialogActions() {
+    return [
+      <button className="btn btn-link" onClick={this.handleClose}>Cancel</button>,
+      <button className="btn btn-primary" onClick={this.saveSettings}>Save</button>
+    ];
+  }
+
+  handleClose() {
+    this.setState({
+      emailError: "",
+      sms1Error: "",
+      sms2Error: ""
+    }, () => {
+      this.props.handleClose();
+    });
+  }
+  saveSettings() {
+    let isValid = false;
+    const validationErrors = {
+      emailError: "",
+      sms1Error: "",
+      sms2Error: ""
+    };
+    if (this.state.emailChecked) {
+      const emailRegx = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
+      if (!this.state.email) {
+        validationErrors["emailError"] = "Enter email id.";
+      } else if (emailRegx.test(this.state.email) == false)
+        validationErrors["emailError"] = "Invalid Email id";
+    }
+    if (this.state.smsChecked) {
+      console.log("state:::", this.state);
+      //validate sms1
+      if (!this.state.sms1) {
+        validationErrors["sms1Error"] = "Enter phone number";
+      } else if (this.state.sms1.length > 10 || this.state.sms1.length < 10) {
+        validationErrors["sms1Error"] = "Invalid phone number";
+      }
+
+      if (!this.state.sms2) {
+        validationErrors["sms2Error"] = "Enter phone number";
+      } else if (this.state.sms2.length > 10 || this.state.sms2.length < 10) {
+        validationErrors["sms2Error"] = "Invalid phone number";
+      }
+    }
+    console.log("validationErrors:::", validationErrors);
+    this.setState(validationErrors);
+
+    if (!validationErrors.emailError && !validationErrors.sms1Error && !validationErrors.sms2Error) {
+      this.props.handleClose();
+    }
+  }
+
+  render() {
+    return (
+      <Dialog
+        title="Notification Settings"
+        modal={false}
+        actions={this.getDialogActions()}
+        open={this.props.showNotification}
+        onRequestClose={this.handleClose}
+      >
+        <div className="notification-settings col col-md-12">
+          <div className="row">
+            <Checkbox label="SMS"
+              checked={this.state.smsChecked}
+              onCheck={this.onSmsCheck} />
+            <div className="sms-fields">
+              <TextField floatingLabelText="SMS No 1"
+                disabled={!this.state.smsChecked}
+                errorText={this.state.sms1Error}
+                onChange={this.onSmsChange.bind(this, 1)} />
+              <TextField floatingLabelText="SMS No 2"
+                disabled={!this.state.smsChecked}
+                errorText={this.state.sms2Error}
+                onChange={this.onSmsChange.bind(this, 2)} />
             </div>
-            <div className="row">
-               <Checkbox label="Email"
-                  onCheck={this.onEmailCheck}
-                  checked={this.state.emailChecked} />
-            </div>
-         </div>
-      )
-   }
+          </div>
+          <div className="row">
+            <Checkbox label="Email"
+              onCheck={this.onEmailCheck}
+              checked={this.state.emailChecked} />
+            <TextField floatingLabelText="Email"
+              disabled={!this.state.emailChecked}
+              errorText={this.state.emailError}
+              onChange={this.onEmailChange} />
+          </div>
+        </div>
+      </Dialog>
+    )
+  }
 }

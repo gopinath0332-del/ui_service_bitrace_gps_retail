@@ -105,15 +105,8 @@ class Header extends Component {
           <MenuItem className="log-out" primaryText="Logout" onClick={this.logout} leftIcon={<i className="fa fa-lock" />} />
         </IconMenu>
         <span className="powered-by">Powered by Bitrace Technologies</span>
-        <Dialog
-          title="Notification Settings"
-          modal={false}
-          actions={this.getDialogActions()}
-          open={this.state.showNotification}
-          onRequestClose={this.handleClose}
-        >
-          <Notification/>
-      </Dialog>
+        <Notification showNotification={this.state.showNotification}
+          handleClose={this.handleClose} />
       </header>
     );
   }

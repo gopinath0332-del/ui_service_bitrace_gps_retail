@@ -1,11 +1,8 @@
 import React, { Component, Fragment } from "react";
-import { render } from "react-dom";
 import { autobind } from 'core-decorators';
 import { TextField, Paper } from "material-ui";
 import { Alert } from "react-bootstrap";
 import { withRouter } from "react-router-dom";
-
-import MuiThemeProvider from 'material-ui/styles/MuiThemeProvider';
 
 import { validationError } from "../../util/messages";
 import AppUtil from "../../util/appUtil";
