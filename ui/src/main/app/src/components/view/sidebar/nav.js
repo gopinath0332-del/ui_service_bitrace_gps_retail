@@ -12,6 +12,10 @@ export default {
     url: '/trace',
     icon: 'fa fa-map-signs'
   }, {
+    name: 'Boundary',
+    url: '/boundary',
+    icon: 'fa fa-compass'
+  }, {
     name: "Reports",
     url: "/reports",
     icon: 'fa fa-envelope',

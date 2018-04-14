@@ -10,6 +10,7 @@ const Track = asyncComponent(() => import("../track/Track"));
 const Trace = asyncComponent(() => import("../trace/Trace"));
 const SibeBar = asyncComponent(() => import("../view/sidebar/Sidebar"));
 const Reports = asyncComponent(() => import("../reports/Reports"));
+const Boundary = asyncComponent(() => import("../boundary/Boundary"));
 
 
 const Main = () => (
@@ -18,9 +19,10 @@ const Main = () => (
     <Switch>
       <Route exact path='/' component={Dashboard} />
       <Route path='/home' component={Dashboard} />
-      <Route path='/reports' component={Reports} />
       <Route path='/track:id?' component={Track} />
       <Route path='/trace:id?' component={Trace} />
+      <Route path='/reports' component={Reports} />
+      <Route path='/boundary' component={Boundary} />
       <Route path='*' exact component={PageNotFound} />
     </Switch>
   </div>

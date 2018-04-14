@@ -13,8 +13,9 @@ import store from "./store";
 // register body click event to handle all the misc operations
 
 document.body.addEventListener("click", (e) => {
-  // hide side bar on anywhere click
-  document.body.classList.add('sidebar-hidden');
+  // hide side bar on anywhere click, other than sidebar minimizer
+  if (e.target.className.indexOf("sidebar-minimizer") < 0)
+    document.body.classList.add('sidebar-hidden');
 });
 
 /**
