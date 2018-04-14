@@ -46,7 +46,21 @@ export const setReportVehicles = payload => ({
   payload
 });
 
+/**
+ * Method to set reports filter
+ * @param {object} payload 
+ */
 export const setReportFilter = payload =>({
   type: actionTypes.SET_REPORT_FILTERS,
   payload
 })
+
+
+/**
+ * Method to set Notifications details.
+ * @param {Object} payload 
+ */
+export const setNotifications = payload =>({
+  type: actionTypes.SET_NOTIFICATION_DETAILS,
+  payload
+});

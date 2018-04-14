@@ -1,9 +1,17 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
+import { connect } from "react-redux";
 import { Checkbox, TextField, Dialog } from 'material-ui';
 
 import style from "./notification.less";
 
+import * as actions from "../../actions/actions";
+
+@connect((store) => {
+  return {
+    ...store.notification
+  };
+})
 @autobind
 export default class Notification extends Component {
   constructor(args) {
@@ -19,6 +27,20 @@ export default class Notification extends Component {
       sms2Error: ""
     };
   }
+  componentWillReceiveProps(nextProps) {
+    const { sms1, sms2, email } = nextProps;
+    this.setState({
+      sms1,
+      sms2,
+      email,
+      smsChecked: (sms1 || sms2) ? true : false,
+      emailChecked: email ? true : false
+    });
+  }
+  componentDidCatch(error) {
+    console.log("Error in Notification component", error)
+  }
+
   onEmailCheck() {
     this.setState({
       emailChecked: !this.state.emailChecked
@@ -94,6 +116,11 @@ export default class Notification extends Component {
     this.setState(validationErrors);
 
     if (!validationErrors.emailError && !validationErrors.sms1Error) {
+      this.props.dispatch(actions.setNotifications({
+        sms1: this.state.sms1,
+        sms2: this.state.sms2,
+        email: this.state.email
+      }));
       this.props.handleClose();
     }
   }
@@ -117,10 +144,12 @@ export default class Notification extends Component {
               <TextField floatingLabelText="SMS No 1"
                 className="sms-fields"
                 disabled={!this.state.smsChecked}
+                value={this.state.sms1}
                 errorText={this.state.sms1Error}
                 onChange={this.onSmsChange.bind(this, 1)} />
               <TextField floatingLabelText="SMS No 2"
                 className="sms-fields"
+                value={this.state.sms2}
                 disabled={!this.state.smsChecked}
                 errorText={this.state.sms2Error}
                 onChange={this.onSmsChange.bind(this, 2)} />
@@ -133,6 +162,7 @@ export default class Notification extends Component {
             <TextField floatingLabelText="Email"
               disabled={!this.state.emailChecked}
               errorText={this.state.emailError}
+              value={this.state.email}
               onChange={this.onEmailChange} />
           </div>
         </div>

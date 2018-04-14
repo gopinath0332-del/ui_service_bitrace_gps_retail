@@ -1,21 +1,9 @@
-import React, {
-  Component
-} from "react";
-import {
-  withRouter
-} from "react-router-dom";
-import {
-  autobind
-} from 'core-decorators';
-import {
-  connect
-} from "react-redux";
+import React, { Component } from "react";
+import { withRouter } from "react-router-dom";
+import { autobind } from 'core-decorators';
+import { connect } from "react-redux";
 
-import {
-  getTrackDetails,
-  getTrackLatLng,
-  getDeviceData
-} from "../../services/dashboardService";
+import { getTrackDetails, getTrackLatLng, getDeviceData } from "../../services/dashboardService";
 import AppUtilities from "../../util/appUtil";
 
 import * as actions from "../../actions/actions";
@@ -55,14 +43,6 @@ class Dashboard extends Component {
 
 
   componentDidMount() {
-    /* getTrackDetails().then(({ data }) => {
-      this.setState({
-        deviceDetails: data
-      });
-      this.props.dispatch(actions.setDeviceDetails(data));
-    }).catch(error => {
-      console.error("Error in getting track details :::", error);
-    }); */
     this.updateTrackLatLng();
   }
 

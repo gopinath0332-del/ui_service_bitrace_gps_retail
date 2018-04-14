@@ -39,6 +39,7 @@
     "no-unused-vars": 1,
     "no-underscore-dangle": 0,
     "no-alert": 0,
+    "no-useless-escape": 1,
     "no-lone-blocks": 0,
     "jsx-quotes": 1,
     "react/display-name": [
