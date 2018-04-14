@@ -78,7 +78,6 @@ export default class Notification extends Component {
         validationErrors["emailError"] = "Invalid Email id";
     }
     if (this.state.smsChecked) {
-      console.log("state:::", this.state);
       //validate sms1
       if (!this.state.sms1) {
         validationErrors["sms1Error"] = "Enter phone number";
