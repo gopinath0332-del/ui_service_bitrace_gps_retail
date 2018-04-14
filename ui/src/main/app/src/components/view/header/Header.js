@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
+import { connect } from "react-redux";
 import {
   NavbarToggler,
   NavbarBrand,
@@ -14,6 +15,7 @@ import styles from "./header.less";
 import Notification from "../../notification/Notification";
 
 import * as appService from "../../../services/appService";
+import * as actions from "../../../actions/actions";
 
 /**
  * App header class
@@ -21,6 +23,11 @@ import * as appService from "../../../services/appService";
  * @class Header
  * @extends {Component}
  */
+@connect((store) => {
+  return {
+    ...store
+  };
+})
 @autobind
 class Header extends Component {
 
@@ -31,6 +38,18 @@ class Header extends Component {
       showNotification: false
     };
   }
+  componentDidMount() {
+    appService.getNotification().then(response => {
+      //TODO: update sms and email
+    }).catch(err => {
+      this.props.dispatch(actions.setNotifications({
+        sms1: "",
+        sms2: "",
+        email: ""
+      }));
+    })
+  }
+
   sidebarToggle(e) {
     e.preventDefault();
     document.body.classList.toggle('sidebar-hidden');
