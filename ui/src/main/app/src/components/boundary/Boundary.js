@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
-import { Card, CardActions, CardHeader, CardText, Checkbox, TextField, SelectField, MenuItem } from 'material-ui';
+import { Card, CardActions, CardHeader, CardText, Checkbox, TextField, SelectField, MenuItem, CircularProgress } from 'material-ui';
 
 import MapContainer from "../maps/MapContainer";
 
@@ -15,6 +15,7 @@ class Boundary extends Component {
   constructor(args) {
     super(args);
     this.state = {
+      loader: false,
       enableSpeedAlert: false,
       isSpeedExpanded: false,
       vehicles: [],
@@ -30,21 +31,28 @@ class Boundary extends Component {
   }
   handleVehicleChange(event, index, value) {
     this.setState({
-      currentVehicle: value
+      currentVehicle: value,
+      loader: true,
+      vehicleError: ""
     });
-    boundaryService.getFence().then(({data})=>{
-      const payload ={
+    boundaryService.getFence().then(({ data }) => {
+      this.setState({
+        loader: false,
         enableFenceAlert: data.boudary_check,
         radius: data.boundary_radius,
         speedLimit: data.speedlimit,
         enableSpeedAlert: data.speedlimit_check,
         lat: data.boudary_lat || "",
         lng: data.boudary_long || ""
-      }
-      this.setState(payload);
-    }).catch(error=>{
-      console.error("Error in getting fence details:::",error);
-    })
+      }, () => {
+        this.drawCircle();
+      });
+    }).catch(error => {
+      console.error("Error in getting fence details:::", error);
+      this.setState({
+        loader: false
+      });
+    });
   }
   componentDidMount() {
     boundaryService.getBoundaryVehicles().then(({ data }) => {
@@ -54,22 +62,46 @@ class Boundary extends Component {
     });
   }
   onSpeedAlert() {
+    if (!this.state.currentVehicle) {
+      this.setState({
+        vehicleError: "Select a vehicle"
+      });
+      return;
+    }
     this.setState({
       enableSpeedAlert: !this.state.enableSpeedAlert
     });
   }
   onFenceAlert() {
+    if (!this.state.currentVehicle) {
+      this.setState({
+        vehicleError: "Select a vehicle"
+      });
+      return;
+    }
     this.setState({
       enableFenceAlert: !this.state.enableFenceAlert
     });
   }
   onSpeedChange(evt, speedLimit) {
+    if (!this.state.currentVehicle) {
+      this.setState({
+        vehicleError: "Select a vehicle"
+      });
+      return;
+    }
     this.setState({ speedLimit });
   }
   onExpandChange(isSpeedExpanded) {
     this.setState({ isSpeedExpanded });
   }
   onRadiusChange(evt, radius) {
+    if (!this.state.currentVehicle) {
+      this.setState({
+        vehicleError: "Select a vehicle"
+      });
+      return;
+    }
     let radiusError = "";
     if (isNaN(radius)) {
       radiusError = "Invalid Radius";
@@ -91,21 +123,27 @@ class Boundary extends Component {
     const map = this.mapContainer.getMap();
     map.setOptions({ draggableCursor: 'crosshair' });
     google.maps.event.addListener(map, "click", (e) => {
-      const location = e.latLng;
-      this.markers.forEach(marker => marker.setMap(null));
-      this.markers = [];
-      this.markers.push(new google.maps.Marker({
-        map: map,
-        position: location
-      }));
-      // map.setCenter(location);
-      // map.setZoom(14);
-      this.setState({
-        lat: parseFloat(location.lat()).toFixed(4),
-        lng: parseFloat(location.lng()).toFixed(4)
-      },()=>{
-        this.drawCircle();
-      });
+      if (this.state.currentVehicle) {
+        const location = e.latLng;
+        this.markers.forEach(marker => marker.setMap(null));
+        this.markers = [];
+        this.markers.push(new google.maps.Marker({
+          map: map,
+          position: location
+        }));
+        // map.setCenter(location);
+        // map.setZoom(14);
+        this.setState({
+          lat: parseFloat(location.lat()).toFixed(4),
+          lng: parseFloat(location.lng()).toFixed(4)
+        }, () => {
+          this.drawCircle();
+        });
+      } else {
+        this.setState({
+          vehicleError: "Select a vehicle"
+        });
+      }
     });
   }
   /**
@@ -116,22 +154,30 @@ class Boundary extends Component {
    */
   drawCircle(radius = this.state.radius) {
     try {
-      if (this.state.lat && this.state.lng) {
+      if (this.state.lat && this.state.lng && this.state.currentVehicle) {
         const map = this.mapContainer.getMap();
         this.circle && this.circle.setMap(null);
         this.circle = new google.maps.Circle({
-            strokeColor: '#0033cc',
-            strokeOpacity: 0.8,
-            strokeWeight: 2,
-            fillColor: '#99b3ff',
-            fillOpacity: 0.35,
-            map: map,
-            center: {
-              lat: parseFloat(this.state.lat),
-              lng: parseFloat(this.state.lng)
-            },
-            radius: parseInt(radius) * 1000
+          strokeColor: '#0033cc',
+          strokeOpacity: 0.8,
+          strokeWeight: 2,
+          fillColor: '#99b3ff',
+          fillOpacity: 0.35,
+          map: map,
+          center: {
+            lat: parseFloat(this.state.lat),
+            lng: parseFloat(this.state.lng)
+          },
+          radius: parseInt(radius) * 1000
+        });
+      } else {
+        this.circle && this.circle.setMap(null);
+        if (!this.state.currentVehicle) {
+          this.setState({
+            vehicleError: "Select a vehicle"
           });
+          return;
+        }
       }
     } catch (error) {
       console.error("Error in drawing circle ", error);
@@ -151,6 +197,12 @@ class Boundary extends Component {
       });
 
       searchBox.addListener('places_changed', () => {
+        if (!this.state.currentVehicle) {
+          this.setState({
+            vehicleError: "Select a vehicle"
+          });
+          return;
+        }
         let places = searchBox.getPlaces();
         if (places.length == 0) {
           return;
@@ -172,7 +224,7 @@ class Boundary extends Component {
           this.setState({
             lat: parseFloat(place.geometry.location.lat()).toFixed(4),
             lng: parseFloat(place.geometry.location.lng()).toFixed(4)
-          },()=>{
+          }, () => {
             this.drawCircle();
           });
           if (place.geometry.viewport) {
@@ -214,6 +266,10 @@ class Boundary extends Component {
           </SelectField>
           <button className="btn btn-primary boundary-apply"
             onClick={this.applyBoundry}>Apply</button>
+          {this.state.loader &&
+            <CircularProgress size={30}
+              style={{ top: 5, left: 10 }} />
+          }
         </div>
         <Card initiallyExpanded={false}
           className="cards"
