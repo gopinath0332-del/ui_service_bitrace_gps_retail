@@ -35,7 +35,7 @@ export default class Fence extends Component {
       }, {
         Header: "Time",
         accessor: "recorded_at",
-        Cell: row => <i title={moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}>{moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}</i>
+        Cell: row => <span title={moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}>{moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}</span>
       }],
       defaultSorted: [{
         id: "latitude",

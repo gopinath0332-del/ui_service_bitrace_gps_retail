@@ -21,4 +21,4 @@ export const getGeoFence = ({ startDate, endDate, vehicleId }) => axios.get(`${A
  * Method to get over speed  by vehicle id.
  * @param {object} param0 
  */
-export const getSpeed = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/report/speed`);
+export const getSpeed = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclespeed/number/${vehicleId}/start/${startDate}/end/${endDate}`);

@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 import { CircularProgress } from 'material-ui';
+import moment from "moment";
 
 import Table from "../table/Table";
 
@@ -18,17 +19,22 @@ export default class Speed extends Component {
       data: this.props.data,
       filter: true,
       columns: [{
-        Header: "Location",
-        accessor: "location"
-      },{
-        Header: "Time",
-        accessor: "time"
+        Header: "Lattitude",
+        accessor: "latitude"
+      }, {
+        Header: "Longitude",
+        accessor: "longitude"
       },{
          Header: "Speed",
+         minWidth: 40,
          accessor: "speed"
-       }],
+       },{
+        Header: "Time",
+        accessor: "recorded_at",
+        Cell: row => <span title={moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}>{moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}</span>
+      }],
       defaultSorted: [{
-        id: "vehicle_number",
+        id: "latitude",
         desc: false
       }]
     }
