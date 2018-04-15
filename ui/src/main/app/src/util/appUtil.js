@@ -15,10 +15,11 @@ export default class AppUtilites {
    * @param {string} [type="none"] 
    * @memberof AppUtilites
    */
-  static setUsername(name = "", id) {
+  static setUsername(name = "", id, auth) {
     sessionStorage.setItem("username", name);
     sessionStorage.setItem("id", id);
     sessionStorage.setItem("isLogged", true);
+    auth && sessionStorage.setItem("auth", btoa(auth));
   }
 
   /**
@@ -31,6 +32,18 @@ export default class AppUtilites {
     sessionStorage.setItem("username", null);
     sessionStorage.setItem("id", null);
     sessionStorage.setItem("isLogged", false);
+    sessionStorage.setItem("auth", null);
+  }
+
+  /**
+   * Method to get auth key
+   * 
+   * @static
+   * @returns 
+   * @memberof AppUtilites
+   */
+  static getAuthKey() {
+    return atob(sessionStorage.getItem("auth"));
   }
 
   /**

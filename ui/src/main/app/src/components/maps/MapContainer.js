@@ -70,7 +70,7 @@ class MapContainer extends Component {
     });
   }
 
-  onMarkerHover(props, marker, e){
+  onMarkerHover(props, marker, e) {
     this.setState({
       selectedPlace: props,
       activeMarker: marker,
@@ -111,6 +111,7 @@ class MapContainer extends Component {
 
   onMapCreated(map) {
     this.gMap = map;
+    this.props.onMapCreated && this.props.onMapCreated(map);
   }
 
   getMap() {
@@ -122,7 +123,7 @@ class MapContainer extends Component {
       <div className={style.mapContainer}>
         <ReactMap {...this.props} onMapCreated={this.onMapCreated}>
           {
-            this.props.makerDetails.map((item,index) => {
+            this.props.makerDetails.map((item, index) => {
               const position = {
                 lat: parseFloat(item.lat),
                 lng: parseFloat(item.lng)

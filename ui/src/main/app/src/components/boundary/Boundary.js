@@ -9,6 +9,7 @@ import style from "./boundary.less";
 
 @autobind
 class Boundary extends Component {
+  markers = [];
   constructor(args) {
     super(args);
     this.state = {
@@ -33,6 +34,63 @@ class Boundary extends Component {
   }
   onExpandChange(isSpeedExpanded) {
     this.setState({ isSpeedExpanded });
+  }
+  getMapProps() {
+    return {
+      zoom: 12,
+      center: {
+        lat: 13.0827,
+        lng: 80.2707
+      }
+    }
+  }
+  onMapCreated() {
+    this.initAutoComplete();
+  }
+  initAutoComplete() {
+    try {
+      const map = this.mapContainer.getMap();
+      let input = document.createElement("input");
+      input.setAttribute("class", "form-control map-search");
+      input.setAttribute("placeholder", "Search place...");
+      let searchBox = new google.maps.places.SearchBox(input);
+      map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+
+      map.addListener('bounds_changed', function () {
+        searchBox.setBounds(map.getBounds());
+      });
+
+      searchBox.addListener('places_changed', () => {
+        let places = searchBox.getPlaces();
+        if (places.length == 0) {
+          return;
+        }
+        this.markers.forEach(marker => marker.setMap(null));
+        this.markers = [];
+
+        let bounds = new google.maps.LatLngBounds();
+        places.forEach(place => {
+          if (!place.geometry) {
+            console.log("Returned place contains no geometry");
+            return;
+          }
+          this.markers.push(new google.maps.Marker({
+            map: map,
+            title: place.name,
+            position: place.geometry.location
+          }));
+          if (place.geometry.viewport) {
+            bounds.union(place.geometry.viewport);
+          } else {
+            bounds.extend(place.geometry.location);
+          }
+        });
+        map.fitBounds(bounds);
+      });
+
+    } catch (error) {
+      console.error("Error in creating auto complete:::", error);
+    }
   }
   render() {
     const baseClass = [style.boundary, "col col-md-12 container"].join(" ")
@@ -66,7 +124,9 @@ class Boundary extends Component {
               style={{
                 height: this.state.isSpeedExpanded ? "40vh" : "60vh"
               }}>
-              <MapContainer ref={t => this.mapContainer = t} />
+              <MapContainer ref={t => this.mapContainer = t}
+                onMapCreated={this.onMapCreated}
+                mapConfig={this.getMapProps()} />
             </div>
           </CardText>
         </Card>
