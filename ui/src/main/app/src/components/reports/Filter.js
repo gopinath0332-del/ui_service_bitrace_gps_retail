@@ -43,12 +43,12 @@ export default class Filter extends Component {
     })
   }
   handleTimeChange(event, index, value) {
-    /* if (!this.state.selectedVechicle) {
+    if (!this.state.selectedVechicle) {
       this.setState({
         vehicleErrorMsg: "Select a vehicle"
       });
       return;
-    } */
+    }
     this.setState({
       filter: value,
       customError: null
@@ -146,7 +146,7 @@ export default class Filter extends Component {
   }
 
   onApply() {
-    /* if (!this.state.selectedVechicle) {
+    if (!this.state.selectedVechicle) {
       this.setState({
         vehicleErrorMsg: "Select a vehicle"
       });
@@ -154,7 +154,7 @@ export default class Filter extends Component {
     }
     this.setState({
       vehicleErrorMsg: ""
-    }); */
+    });
     if (!this.state.customError) {
       let { startDate, endDate } = this.getCalenderDate();
       startDate = startDate.format("YYYY-MM-DD HH:mm:ss");
@@ -166,7 +166,7 @@ export default class Filter extends Component {
   render() {
     const { startDate, endDate } = this.getCalenderDate();
     return (<div className="filter-bar">
-      {/* <div className="filter-item">
+      <div className="filter-item">
         <label>Vehicles: </label>
         <SelectField hintText="Select a vehicle"
           className="vehicle-list"
@@ -181,7 +181,7 @@ export default class Filter extends Component {
             this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
           }
         </SelectField>
-      </div> */ }
+      </div>
       <div className="filter-item">
         <label>Filter:</label>
         <SelectField className="filter-time"

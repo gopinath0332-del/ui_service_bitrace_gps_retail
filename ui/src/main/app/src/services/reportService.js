@@ -15,7 +15,7 @@ export const getVehicleHistory = ({ startDate, endDate, vehicleId }) => axios.ge
  * Method to get geo fence  by vehicle id.
  * @param {object} param0 
  */
-export const getGeoFence = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/report/geo-fence`);
+export const getGeoFence = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclegeofence/number/${vehicleId}/start/${startDate}/end/${endDate}`);
 
 /**
  * Method to get over speed  by vehicle id.

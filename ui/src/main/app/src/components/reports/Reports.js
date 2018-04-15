@@ -42,11 +42,12 @@ class Reports extends Component {
     };
   }
   componentDidUpdate() {
-    this.updateReports();
+    // this.updateReports();
   }
 
   handleVehicleChange(value) {
     this.props.dispatch(actions.setReportVehicle(value));
+    this.updateReports(value);
   }
 
   handleFilterChange({ startDate, endDate }) {
@@ -59,34 +60,35 @@ class Reports extends Component {
 
   updateReports(vehicleId = this.props.selectedVehicle) {
     const { startDate, endDate } = this.props.filter;
-    const payload = { vehicleId, startDate, endDate };
+    const vehicle = this.props.vehicleList.find(item => vehicleId == item.vehicle_id);
+    const payload = { vehicleId: vehicle.vehicle_number, startDate, endDate };
     if (vehicleId) {
-        this.vehicleLoader = true;
-        this.fenceLoader = true;
-        this.overSpeedLoader = true;
+      this.vehicleLoader = true;
+      this.fenceLoader = true;
+      this.overSpeedLoader = true;
       reportService.getVehicleHistory(payload).then(({ data }) => {
+        this.vehicleLoader = false;
         this.setState({
           vehiclesHistory: data
         });
-        this.vehicleLoader = false;
       }).catch(error => {
         console.log("Error in getting vehicles history:::", error);
         this.vehicleLoader = false;
       });
       reportService.getGeoFence(payload).then(({ data }) => {
+        this.fenceLoader = false;
         this.setState({
           geoFence: data
         });
-        this.fenceLoader = false;
       }).catch(error => {
         this.fenceLoader = false;
         console.log("Error in getting vehicles geoFence:::", error);
       });
       reportService.getSpeed(payload).then(({ data }) => {
+        this.overSpeedLoader = false;
         this.setState({
           overSpeed: data
         });
-        this.overSpeedLoader = false;
       }).catch(error => {
         console.log("Error in getting vehicles over speed history:::", error);
         this.overSpeedLoader = false;

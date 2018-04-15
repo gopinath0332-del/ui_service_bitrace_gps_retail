@@ -19,14 +19,26 @@ export default class Fence extends Component {
       data: this.props.data,
       filter: true,
       columns: [{
-        Header: "Location",
-        accessor: "location"
-      },{
+        Header: "Lattitude",
+        accessor: "latitude"
+      }, {
+        Header: "Longitude",
+        accessor: "longitude"
+      }, {
+        Header: "Radius",
+        minWidth: 50,
+        accessor: "radius"
+      }, {
+        Header: "Distance (m)",
+        accessor: "distance",
+        minWidth: 60,
+      }, {
         Header: "Time",
-        accessor: "time"
+        accessor: "recorded_at",
+        Cell: row => <i title={moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}>{moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}</i>
       }],
       defaultSorted: [{
-        id: "vehicle_number",
+        id: "latitude",
         desc: false
       }]
     }

@@ -5,8 +5,8 @@ const defaultState = {
   selectedVehicle: null,
   vehicleList: [],
   filter: {
-    startDate: moment().subtract(8, "days").format("YYYY/MM/DD"),
-    endDate: moment().subtract(1, "days").format("YYYY/MM/DD")
+    startDate: moment().subtract(8, "days").format("YYYY-MM-DD HH:mm:ss"),
+    endDate: moment().subtract(1, "days").format("YYYY-MM-DD HH:mm:ss")
   }
 };
 export default function reducer(state = defaultState, action) {
