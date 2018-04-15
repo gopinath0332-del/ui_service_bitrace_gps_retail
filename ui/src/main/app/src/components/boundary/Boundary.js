@@ -11,6 +11,7 @@ import style from "./boundary.less";
 @autobind
 class Boundary extends Component {
   markers = [];
+  circle = null;
   constructor(args) {
     super(args);
     this.state = {
@@ -56,6 +57,7 @@ class Boundary extends Component {
       radiusError = "Invalid Radius";
     }
     this.setState({ radius, radiusError });
+    this.drawCircle(radius);
   }
   getMapProps() {
     return {
@@ -83,8 +85,39 @@ class Boundary extends Component {
       this.setState({
         lat: parseFloat(location.lat()).toFixed(4),
         lng: parseFloat(location.lng()).toFixed(4)
+      },()=>{
+        this.drawCircle();
       });
     });
+  }
+  /**
+   * Method to draw circle for geo fencing
+   * 
+   * @param {any} [radius=this.state.radius] 
+   * @memberof Boundary
+   */
+  drawCircle(radius = this.state.radius) {
+    try {
+      if (this.state.lat && this.state.lng) {
+        const map = this.mapContainer.getMap();
+        this.circle && this.circle.setMap(null);
+        this.circle = new google.maps.Circle({
+            strokeColor: '#0033cc',
+            strokeOpacity: 0.8,
+            strokeWeight: 2,
+            fillColor: '#99b3ff',
+            fillOpacity: 0.35,
+            map: map,
+            center: {
+              lat: parseFloat(this.state.lat),
+              lng: parseFloat(this.state.lng)
+            },
+            radius: parseInt(radius) * 1000
+          });
+      }
+    } catch (error) {
+      console.error("Error in drawing circle ", error);
+    }
   }
   initAutoComplete() {
     try {
@@ -121,6 +154,8 @@ class Boundary extends Component {
           this.setState({
             lat: parseFloat(place.geometry.location.lat()).toFixed(4),
             lng: parseFloat(place.geometry.location.lng()).toFixed(4)
+          },()=>{
+            this.drawCircle();
           });
           if (place.geometry.viewport) {
             bounds.union(place.geometry.viewport);
