@@ -1,10 +1,11 @@
 import React, { Component } from "react";
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
-import { Card, CardActions, CardHeader, CardText, Checkbox, TextField } from 'material-ui';
+import { Card, CardActions, CardHeader, CardText, Checkbox, TextField, SelectField, MenuItem } from 'material-ui';
 
 import MapContainer from "../maps/MapContainer";
 
+import * as boundaryService from "../../services/boundaryService";
 import style from "./boundary.less";
 
 @autobind
@@ -15,13 +16,23 @@ class Boundary extends Component {
     this.state = {
       enableSpeedAlert: false,
       isSpeedExpanded: false,
+      vehicles: [],
+      vehicleError: "",
+      currentVehicle: null,
       enableFenceAlert: false,
       speedLimit: 0,
       lat: "",
       lng: "",
-      radius: 0,
+      radius: 1,
       radiusError: ""
     };
+  }
+  componentDidMount() {
+    boundaryService.getBoundaryVehicles().then(({ data }) => {
+      this.setState({ vehicles: data });
+    }).catch(e => {
+      console.error("Error in getting vehicles ", e);
+    })
   }
   onSpeedAlert() {
     this.setState({
@@ -41,10 +52,10 @@ class Boundary extends Component {
   }
   onRadiusChange(evt, radius) {
     let radiusError = "";
-    if(isNaN(radius)){
-      radiusError= "Invalid Radius";
+    if (isNaN(radius)) {
+      radiusError = "Invalid Radius";
     }
-    this.setState({ radius,radiusError });
+    this.setState({ radius, radiusError });
   }
   getMapProps() {
     return {
@@ -67,8 +78,8 @@ class Boundary extends Component {
         map: map,
         position: location
       }));
-      map.setCenter(location);
-      map.setZoom(14);
+      // map.setCenter(location);
+      // map.setZoom(14);
       this.setState({
         lat: parseFloat(location.lat()).toFixed(4),
         lng: parseFloat(location.lng()).toFixed(4)
@@ -124,25 +135,38 @@ class Boundary extends Component {
       console.error("Error in creating auto complete:::", error);
     }
   }
-  getMarkerPosition() {
-    let position = {
-      lat: "",
-      lng: ""
-    };
-    try {
-      if (this.markers.length) {
-        const [marker] = this.markers;
-        console.log(marker);
-      }
-    } catch (error) {
-      console.error("Error in getting marker position::", error);
+  handleVehicleChange(event, index, value) {
+    this.setState({
+      currentVehicle: value
+    });
+  }
+  applyBoundry() {
+    if (!this.state.currentVehicle) {
+      this.setState({ vehicleError: "Select a vehicle" });
+      return;
     }
-    return position;
   }
   render() {
     const baseClass = [style.boundary, "col col-md-12 container"].join(" ");
     return (
       <div className={baseClass}>
+        <div className="vehicle-holder">
+          <SelectField hintText="Select a vehicle"
+            className="vehicle-list"
+            floatingLabelFixed
+            value={this.state.currentVehicle}
+            maxHeight={200}
+            style={{ width: 150 }}
+            autoWidth
+            errorText={this.state.vehicleError}
+            onChange={this.handleVehicleChange}>
+            {
+              this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
+            }
+          </SelectField>
+          <button className="btn btn-primary boundary-apply"
+            onClick={this.applyBoundry}>Apply</button>
+        </div>
         <Card initiallyExpanded={false}
           className="cards"
           onExpandChange={this.onExpandChange}>
@@ -175,7 +199,7 @@ class Boundary extends Component {
                 style={{ width: 200 }} />
               <TextField floatingLabelText="Source Longitude"
                 className="map-fields"
-                inputProps={{ readOnly: true }}
+                inputprops={{ readOnly: true }}
                 value={this.state.lng}
                 style={{ width: 200 }} />
               <TextField floatingLabelText="Radius"
@@ -188,7 +212,7 @@ class Boundary extends Component {
             </div>
             <div className="map-container"
               style={{
-                height: this.state.isSpeedExpanded ? "40vh" : "60vh"
+                height: "42vh"
               }}>
               <MapContainer ref={t => this.mapContainer = t}
                 onMapCreated={this.onMapCreated}
