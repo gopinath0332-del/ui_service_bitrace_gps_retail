@@ -16,7 +16,11 @@ class Boundary extends Component {
       enableSpeedAlert: false,
       isSpeedExpanded: false,
       enableFenceAlert: false,
-      speedLimit: 0
+      speedLimit: 0,
+      lat: "",
+      lng: "",
+      radius: 0,
+      radiusError: ""
     };
   }
   onSpeedAlert() {
@@ -35,6 +39,13 @@ class Boundary extends Component {
   onExpandChange(isSpeedExpanded) {
     this.setState({ isSpeedExpanded });
   }
+  onRadiusChange(evt, radius) {
+    let radiusError = "";
+    if(isNaN(radius)){
+      radiusError= "Invalid Radius";
+    }
+    this.setState({ radius,radiusError });
+  }
   getMapProps() {
     return {
       zoom: 12,
@@ -47,6 +58,7 @@ class Boundary extends Component {
   onMapCreated() {
     this.initAutoComplete();
     const map = this.mapContainer.getMap();
+    map.setOptions({ draggableCursor: 'crosshair' });
     google.maps.event.addListener(map, "click", (e) => {
       const location = e.latLng;
       this.markers.forEach(marker => marker.setMap(null));
@@ -55,6 +67,12 @@ class Boundary extends Component {
         map: map,
         position: location
       }));
+      map.setCenter(location);
+      map.setZoom(14);
+      this.setState({
+        lat: parseFloat(location.lat()).toFixed(4),
+        lng: parseFloat(location.lng()).toFixed(4)
+      });
     });
   }
   initAutoComplete() {
@@ -89,6 +107,10 @@ class Boundary extends Component {
             title: place.name,
             position: place.geometry.location
           }));
+          this.setState({
+            lat: parseFloat(place.geometry.location.lat()).toFixed(4),
+            lng: parseFloat(place.geometry.location.lng()).toFixed(4)
+          });
           if (place.geometry.viewport) {
             bounds.union(place.geometry.viewport);
           } else {
@@ -102,8 +124,23 @@ class Boundary extends Component {
       console.error("Error in creating auto complete:::", error);
     }
   }
+  getMarkerPosition() {
+    let position = {
+      lat: "",
+      lng: ""
+    };
+    try {
+      if (this.markers.length) {
+        const [marker] = this.markers;
+        console.log(marker);
+      }
+    } catch (error) {
+      console.error("Error in getting marker position::", error);
+    }
+    return position;
+  }
   render() {
-    const baseClass = [style.boundary, "col col-md-12 container"].join(" ")
+    const baseClass = [style.boundary, "col col-md-12 container"].join(" ");
     return (
       <div className={baseClass}>
         <Card initiallyExpanded={false}
@@ -130,6 +167,25 @@ class Boundary extends Component {
             <Checkbox label="Enable Alert"
               checked={this.state.enableFenceAlert}
               onCheck={this.onFenceAlert} />
+            <div className="boundary-prop">
+              <TextField floatingLabelText="Source Lattitude"
+                className="map-fields"
+                inputprops={{ readOnly: true }}
+                value={this.state.lat}
+                style={{ width: 200 }} />
+              <TextField floatingLabelText="Source Longitude"
+                className="map-fields"
+                inputProps={{ readOnly: true }}
+                value={this.state.lng}
+                style={{ width: 200 }} />
+              <TextField floatingLabelText="Radius"
+                className="map-fields"
+                value={this.state.radius}
+                style={{ width: 200 }}
+                errorText={this.state.radiusError}
+                onChange={this.onRadiusChange} />
+              <span>Km</span>
+            </div>
             <div className="map-container"
               style={{
                 height: this.state.isSpeedExpanded ? "40vh" : "60vh"
