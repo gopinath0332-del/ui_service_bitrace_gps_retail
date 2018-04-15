@@ -40,8 +40,8 @@ export default class AppUtilites {
    * @returns 
    * @memberof AppUtilites
    */
-  static getUserId(){
-    return sessionStorage.getItem("id");
+  static getUserId() {
+    return parseInt(sessionStorage.getItem("id"));
   }
 
   /**

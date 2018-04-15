@@ -1,4 +1,4 @@
-import {getService} from "./clientService"
+import { getService } from "./clientService"
 
 import AppUtil from "../util/appUtil";
 const axios = getService();
@@ -10,7 +10,13 @@ const axios = getService();
 export const logout = () => axios.get(`${AppUtil.getAppUrl()}/logout`);
 
 /**
- * api to get notification 
+ * api to get notification  settings
  */
 export const getNotification = () => axios.get(`${AppUtil.getAppUrl()}/settings/communication`);
+
+
+/**
+ * api to update notification settings
+ */
+export const updateNotification = (payload) => axios.post(`${AppUtil.getAppUrl()}/settings/communication`, payload);
 

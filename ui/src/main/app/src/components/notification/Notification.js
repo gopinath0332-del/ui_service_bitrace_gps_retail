@@ -7,6 +7,9 @@ import style from "./notification.less";
 
 import * as actions from "../../actions/actions";
 
+import AppUtil from "../../util/appUtil";
+import * as appService from "../../services/appService";
+
 @connect((store) => {
   return {
     ...store.notification
@@ -89,11 +92,7 @@ export default class Notification extends Component {
   }
   saveSettings() {
     let isValid = false;
-    const validationErrors = {
-      emailError: "",
-      sms1Error: "",
-      sms2Error: ""
-    };
+    const validationErrors = {};
     if (this.state.emailChecked) {
       const emailRegx = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
       if (!this.state.email) {
@@ -115,12 +114,22 @@ export default class Notification extends Component {
     }
     this.setState(validationErrors);
 
-    if (!validationErrors.emailError && !validationErrors.sms1Error) {
+    if (Object.keys(validationErrors).length === 0) {
       this.props.dispatch(actions.setNotifications({
         sms1: this.state.sms1,
         sms2: this.state.sms2,
         email: this.state.email
       }));
+      const payload = {
+        "isactive": true,
+        "sms": this.state.smsChecked,
+        "email": this.state.emailChecked,
+        "emailAddress": this.state.email,
+        "smsno1": this.state.sms1,
+        "smsno2": this.state.sms2,
+        "user_id": AppUtil.getUserId()
+      };
+      appService.updateNotification(payload);
       this.props.handleClose();
     }
   }
