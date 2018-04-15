@@ -28,13 +28,13 @@ export default class Notification extends Component {
     };
   }
   componentWillReceiveProps(nextProps) {
-    const { sms1, sms2, email } = nextProps;
+    const { sms1, sms2, email, enableEmail, enableSms } = nextProps;
     this.setState({
       sms1,
       sms2,
       email,
-      smsChecked: (sms1 || sms2) ? true : false,
-      emailChecked: email ? true : false
+      smsChecked: enableSms,
+      emailChecked: enableEmail
     });
   }
   componentDidCatch(error) {

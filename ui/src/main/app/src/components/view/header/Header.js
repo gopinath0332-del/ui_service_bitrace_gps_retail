@@ -39,13 +39,21 @@ class Header extends Component {
     };
   }
   componentDidMount() {
-    appService.getNotification().then(response => {
-      //TODO: update sms and email
+    appService.getNotification().then(({ data }) => {
+      this.props.dispatch(actions.setNotifications({
+        sms1: data.smsno2,
+        sms2: data.smsno1,
+        email: data.emailAddress,
+        enableEmail: data.email,
+        enableSms: data.sms
+      }));
     }).catch(err => {
       this.props.dispatch(actions.setNotifications({
         sms1: "",
         sms2: "",
-        email: ""
+        email: "",
+        enableEmail: false,
+        enableSms: false
       }));
     })
   }

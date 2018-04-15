@@ -15,16 +15,33 @@ export default class AppUtilites {
    * @param {string} [type="none"] 
    * @memberof AppUtilites
    */
-  static setUsername(name = "", type = "none") {
+  static setUsername(name = "", id) {
     sessionStorage.setItem("username", name);
-    sessionStorage.setItem("usertype", type);
+    sessionStorage.setItem("id", id);
     sessionStorage.setItem("isLogged", true);
   }
 
+  /**
+   * Method to clear sessionStorage details
+   * 
+   * @static
+   * @memberof AppUtilites
+   */
   static clearUsername() {
     sessionStorage.setItem("username", null);
-    sessionStorage.setItem("usertype", null);
+    sessionStorage.setItem("id", null);
     sessionStorage.setItem("isLogged", false);
+  }
+
+  /**
+   * Method to get user id.
+   * 
+   * @static
+   * @returns 
+   * @memberof AppUtilites
+   */
+  static getUserId(){
+    return sessionStorage.getItem("id");
   }
 
   /**
