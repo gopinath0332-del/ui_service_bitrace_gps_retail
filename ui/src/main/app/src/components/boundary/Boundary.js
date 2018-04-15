@@ -46,6 +46,16 @@ class Boundary extends Component {
   }
   onMapCreated() {
     this.initAutoComplete();
+    const map = this.mapContainer.getMap();
+    google.maps.event.addListener(map, "click", (e) => {
+      const location = e.latLng;
+      this.markers.forEach(marker => marker.setMap(null));
+      this.markers = [];
+      this.markers.push(new google.maps.Marker({
+        map: map,
+        position: location
+      }));
+    });
   }
   initAutoComplete() {
     try {
