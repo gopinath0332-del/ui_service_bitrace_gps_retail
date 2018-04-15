@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
 import { Card, CardActions, CardHeader, CardText, Checkbox, TextField, SelectField, MenuItem, CircularProgress } from 'material-ui';
+import { Alert } from "react-bootstrap";
 
 import MapContainer from "../maps/MapContainer";
 
@@ -26,7 +27,9 @@ class Boundary extends Component {
       lat: "",
       lng: "",
       radius: 1,
-      radiusError: ""
+      radiusError: "",
+      alertStatus: "success",
+      alertMsg: ""
     };
   }
   handleVehicleChange(event, index, value) {
@@ -245,7 +248,34 @@ class Boundary extends Component {
       this.setState({ vehicleError: "Select a vehicle" });
       return;
     }
+    this.setState({ loader: true });
+    const vehicle = this.state.vehicles.find(item => item.vehicle_id == this.state.currentVehicle);
+    const payload = {
+      "vehicle_id": this.state.currentVehicle,
+      "speedlimit": parseInt(this.state.speedLimit),
+      "boudary_check": this.state.enableFenceAlert,
+      "speedlimit_check": this.state.enableSpeedAlert,
+      "boudary_lat": `${this.state.lat}`,
+      "boudary_long": `${this.state.lng}`,
+      "boundary_radius": parseInt(this.state.radius),
+      "vehicle_number": vehicle.vehicle_number
+    };
+    boundaryService.updateFence(payload).then(({ data }) => {
+      this.showAlert("Update success");
+      this.setState({ loader: false });
+    }).catch(error => {
+      this.showAlert("Failed to update", "warning");
+      this.setState({ loader: false });
+    });
   }
+
+  showAlert(alertMsg = "", alertStatus = "success") {
+    this.setState({ alertMsg, alertStatus });
+    setTimeout(() => {
+      this.setState({ alertMsg: "" });
+    }, 2000)
+  }
+
   render() {
     const baseClass = [style.boundary, "col col-md-12 container"].join(" ");
     return (
@@ -270,9 +300,12 @@ class Boundary extends Component {
             <CircularProgress size={30}
               style={{ top: 5, left: 10 }} />
           }
+          {
+            this.state.alertMsg && <Alert bsStyle={this.state.alertStatus} className="alert-status" >{this.state.alertMsg}</Alert>
+          }
         </div>
         <Card initiallyExpanded={false}
-          className="cards"
+          className="cards speed-settings"
           onExpandChange={this.onExpandChange}>
           <CardHeader
             title="Speed Settings"
@@ -309,7 +342,7 @@ class Boundary extends Component {
               <TextField floatingLabelText="Radius"
                 className="map-fields"
                 value={this.state.radius}
-                style={{ width: 200 }}
+                style={{ width: 100 }}
                 errorText={this.state.radiusError}
                 onChange={this.onRadiusChange} />
               <span>Km</span>
