@@ -43,12 +43,12 @@ export default class Filter extends Component {
     })
   }
   handleTimeChange(event, index, value) {
-    if (!this.state.selectedVechicle) {
+    /* if (!this.state.selectedVechicle) {
       this.setState({
         vehicleErrorMsg: "Select a vehicle"
       });
       return;
-    }
+    } */
     this.setState({
       filter: value,
       customError: null
@@ -75,8 +75,8 @@ export default class Filter extends Component {
         startDate = endDate = moment();
         break;
     }
-    startDate = startDate.format("YYYY/MM/DD");
-    endDate = endDate.format("YYYY/MM/DD");
+    startDate = startDate.startOf("day").format("YYYY-MM-DD HH:mm:ss");
+    endDate = endDate.endOf("day").format("YYYY-MM-DD HH:mm:ss");
     this.props.handleFilterChange({ startDate, endDate });
   }
 
@@ -146,7 +146,7 @@ export default class Filter extends Component {
   }
 
   onApply() {
-    if (!this.state.selectedVechicle) {
+    /* if (!this.state.selectedVechicle) {
       this.setState({
         vehicleErrorMsg: "Select a vehicle"
       });
@@ -154,11 +154,11 @@ export default class Filter extends Component {
     }
     this.setState({
       vehicleErrorMsg: ""
-    });
+    }); */
     if (!this.state.customError) {
       let { startDate, endDate } = this.getCalenderDate();
-      startDate = startDate.format("YYYY/MM/DD");
-      endDate = endDate.format("YYYY/MM/DD");
+      startDate = startDate.format("YYYY-MM-DD HH:mm:ss");
+      endDate = endDate.format("YYYY-MM-DD HH:mm:ss");
       this.props.handleFilterChange({ startDate, endDate });
     }
   }
@@ -166,7 +166,7 @@ export default class Filter extends Component {
   render() {
     const { startDate, endDate } = this.getCalenderDate();
     return (<div className="filter-bar">
-      <div className="filter-item">
+      {/* <div className="filter-item">
         <label>Vehicles: </label>
         <SelectField hintText="Select a vehicle"
           className="vehicle-list"
@@ -181,7 +181,7 @@ export default class Filter extends Component {
             this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
           }
         </SelectField>
-      </div>
+      </div> */ }
       <div className="filter-item">
         <label>Filter:</label>
         <SelectField className="filter-time"
@@ -204,11 +204,11 @@ export default class Filter extends Component {
         <span className="divider" />
         <div className="filter-item">
           <label >Start date: </label>
-          <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
+          <div className="text-anchor" ref={c => this.startAnchorEl = c}> {moment(startDate).format("YYYY/MM/DD HH:mm:ss")} <i className="fa fa-calendar filter-options" onClick={this.onCalenderClick} /></div>
         </div>
         <div className="filter-item">
           <label >End date: </label>
-          <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(endDate).format("YYYY/MM/DD")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
+          <div className="text-anchor" ref={c => this.endAnchorEl = c}> {moment(endDate).format("YYYY/MM/DD HH:mm:ss A")} <i className="fa fa-calendar filter-options" onClick={this.onEndCalenderClick} /></div>
         </div>
         <div className="filter-item apply-btn">
           <button className="btn btn-primary"
@@ -225,7 +225,6 @@ export default class Filter extends Component {
         targetOrigin={{ horizontal: 'left', vertical: 'top' }}
         onRequestClose={this.handleRequestClose}>
         <InputMoment moment={startDate}
-          showTime={false}
           onChange={this.handleDateChange.bind(this, "start")} />
       </Popover>
       <Popover open={this.state.openEnd}
@@ -234,7 +233,6 @@ export default class Filter extends Component {
         targetOrigin={{ horizontal: 'left', vertical: 'top' }}
         onRequestClose={this.handleEndRequestClose}>
         <InputMoment moment={endDate}
-          showTime={false}
           onChange={this.handleDateChange.bind(this, "end")} />
       </Popover>
 
