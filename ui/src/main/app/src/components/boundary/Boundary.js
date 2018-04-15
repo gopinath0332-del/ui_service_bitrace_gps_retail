@@ -28,12 +28,30 @@ class Boundary extends Component {
       radiusError: ""
     };
   }
+  handleVehicleChange(event, index, value) {
+    this.setState({
+      currentVehicle: value
+    });
+    boundaryService.getFence().then(({data})=>{
+      const payload ={
+        enableFenceAlert: data.boudary_check,
+        radius: data.boundary_radius,
+        speedLimit: data.speedlimit,
+        enableSpeedAlert: data.speedlimit_check,
+        lat: data.boudary_lat || "",
+        lng: data.boudary_long || ""
+      }
+      this.setState(payload);
+    }).catch(error=>{
+      console.error("Error in getting fence details:::",error);
+    })
+  }
   componentDidMount() {
     boundaryService.getBoundaryVehicles().then(({ data }) => {
       this.setState({ vehicles: data });
     }).catch(e => {
       console.error("Error in getting vehicles ", e);
-    })
+    });
   }
   onSpeedAlert() {
     this.setState({
@@ -169,11 +187,6 @@ class Boundary extends Component {
     } catch (error) {
       console.error("Error in creating auto complete:::", error);
     }
-  }
-  handleVehicleChange(event, index, value) {
-    this.setState({
-      currentVehicle: value
-    });
   }
   applyBoundry() {
     if (!this.state.currentVehicle) {
