@@ -22,7 +22,7 @@ export default class Filter extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      filter: 0,
+      filter: 4,
       openStart: false,
       openEnd: false,
       vehicles: [],
@@ -186,14 +186,14 @@ export default class Filter extends Component {
         <label>Filter:</label>
         <SelectField className="filter-time"
           value={this.state.filter}
-          style={{ width: 150 }}
+          style={{ width: 210 }}
           onChange={this.handleTimeChange}>
           <MenuItem value={5} primaryText="Today" />
           <MenuItem value={0} primaryText="1 Week" />
           <MenuItem value={1} primaryText="3 Weeks" />
           <MenuItem value={2} primaryText="1 Month" />
           <MenuItem value={3} primaryText="3 Months" />
-          <MenuItem value={4} primaryText="Custom" />
+          <MenuItem value={4} primaryText="Select Custome Date" />
         </SelectField>
       </div>
       {this.props.showLoader && <div className="filter-item">
