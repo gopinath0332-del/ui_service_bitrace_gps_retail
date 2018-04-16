@@ -22,7 +22,7 @@ export default {
   }, {
     name: "Vehicles",
     url: "/vehicles",
-    icon: 'fa fa-envelope',
+    icon: 'fa fa-taxi',
   }, {
     name: 'Feedback',
     url: '/feedback',

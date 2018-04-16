@@ -4,7 +4,7 @@ import { Provider } from "react-redux";
 import Header from "../components/view/header/Header";
 import Main from "../components/view/Main";
 
-import 'react-table/react-table.css'
+import 'react-table/react-table.css';
 import style from "./app.less";
 
 import store from "./store";
