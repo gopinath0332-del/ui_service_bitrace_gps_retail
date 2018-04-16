@@ -14,6 +14,7 @@ import * as reportService from "../../services/reportService";
 import Vehicles from "./Vehicles";
 import Fence from "./Fence";
 import Speed from "./Speed";
+import SOS from "./SOS";
 /**
  * Class file for report screen
  * 
@@ -30,29 +31,28 @@ class Reports extends Component {
   vehicleLoader = false;
   fenceLoader = false;
   overSpeedLoader = false;
+  sosLoader = false;
   constructor(args) {
     super(args);
     this.state = {
       vehiclesHistory: [],
       geoFence: [],
       overSpeed: [],
+      sosAlerts: [],
       showLoader: false,
       startDate: null,
       endDate: null
     };
   }
-  componentDidUpdate() {
-    // this.updateReports();
-  }
 
   handleVehicleChange(value) {
     this.props.dispatch(actions.setReportVehicle(value));
-    setTimeout(()=>this.updateReports(value),200);
+    setTimeout(() => this.updateReports(value), 200);
   }
 
   handleFilterChange({ startDate, endDate }) {
     this.props.dispatch(actions.setReportFilter({ startDate, endDate }));
-    setTimeout(()=>this.updateReports(),200);
+    setTimeout(() => this.updateReports(), 200);
   }
 
   updateVehicleList(vehicles) {
@@ -73,6 +73,8 @@ class Reports extends Component {
       this.vehicleLoader = true;
       this.fenceLoader = true;
       this.overSpeedLoader = true;
+      this.sosLoader = true;
+      // get vehicle running history
       reportService.getVehicleHistory(payload).then(({ data }) => {
         this.vehicleLoader = false;
         this.setState({
@@ -85,6 +87,7 @@ class Reports extends Component {
           vehiclesHistory: []
         });
       });
+      // get geofence data
       reportService.getGeoFence(payload).then(({ data }) => {
         this.fenceLoader = false;
         this.setState({
@@ -97,6 +100,7 @@ class Reports extends Component {
         });
         console.log("Error in getting vehicles geoFence:::", error);
       });
+      // get speed 
       reportService.getSpeed(payload).then(({ data }) => {
         this.overSpeedLoader = false;
         this.setState({
@@ -107,6 +111,19 @@ class Reports extends Component {
         this.overSpeedLoader = false;
         this.setState({
           overSpeed: []
+        });
+      });
+      //get sos alerts data
+      reportService.getSOSAlerts(payload).then(({ data }) => {
+        this.overSpeedLoader = false;
+        this.setState({
+          sosAlerts: data
+        });
+      }).catch(error => {
+        console.log("Error in getting vehicles over speed history:::", error);
+        this.sosLoader = false;
+        this.setState({
+          sosAlerts: []
         });
       });
     }
@@ -133,6 +150,20 @@ class Reports extends Component {
             zDepth={1} >
             <Speed showLoader={this.overSpeedLoader}
               data={this.state.overSpeed} />
+          </Paper>
+        </div>
+        <div className="row-1">
+          <Paper style={{ height: "100%", width: "100%", margin: 8 }}
+            rounded
+            zDepth={1} >
+            <SOS showLoader={this.sosLoader}
+              data={this.state.sosAlerts} />
+          </Paper>
+          <Paper style={{ height: "100%", width: "100%", margin: 8 }}
+            rounded
+            zDepth={1} >
+            <Vehicles showLoader={this.vehicleLoader}
+              vehicles={this.state.vehiclesHistory} />
           </Paper>
         </div>
         <div className="row-2">

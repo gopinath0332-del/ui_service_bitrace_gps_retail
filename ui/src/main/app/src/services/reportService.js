@@ -22,3 +22,10 @@ export const getGeoFence = ({ startDate, endDate, vehicleId }) => axios.get(`${A
  * @param {object} param0 
  */
 export const getSpeed = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclespeed/number/${vehicleId}/start/${startDate}/end/${endDate}`);
+
+
+/**
+ * Method to get Vechicle SOS alerts
+ * @param {Object} param0 
+ */
+export const getSOSAlerts = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/sos/number/${vehicleId}/start/${startDate}/end/${endDate}`);

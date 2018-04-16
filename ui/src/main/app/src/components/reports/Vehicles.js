@@ -22,17 +22,17 @@ export default class Vehicles extends Component {
         Header: "Start Time",
         accessor: "start_time"
       }, {
-        Header: "Start Locatoin",
-        accessor: "start_location"
+        Header: "End Time",
+        accessor: "end_time"
       }, {
-        Header: "Vehicle Type",
-        accessor: "vechicle_type"
+        Header: "Total Hours",
+        accessor: "total_hours"
       }, {
-        Header: "Speed",
-        accessor: "speed"
+        Header: "Total Distance",
+        accessor: "distance"
       }],
       defaultSorted: [{
-        id: "vehicle_number",
+        id: "start_time",
         desc: false
       }]
     }
