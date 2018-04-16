@@ -20,10 +20,12 @@ export default class Speed extends Component {
       filter: true,
       columns: [{
         Header: "Lattitude",
-        accessor: "latitude"
+        accessor: "latitude",
+        Cell: row => <a href={`http://maps.google.com/?ll=${row.original.latitude},${row.original.longitude}&z=16`} target="_blank">{row.original.latitude}</a>
       }, {
         Header: "Longitude",
-        accessor: "longitude"
+        accessor: "longitude",
+        Cell: row => <a href={`http://maps.google.com/?ll=${row.original.latitude},${row.original.longitude}&z=16`} target="_blank">{row.original.longitude}</a>
       },{
          Header: "Speed",
          minWidth: 40,
