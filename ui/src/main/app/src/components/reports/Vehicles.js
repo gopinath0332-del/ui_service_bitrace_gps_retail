@@ -16,7 +16,7 @@ import Table from "../table/Table";
 export default class Vehicles extends Component {
   getTableProps() {
     return {
-      data: [],
+      data: this.props.data,
       filter: true,
       columns: [{
         Header: "Start Time",

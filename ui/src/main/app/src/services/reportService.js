@@ -29,3 +29,8 @@ export const getSpeed = ({ startDate, endDate, vehicleId }) => axios.get(`${AppU
  * @param {Object} param0 
  */
 export const getSOSAlerts = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/sos/number/${vehicleId}/start/${startDate}/end/${endDate}`);
+
+/**
+ * Method to get vehicles list
+ */
+export const getVehicles = () => axios.get(`${AppUtil.getAppUrl()}/vehicles`);

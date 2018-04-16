@@ -15,6 +15,7 @@ import Vehicles from "./Vehicles";
 import Fence from "./Fence";
 import Speed from "./Speed";
 import SOS from "./SOS";
+import VehicleList from "./VehicleList";
 /**
  * Class file for report screen
  * 
@@ -32,6 +33,7 @@ class Reports extends Component {
   fenceLoader = false;
   overSpeedLoader = false;
   sosLoader = false;
+  vehiclListLoader = true;
   constructor(args) {
     super(args);
     this.state = {
@@ -39,10 +41,26 @@ class Reports extends Component {
       geoFence: [],
       overSpeed: [],
       sosAlerts: [],
+      vehicleList: [],
       showLoader: false,
       startDate: null,
       endDate: null
     };
+  }
+
+  componentDidMount(){
+    reportService.getVehicles().then(({ data }) => {
+      this.vehiclListLoader =false;
+      this.setState({
+        vehicleList: data
+      });
+    }).catch(error => {
+      console.log("Error in getting vehicles", error);
+      this.vehiclListLoader = false;
+      this.setState({
+        vehicleList: []
+      });
+    });
   }
 
   handleVehicleChange(value) {
@@ -115,7 +133,7 @@ class Reports extends Component {
       });
       //get sos alerts data
       reportService.getSOSAlerts(payload).then(({ data }) => {
-        this.overSpeedLoader = false;
+        this.sosLoader = false;
         this.setState({
           sosAlerts: data
         });
@@ -163,15 +181,15 @@ class Reports extends Component {
             rounded
             zDepth={1} >
             <Vehicles showLoader={this.vehicleLoader}
-              vehicles={this.state.vehiclesHistory} />
+              data={this.state.vehiclesHistory} />
           </Paper>
         </div>
         <div className="row-2">
           <Paper style={{ height: "100%", width: "100%", margin: 8 }}
             rounded
             zDepth={1} >
-            <Vehicles showLoader={this.vehicleLoader}
-              vehicles={this.state.vehiclesHistory} />
+            <VehicleList showLoader={this.vehiclListLoader}
+              data={this.state.vehicleList} />
           </Paper>
         </div>
       </div>
