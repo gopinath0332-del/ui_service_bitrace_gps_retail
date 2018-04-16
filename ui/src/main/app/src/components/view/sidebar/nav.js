@@ -20,6 +20,10 @@ export default {
     url: "/reports",
     icon: 'fa fa-envelope',
   }, {
+    name: "Vehicles",
+    url: "/vehicles",
+    icon: 'fa fa-envelope',
+  }, {
     name: 'Feedback',
     url: '/feedback',
     icon: 'fa fa-assistive-listening-systems'

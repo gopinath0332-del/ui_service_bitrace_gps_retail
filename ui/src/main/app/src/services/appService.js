@@ -20,3 +20,8 @@ export const getNotification = () => axios.get(`${AppUtil.getAppUrl()}/settings/
  */
 export const updateNotification = (payload) => axios.post(`${AppUtil.getAppUrl()}/settings/communication`, payload);
 
+
+/**
+ * Method to get vehicles list
+ */
+export const getVehicles = () => axios.get(`${AppUtil.getAppUrl()}/vehicles`);

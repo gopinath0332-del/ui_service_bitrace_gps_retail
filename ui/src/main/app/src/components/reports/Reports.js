@@ -48,21 +48,6 @@ class Reports extends Component {
     };
   }
 
-  componentDidMount(){
-    reportService.getVehicles().then(({ data }) => {
-      this.vehiclListLoader =false;
-      this.setState({
-        vehicleList: data
-      });
-    }).catch(error => {
-      console.log("Error in getting vehicles", error);
-      this.vehiclListLoader = false;
-      this.setState({
-        vehicleList: []
-      });
-    });
-  }
-
   handleVehicleChange(value) {
     this.props.dispatch(actions.setReportVehicle(value));
     setTimeout(() => this.updateReports(value), 200);
@@ -182,14 +167,6 @@ class Reports extends Component {
             zDepth={1} >
             <Vehicles showLoader={this.vehicleLoader}
               data={this.state.vehiclesHistory} />
-          </Paper>
-        </div>
-        <div className="row-2">
-          <Paper style={{ height: "100%", width: "100%", margin: 8 }}
-            rounded
-            zDepth={1} >
-            <VehicleList showLoader={this.vehiclListLoader}
-              data={this.state.vehicleList} />
           </Paper>
         </div>
       </div>
