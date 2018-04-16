@@ -25,6 +25,7 @@ export default class Fence extends Component {
       }, {
         Header: "Longitude",
         accessor: "longitude",
+        minWidth: 90,
         Cell: row => <a href={`http://maps.google.com/?ll=${row.original.latitude},${row.original.longitude}&z=16`} target="_blank">{row.original.longitude}</a>
       }, {
         Header: "Radius (km)",
