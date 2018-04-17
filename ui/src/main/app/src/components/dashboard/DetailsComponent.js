@@ -18,11 +18,13 @@ export default class DetailsComponent extends Component {
     this.state = {
       msg: "",
       status: "success",
-      totalRunTime: 0
+      totalRunTime: 0,
+      totalRunDistance: 0
     };
   }
   componentWillMount() {
     const { original } = this.props.data;
+    // get run time
     dashboardService.getVehicleRunTime(original.vehicleNumber).then(({data}) => {
       this.setState({
         totalRunTime: data.hours
@@ -30,6 +32,16 @@ export default class DetailsComponent extends Component {
     }).catch(error => {
       this.setState({
         totalRunTime: 0
+      });
+    });
+    // get run distance
+    dashboardService.getVehicleRunDistance(original.vehicleNumber).then(({data}) => {
+      this.setState({
+        totalRunDistance: data.distance
+      });
+    }).catch(error => {
+      this.setState({
+        totalRunDistance: 0
       });
     });
   }
@@ -72,7 +84,7 @@ export default class DetailsComponent extends Component {
       </div>
       <div className="row">
         <div className="col col-md-6 values">{this.state.totalRunTime ? `${this.state.totalRunTime} hr(s)` : "---"}</div>
-        <div className="col col-md-6 values">{original.todayRun ? `${original.lastTrackTime} km` : "50 kms"}</div>
+        <div className="col col-md-6 values">{this.state.totalRunDistance ? `${parseFloat(this.state.totalRunDistance/1000).toFixed(1)} km(s)` : "---"}</div>
       </div>
       <div className="row">
         <button className="btn btn-link" onClick={this.props.onTrace.bind(this, this.props.data.original)}>

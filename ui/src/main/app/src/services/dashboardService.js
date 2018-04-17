@@ -35,3 +35,11 @@ export const stopVehicle = (vehicleNumber) => axios.get(`${AppUtil.getAppUrl()}/
 export const getVehicleRunTime = (vehicleNumber) => axios.get(`${AppUtil.getAppUrl()}/vehicleruntime/number/${vehicleNumber}/start/${moment().startOf("day").format("YYYY-MM-DD HH:mm:ss")}/end/${moment().endOf("day").format("YYYY-MM-DD HH:mm:ss")}`);
 
 // export const getVehicleRunTime = (vehicleNumber) => axios.get(`${AppUtil.getAppUrl()}/vehicleruntime/number/${vehicleNumber}/start/2018-04-05 08:35:27/end/2018-04-13 11:46:27`);
+
+/**
+ * Api to get vehicle run distance
+ * @param {String} vehicleNumber
+ */
+export const getVehicleRunDistance = (vehicleNumber) => axios.get(`${AppUtil.getAppUrl()}/vehicletotalrun/number/${vehicleNumber}/start/${moment().startOf("day").format("YYYY-MM-DD HH:mm:ss")}/end/${moment().endOf("day").format("YYYY-MM-DD HH:mm:ss")}`);
+
+// export const getVehicleRunDistance = (vehicleNumber) => axios.get(`${AppUtil.getAppUrl()}/vehicletotalrun/number/${vehicleNumber}/start/2018-04-05 08:35:27/end/2018-04-13 11:46:27`);
