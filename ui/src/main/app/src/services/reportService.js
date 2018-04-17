@@ -6,27 +6,27 @@ const axios = getService();
 
 /**
  * method to get vehicles history
- * @param {object} param0 
+ * @param {object} param0
  */
-export const getVehicleHistory = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/report/vehicles`);
+export const getVehicleHistory = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehicletracedata/number/${vehicleId}/start/${startDate}/end/${endDate}`);
 
 
 /**
  * Method to get geo fence  by vehicle id.
- * @param {object} param0 
+ * @param {object} param0
  */
 export const getGeoFence = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclegeofence/number/${vehicleId}/start/${startDate}/end/${endDate}`);
 
 /**
  * Method to get over speed  by vehicle id.
- * @param {object} param0 
+ * @param {object} param0
  */
 export const getSpeed = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclespeed/number/${vehicleId}/start/${startDate}/end/${endDate}`);
 
 
 /**
  * Method to get Vechicle SOS alerts
- * @param {Object} param0 
+ * @param {Object} param0
  */
 export const getSOSAlerts = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/sos/number/${vehicleId}/start/${startDate}/end/${endDate}`);
 

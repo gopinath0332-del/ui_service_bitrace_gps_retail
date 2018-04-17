@@ -15,10 +15,10 @@ import Vehicles from "./Vehicles";
 import Fence from "./Fence";
 import Speed from "./Speed";
 import SOS from "./SOS";
-import VehicleList from "./VehicleList";
+
 /**
  * Class file for report screen
- * 
+ *
  * @class Reports
  * @extends {Component}
  */
@@ -103,7 +103,7 @@ class Reports extends Component {
         });
         console.log("Error in getting vehicles geoFence:::", error);
       });
-      // get speed 
+      // get speed
       reportService.getSpeed(payload).then(({ data }) => {
         this.overSpeedLoader = false;
         this.setState({

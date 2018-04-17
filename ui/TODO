@@ -33,15 +33,15 @@ Login:
 API changes: 
   ☐ v1/trace/vehicle/id/1 - needs from/to date query params
   ✔ confirm /track/vehicle/id/${id} is for live tracking @done(07/04/2018)
-  ☐ /login api
-  ☐ /forgot passwod api
-  ☐ /logout api
-  ☐ v1/track/vehicles - add start and end lat/lng of device to calculate total run time and last location
+  ✔ /login api @done(18-04-17 17:19)
+  ✔ /forgot passwod api @done(18-04-17 17:19)
+  ✔ /logout api @done(18-04-17 17:19)
+  ✔ v1/track/vehicles - add start and end lat/lng of device to calculate total run time and last location @done(18-04-17 17:19)
 
 
   Pending: 
-    ☐ Alarm list
-    ☐ reports - vechls list, Boundary cross, over speed
-    ☐ Boundary
+    ✔ Alarm list @done(18-04-17 17:19)
+    ✔ reports - vechls list, Boundary cross, over speed @done(18-04-17 17:19)
+    ✔ Boundary @done(18-04-17 17:19)
     ✔ Track icon color @done(10/04/2018)
     ✔ menu close with body click @done(10/04/2018)

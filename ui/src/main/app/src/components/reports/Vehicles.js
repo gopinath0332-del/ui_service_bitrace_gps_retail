@@ -7,7 +7,7 @@ import Table from "../table/Table";
 
 /**
  * Class file for vehicles component
- * 
+ *
  * @export
  * @class Vehicles
  * @extends {Component}
@@ -20,19 +20,25 @@ export default class Vehicles extends Component {
       filter: true,
       columns: [{
         Header: "Start Time",
-        accessor: "start_time"
+        accessor: "startTime",
+        Cell: row => <span>{moment(row.original.startTime).format("YYYY/MM/DD hh:mm:ss A")}</span>
       }, {
         Header: "End Time",
-        accessor: "end_time"
+        accessor: "endTime",
+        minWidth: 80,
+        Cell: row => <span>{moment(row.original.endTime).format("YYYY/MM/DD hh:mm:ss A")}</span>
       }, {
         Header: "Total Hours",
-        accessor: "total_hours"
+        accessor: "hours",
+        minWidth: 40
       }, {
-        Header: "Total Distance",
-        accessor: "distance"
+        Header: "Total Distance (Km)",
+        accessor: "distance",
+        minWidth: 70,
+        Cell: row => <span>{parseFloat((row.original.distance/1000)).toFixed(1)}</span>
       }],
       defaultSorted: [{
-        id: "start_time",
+        id: "startTime",
         desc: false
       }]
     }
