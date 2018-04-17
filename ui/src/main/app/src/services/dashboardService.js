@@ -20,3 +20,9 @@ export const getTrackLatLng = () => axios.get(`${AppUtil.getAppUrl()}/track/vehi
  * @returns {AxiosPromise<any>}
  */
 export const getDeviceData =  () => axios.get(`${AppUtil.getAppUrl()}/trace/vehiclesdata`);
+
+/**
+ * Api to stop vehicle
+ * @param {String} vehicleNumber
+ */
+export const stopVehicle = (vehicleNumber) => axios.get(`${AppUtil.getAppUrl()}/stopvehicle/number/${vehicleNumber}`)

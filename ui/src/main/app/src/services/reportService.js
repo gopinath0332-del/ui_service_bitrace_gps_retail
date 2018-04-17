@@ -28,7 +28,7 @@ export const getSpeed = ({ startDate, endDate, vehicleId }) => axios.get(`${AppU
  * Method to get Vechicle SOS alerts
  * @param {Object} param0
  */
-export const getSOSAlerts = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/sos/number/${vehicleId}/start/${startDate}/end/${endDate}`);
+export const getSOSAlerts = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclesosdata/number/${vehicleId}/start/${startDate}/end/${endDate}`);
 
 /**
  * Method to get vehicles list
