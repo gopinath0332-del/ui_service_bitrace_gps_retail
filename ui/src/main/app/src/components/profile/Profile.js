@@ -92,19 +92,30 @@ export default class Profile extends Component {
 
 
   onPassChange(field, evt, value) {
-    this.state.statusMsg && this.setState({ statusMsg: "" });
+    this.state.statusMsg && this.setState({
+      statusMsg: ""
+    });
     switch (field) {
       case "old":
-        this.setState({ currentPass: value })
+        this.setState({
+          currentPass: value
+        });
         break;
       case "new":
-        this.setState({ newPass: value })
+        this.setState({
+          newPass: value,
+          newPassError: ""
+        });
         break;
       case "retype":
-        this.setState({ retypePass: value })
+        this.setState({
+          retypePass: value,
+          retypePassError: ""
+        });
         break;
     }
   }
+
 
   getDialogActions() {
     return [
@@ -123,29 +134,33 @@ export default class Profile extends Component {
         onRequestClose={this.handleClose}>
         <div className="profile-settings col col-md-12">
           <div className="row">
-            <TextField floatingLabelText="Username"
-              inputprops={{ readOnly: true }}
-              value={AppUtil.getUsername()} />
+            <div className="col col-md-6">
+              <TextField floatingLabelText="Username"
+                inputprops={{ readOnly: true }}
+                value={AppUtil.getUsername()} />
+            </div>
+            <div className="col col-md-6">
+              <TextField floatingLabelText="Old Password"
+                type="password"
+                value={this.state.currentPass}
+                onChange={this.onPassChange.bind(this, "old")} />
+            </div>
           </div>
           <div className="row">
-            <TextField floatingLabelText="Old Password"
-              type="password"
-              value={this.state.currentPass}
-              onChange={this.onPassChange.bind(this, "old")} />
-          </div>
-          <div className="row">
-            <TextField floatingLabelText="New Password"
-              type="password"
-              value={this.state.newPass}
-              errorText={this.state.newPassError}
-              onChange={this.onPassChange.bind(this, "new")} />
-          </div>
-          <div className="row">
-            <TextField floatingLabelText="Re-type Password"
-              type="password"
-              value={this.state.retypePass}
-              errorText={this.state.retypePassError}
-              onChange={this.onPassChange.bind(this, "retype")} />
+            <div className="col col-md-6">
+              <TextField floatingLabelText="New Password"
+                type="password"
+                value={this.state.newPass}
+                errorText={this.state.newPassError}
+                onChange={this.onPassChange.bind(this, "new")} />
+            </div>
+            <div className="col col-md-6">
+              <TextField floatingLabelText="Re-type Password"
+                type="password"
+                value={this.state.retypePass}
+                errorText={this.state.retypePassError}
+                onChange={this.onPassChange.bind(this, "retype")} />
+            </div>
           </div>
           {
             this.state.statusMsg && <Alert bsStyle={this.state.status}>{this.state.statusMsg}</Alert>
