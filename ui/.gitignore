@@ -1,7 +1,0 @@
-**/node_modules/
-**/package-*
-**/dist/
-.project
-.classpath
-.settings/
-target/
