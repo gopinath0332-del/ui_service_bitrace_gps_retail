@@ -13,13 +13,14 @@ import util from "../../../util/appUtil";
 import styles from "./header.less";
 
 import Notification from "../../notification/Notification";
+import Profile from "../../profile/Profile";
 
 import * as appService from "../../../services/appService";
 import * as actions from "../../../actions/actions";
 
 /**
  * App header class
- * 
+ *
  * @class Header
  * @extends {Component}
  */
@@ -35,7 +36,8 @@ class Header extends Component {
     super(args);
     this.state = {
       isOpen: false,
-      showNotification: false
+      showNotification: false,
+      showProfile: false,
     };
   }
   componentDidMount() {
@@ -94,9 +96,15 @@ class Header extends Component {
       showNotification: true
     });
   }
+  showProfileSettings() {
+    this.setState({
+      showProfile: true
+    });
+  }
   handleClose() {
     this.setState({
-      showNotification: false
+      showNotification: false,
+      showProfile: false
     });
   }
   saveSettings() {
@@ -129,10 +137,16 @@ class Header extends Component {
             className="app-info"
             leftIcon={<i className="fa fa-info" />}
             onClick={this.showNotificationSettings} />
+          <MenuItem primaryText="Update Profile"
+            className="app-info"
+            leftIcon={<i className="fa fa-user" />}
+            onClick={this.showProfileSettings} />
           <MenuItem className="log-out" primaryText="Logout" onClick={this.logout} leftIcon={<i className="fa fa-lock" />} />
         </IconMenu>
         <span className="powered-by">Powered by Bitrace Technologies</span>
         <Notification showNotification={this.state.showNotification}
+          handleClose={this.handleClose} />
+        <Profile showProfile={this.state.showProfile}
           handleClose={this.handleClose} />
       </header>
     );

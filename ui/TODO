@@ -5,12 +5,12 @@ Misc:
   ☐ Adjust table body scrol.
 
 Header: 
-  ☐ move your account and contact us to user gear icon
+  ✔ move your account and contact us to user gear icon @done(18-04-17 20:27)
 
 Dashboard:
   ✔ Add filter on counts @done(14/03/2018)
   ✔ move filter inside button toggle @done(14/03/2018)
-  ☐ Add box-shadow for info windows
+  ✔ Add box-shadow for info windows @done(18-04-17 20:27)
   ✔ remove group info in Infow window @done(14/03/2018)
   ☐ Add name for icons (veh num)
   ✔ Status column to color icon @done(14/03/2018)
@@ -20,18 +20,18 @@ Dashboard:
 Login: 
   ✔ small login & password reset  button @done(14/03/2018)
   ✔ reset-password link alignment @done(14/03/2018)
-  ☐ Add some background image -> more related to navigation
+  ✔ Add some background image -> more related to navigation @done(18-04-17 20:27)
 
 
 
   Trace:
-    ☐ Reduce filter icon font size
-    ☐ reduce direction arrow (blue) size
-    ☐ Modifiy filter contents - date picker
+    ✔ Reduce filter icon font size @done(18-04-17 20:27)
+    ✔ reduce direction arrow (blue) size @done(18-04-17 20:27)
+    ✔ Modifiy filter contents - date picker @done(18-04-17 20:27)
 
 
 API changes: 
-  ☐ v1/trace/vehicle/id/1 - needs from/to date query params
+  ✔ v1/trace/vehicle/id/1 - needs from/to date query params @done(18-04-17 20:27)
   ✔ confirm /track/vehicle/id/${id} is for live tracking @done(07/04/2018)
   ✔ /login api @done(18-04-17 17:19)
   ✔ /forgot passwod api @done(18-04-17 17:19)
@@ -44,7 +44,8 @@ API changes:
     ☐ Vehicle list api 
     ☐ Fuel cut in expand menu - need to check success messge
     ☐ check time unit in dashboard and reports 
-    ☐ total distance in dashboard summary
+    ✔ Profile setting new screen @done(18-04-17 20:28)
+    ✔ total distance in dashboard summary @done(18-04-17 19:17)
     ✔ total time in dashboard summary @done(18-04-17 18:58)
     ✔ Alarm list @done(18-04-17 17:19)
     ✔ reports - vechls list, Boundary cross, over speed @done(18-04-17 17:19)

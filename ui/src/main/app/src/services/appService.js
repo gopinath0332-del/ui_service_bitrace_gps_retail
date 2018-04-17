@@ -25,3 +25,9 @@ export const updateNotification = (payload) => axios.post(`${AppUtil.getAppUrl()
  * Method to get vehicles list
  */
 export const getVehicles = () => axios.get(`${AppUtil.getAppUrl()}/vehicles`);
+
+/**
+ * Method to update profile settings
+ * @param {Object} payload
+ */
+export const updateProfile = (payload) => axios.post(`${AppUtil.getAppUrl()}/settings/profile`, payload);

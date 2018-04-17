@@ -1,0 +1,158 @@
+import React, { Component } from "react";
+import { autobind } from 'core-decorators';
+import { Alert } from "react-bootstrap";
+import { Checkbox, TextField, Dialog } from 'material-ui';
+
+
+import AppUtil from "../../util/appUtil";
+import * as appService from "../../services/appService";
+
+import style from "./profile.less";
+
+/**
+ * Class file to update Profile information
+ *
+ * @export
+ * @class Profile
+ * @extends {Component}
+ */
+@autobind
+export default class Profile extends Component {
+  constructor(args) {
+    super(args);
+    this.state = {
+      currentPass: "",
+      newPass: "",
+      retypePass: "",
+      newPassError: "",
+      retypePassError: "",
+      status: "success",
+      statusMsg: ""
+    };
+  }
+
+  handleClose() {
+    this.setState({
+      currentPass: "",
+      newPass: "",
+      retypePass: ""
+    }, () => {
+      this.props.handleClose && this.props.handleClose();
+    });
+  }
+
+  validateFields() {
+    let errors = {};
+    const validationError = "Field is required";
+    try {
+      // validate new password
+      if (!this.state.newPass) {
+        errors["newPassError"] = validationError;
+      } else if (this.state.newPass.length < 5 || this.state.newPass.length > 30) {
+        errors["newPassError"] = "Password length should be 5 - 30 characters";
+      }
+      // validate re-type password
+      if (!this.state.retypePass) {
+        errors["retypePassError"] = validationError;
+      } else if (this.state.retypePass.length < 5 || this.state.retypePass.length > 30) {
+        errors["retypePassError"] = "Password length should be 5 - 30 characters";
+      } else if (this.state.newPass != this.state.retypePass) {
+        this.setState({ retypePassError: "Password do not match" });
+        errors["retypePassError"] = "Password do not match";
+      }
+    } catch (error) {
+      console.log("Error in validating fields ", error);
+    }
+    return errors;
+  }
+
+  saveProfile() {
+    const validation = this.validateFields();
+    if (Object.keys(validation).length) {
+      this.setState(validation);
+      return;
+    }
+    appService.updateProfile({
+      user_id: AppUtil.getUserId(),
+      password: this.state.retypePass
+    }).then(response => {
+      this.setState({
+        status: "success",
+        statusMsg: "Password updated successfully"
+      }, () => {
+        this.handleClose();
+      });
+    }).catch(error => {
+      this.setState({
+        status: "warning",
+        statusMsg: "Failed to update password"
+      });
+    });
+  }
+
+
+  onPassChange(field, evt, value) {
+    this.state.statusMsg && this.setState({ statusMsg: "" });
+    switch (field) {
+      case "old":
+        this.setState({ currentPass: value })
+        break;
+      case "new":
+        this.setState({ newPass: value })
+        break;
+      case "retype":
+        this.setState({ retypePass: value })
+        break;
+    }
+  }
+
+  getDialogActions() {
+    return [
+      <button className="btn btn-link" onClick={this.handleClose}>Cancel</button>,
+      <button className="btn btn-primary" onClick={this.saveProfile}>Save</button>
+    ];
+  }
+  render() {
+    return (
+      <Dialog
+        className={style.profile}
+        title="Update Profile"
+        modal={false}
+        actions={this.getDialogActions()}
+        open={this.props.showProfile}
+        onRequestClose={this.handleClose}>
+        <div className="profile-settings col col-md-12">
+          <div className="row">
+            <TextField floatingLabelText="Username"
+              inputprops={{ readOnly: true }}
+              value={AppUtil.getUsername()} />
+          </div>
+          <div className="row">
+            <TextField floatingLabelText="Old Password"
+              type="password"
+              value={this.state.currentPass}
+              onChange={this.onPassChange.bind(this, "old")} />
+          </div>
+          <div className="row">
+            <TextField floatingLabelText="New Password"
+              type="password"
+              value={this.state.newPass}
+              errorText={this.state.newPassError}
+              onChange={this.onPassChange.bind(this, "new")} />
+          </div>
+          <div className="row">
+            <TextField floatingLabelText="Re-type Password"
+              type="password"
+              value={this.state.retypePass}
+              errorText={this.state.retypePassError}
+              onChange={this.onPassChange.bind(this, "retype")} />
+          </div>
+          {
+            this.state.statusMsg && <Alert bsStyle={this.state.status}>{this.state.statusMsg}</Alert>
+          }
+        </div>
+      </Dialog>
+    );
+  }
+}
+
