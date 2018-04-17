@@ -43,8 +43,9 @@ API changes:
     ☐ SOS api error pending
     ☐ Vehicle list api 
     ☐ Fuel cut in expand menu - need to check success messge
+    ☐ check time unit in dashboard and reports 
     ☐ total distance in dashboard summary
-    ☐ total time in dashboard summary
+    ✔ total time in dashboard summary @done(18-04-17 18:58)
     ✔ Alarm list @done(18-04-17 17:19)
     ✔ reports - vechls list, Boundary cross, over speed @done(18-04-17 17:19)
     ✔ Boundary @done(18-04-17 17:19)

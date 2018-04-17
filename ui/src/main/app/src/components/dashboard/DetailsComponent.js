@@ -17,8 +17,21 @@ export default class DetailsComponent extends Component {
     super(args);
     this.state = {
       msg: "",
-      status: "success"
+      status: "success",
+      totalRunTime: 0
     };
+  }
+  componentWillMount() {
+    const { original } = this.props.data;
+    dashboardService.getVehicleRunTime(original.vehicleNumber).then(({data}) => {
+      this.setState({
+        totalRunTime: data.hours
+      });
+    }).catch(error => {
+      this.setState({
+        totalRunTime: 0
+      });
+    });
   }
   onStopVehicle() {
     const { original } = this.props.data;
@@ -58,7 +71,7 @@ export default class DetailsComponent extends Component {
         <div className="col col-md-6 label">Total Distance</div>
       </div>
       <div className="row">
-        <div className="col col-md-6 values">{original.totalRunTime ? `${original.totalRunTime} hr(s)` : "2 hrs"}</div>
+        <div className="col col-md-6 values">{this.state.totalRunTime ? `${this.state.totalRunTime} hr(s)` : "---"}</div>
         <div className="col col-md-6 values">{original.todayRun ? `${original.lastTrackTime} km` : "50 kms"}</div>
       </div>
       <div className="row">
