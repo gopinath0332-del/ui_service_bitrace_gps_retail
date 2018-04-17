@@ -38,7 +38,7 @@ class Boundary extends Component {
       loader: true,
       vehicleError: ""
     });
-    const selectedVehicle = this.state.vehicles.find(item=>item.vehicle_id == value);
+    const selectedVehicle = this.state.vehicles.find(item => item.vehicle_id == value);
     boundaryService.getFence(selectedVehicle.vehicle_number).then(({ data }) => {
       this.setState({
         loader: false,
@@ -50,7 +50,19 @@ class Boundary extends Component {
         lng: data.boudary_long || ""
       }, () => {
         this.drawCircle();
+        const map = this.mapContainer.getMap();
+        this.markers.forEach(marker => marker.setMap(null));
+        this.markers = [];
+        this.markers.push(new google.maps.Marker({
+          position: {
+            lat: parseFloat(this.state.lat),
+            lng: parseFloat(this.state.lng)
+          },
+          map: map,
+          title: 'Hello World!'
+        }));
       });
+
     }).catch(error => {
       console.error("Error in getting fence details:::", error);
       this.setState({
