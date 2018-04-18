@@ -2,17 +2,17 @@ import * as constants from "./constants";
 
 /**
  * App Utitlity class
- * 
+ *
  * @export
  * @class AppUtilites
  */
 export default class AppUtilites {
   /**
    * Method to set username to sessionStorage
-   * 
+   *
    * @static
-   * @param {string} [name=""] 
-   * @param {string} [type="none"] 
+   * @param {string} [name=""]
+   * @param {string} [type="none"]
    * @memberof AppUtilites
    */
   static setUsername(name = "", id, auth) {
@@ -24,7 +24,7 @@ export default class AppUtilites {
 
   /**
    * Method to clear sessionStorage details
-   * 
+   *
    * @static
    * @memberof AppUtilites
    */
@@ -37,9 +37,9 @@ export default class AppUtilites {
 
   /**
    * Method to get auth key
-   * 
+   *
    * @static
-   * @returns 
+   * @returns
    * @memberof AppUtilites
    */
   static getAuthKey() {
@@ -48,9 +48,9 @@ export default class AppUtilites {
 
   /**
    * Method to get user id.
-   * 
+   *
    * @static
-   * @returns 
+   * @returns
    * @memberof AppUtilites
    */
   static getUserId() {
@@ -59,9 +59,9 @@ export default class AppUtilites {
 
   /**
    * Method to check login status of app.
-   * 
+   *
    * @static
-   * @returns 
+   * @returns
    * @memberof AppUtilites
    */
   static isLogged() {
@@ -70,9 +70,9 @@ export default class AppUtilites {
 
   /**
    * Method to get username from local storage
-   * 
+   *
    * @static
-   * @returns 
+   * @returns
    * @memberof AppUtilites
    */
   static getUsername() {
@@ -81,7 +81,7 @@ export default class AppUtilites {
 
   /**
    * Method to get user type from local storage
-   * 
+   *
    * @static
    * @memberof AppUtilites
    */
@@ -118,8 +118,8 @@ export default class AppUtilites {
 
   /**
    * Method to get geo location by lat and lng
-   * 
-   * @param {any} {lat,lng} 
+   *
+   * @param {any} {lat,lng}
    * @memberof AppUtilites
    */
   static getGeoLocation({ lat, lng }) {
@@ -141,9 +141,9 @@ export default class AppUtilites {
 
   /**
    * Method to get marker details
-   * 
+   *
    * @static
-   * @param {Array} devices 
+   * @param {Array} devices
    * @memberof AppUtilites
    */
   static getMarkerDetails(devices) {
@@ -198,12 +198,12 @@ export default class AppUtilites {
   }
 
   /**
-   * Method to get device details with give device data and lat lang 
-   * 
+   * Method to get device details with give device data and lat lang
+   *
    * @static
-   * @param {Array of objects} [deviceLatLng=[]] 
-   * @param {Object} [deviceDetails={}] 
-   * @returns 
+   * @param {Array of objects} [deviceLatLng=[]]
+   * @param {Object} [deviceDetails={}]
+   * @returns
    * @memberof AppUtilites
    */
 

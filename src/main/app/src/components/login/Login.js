@@ -14,7 +14,7 @@ import style from "./login.less";
 
 /**
  * Login class
- * 
+ *
  * @class Login
  * @extends {Component}
  */
@@ -65,13 +65,13 @@ class Login extends Component {
       login({
         username: name,
         password
-      }).then((response) => {
-        AppUtil.setUsername(name, response.data.user_id);
+      }).then(({data}) => {
+        AppUtil.setUsername(name, data.user_id, data.token);
         this.setState({
           loginMsg: "Login Successful !!!",
           loginStatus: "success"
         }, () => {
-          window.location.reload();
+          // window.location.reload();
         });
       }).catch(error => {
         this.setState({
@@ -139,12 +139,14 @@ class Login extends Component {
                   {this.state.loginStatus && <Alert bsStyle={this.state.loginStatus}>{this.state.loginMsg}</Alert>}
                   <TextField
                     floatingLabelText="Username"
+                    floatingLabelFixed
                     fullWidth
                     onChange={this.setUsername}
                     errorText={this.state.nameValidation}
                   />
                   <TextField
                     floatingLabelText="Password"
+                    floatingLabelFixed
                     fullWidth
                     onChange={this.setPassword}
                     type="password"
