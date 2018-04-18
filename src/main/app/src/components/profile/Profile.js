@@ -24,6 +24,7 @@ export default class Profile extends Component {
       currentPass: "",
       newPass: "",
       retypePass: "",
+      currentPassError: "",
       newPassError: "",
       retypePassError: "",
       status: "success",
@@ -45,6 +46,13 @@ export default class Profile extends Component {
     let errors = {};
     const validationError = "Field is required";
     try {
+      // validate old password
+      if (!this.state.currentPass) {
+        errors["currentPassError"] = validationError;
+      } else if (this.state.currentPass.length < 5 || this.state.currentPass.length > 30) {
+        errors["currentPassError"] = "Password length should be 5 - 30 characters";
+      }
+
       // validate new password
       if (!this.state.newPass) {
         errors["newPassError"] = validationError;
@@ -73,8 +81,9 @@ export default class Profile extends Component {
       return;
     }
     appService.updateProfile({
-      user_id: AppUtil.getUserId(),
-      password: this.state.retypePass
+      user_name: AppUtil.getUsername(),
+      password: this.state.retypePass,
+      opassword: this.state.currentPass
     }).then(response => {
       this.setState({
         status: "success",
@@ -98,7 +107,8 @@ export default class Profile extends Component {
     switch (field) {
       case "old":
         this.setState({
-          currentPass: value
+          currentPass: value,
+          currentPassError: ""
         });
         break;
       case "new":
@@ -143,6 +153,7 @@ export default class Profile extends Component {
               <TextField floatingLabelText="Old Password"
                 type="password"
                 value={this.state.currentPass}
+                errorText={this.state.currentPassError}
                 onChange={this.onPassChange.bind(this, "old")} />
             </div>
           </div>

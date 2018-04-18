@@ -30,4 +30,4 @@ export const getVehicles = () => axios.get(`${AppUtil.getAppUrl()}/vehicles`);
  * Method to update profile settings
  * @param {Object} payload
  */
-export const updateProfile = (payload) => axios.post(`${AppUtil.getAppUrl()}/settings/profile`, payload);
+export const updateProfile = (payload) => axios.put(`${AppUtil.getAppUrl()}/users`, payload);

@@ -94,8 +94,8 @@ export default class Trace extends Component {
 
   /**
    * Method to get all vehicles
-   * 
-   * @param {any} [id=this.state.currentDevice] 
+   *
+   * @param {any} [id=this.state.currentDevice]
    * @memberof Trace
    */
   getVehicleLatLng(id = this.state.currentVehicle) {
@@ -109,8 +109,8 @@ export default class Trace extends Component {
 
   /**
    * Method to get trace history of vehicle by id
-   * 
-   * @param {any} [vehicleId=this.state.currentVehicle] 
+   *
+   * @param {any} [vehicleId=this.state.currentVehicle]
    * @memberof Trace
    */
   getTraceHistory(vehicleId = this.state.currentVehicle) {
@@ -135,8 +135,8 @@ export default class Trace extends Component {
 
   /**
    * Method to render trace route.
-   * 
-   * @param {any} multipleDeviceResponse 
+   *
+   * @param {any} multipleDeviceResponse
    * @memberof Trace
    */
 
@@ -261,8 +261,8 @@ export default class Trace extends Component {
   }
   /**
    * Method to render directions flows.
-   * 
-   * @param {any} responseData 
+   *
+   * @param {any} responseData
    * @memberof Trace
    */
   showStepPolyLine(responseData) {
@@ -304,7 +304,7 @@ export default class Trace extends Component {
   }
   /**
    * method to start trace view
-   * 
+   *
    * @memberof Trace
    */
   initTrace() {
@@ -326,8 +326,8 @@ export default class Trace extends Component {
 
   /**
    * Table Props
-   * 
-   * @returns 
+   *
+   * @returns
    * @memberof Trace
    */
   getTableProps() {
@@ -397,7 +397,7 @@ export default class Trace extends Component {
 
   /**
    * Method to toggle table and bottom bar view
-   * 
+   *
    * @memberof Trace
    */
   toggleBar() {
@@ -415,15 +415,19 @@ export default class Trace extends Component {
       currentVehicle: value,
       currentPlace: {},
       showTable: true
+    }, () => {
+      this.getVehicleLatLng();
+      this.getTraceHistory(value);
     });
     this.tableData = [];
-    this.getVehicleLatLng();
-    this.getTraceHistory(value);
   }
 
   handleDateChange(event, date) {
     this.setState({
       selectedDate: date
+    }, () => {
+      this.getVehicleLatLng();
+      this.getTraceHistory();
     });
   }
 
@@ -441,8 +445,8 @@ export default class Trace extends Component {
 
   /**
    * Method to get map config
-   * 
-   * @returns 
+   *
+   * @returns
    * @memberof Trace
    */
   getMapConfig() {
@@ -463,7 +467,12 @@ export default class Trace extends Component {
   }
 
   playTrace() {
-    // start animation first time. 
+    if (this.state.isPlaying)
+      return;
+    this.setState({
+      showFilter: false
+    });
+    // start animation first time.
     const tableData = this.state.tableData.map(item => ({ ...item, colorRow: false }));
     this.state.markers.length > 0 && this.setState({
       isPlaying: !this.state.isPlaying,
@@ -507,13 +516,16 @@ export default class Trace extends Component {
   }
 
   viewTrace() {
+    this.setState({
+      showFilter: false
+    })
     this.getVehicleLatLng();
     this.getTraceHistory();
   }
 
   /**
    * Method to handle marker animations
-   * 
+   *
    * @memberof Trace
    */
   startAnimation() {
