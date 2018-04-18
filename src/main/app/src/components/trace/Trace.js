@@ -342,10 +342,12 @@ export default class Trace extends Component {
         accessor: "startTime"
       }, {
         Header: "Start Location",
-        accessor: "startLocation"
+        accessor: "startLocation",
+        Cell: row => <a href={`${AppUtil.getMapCrossLink(row.original.startLatLng.lat,row.original.startLatLng.lng)}`} target="_blank">{row.original.startLocation}</a>
       }, {
         Header: "End Location",
-        accessor: "endLocation"
+        accessor: "endLocation",
+        Cell: row => <a href={`${AppUtil.getMapCrossLink(row.original.endLatLng.lat,row.original.endLatLng.lng)}`} target="_blank">{row.original.endLocation}</a>
       }, {
         Header: "End Time",
         accessor: "endTime"
@@ -686,6 +688,9 @@ export default class Trace extends Component {
               })} onClick={this.toggleFilter} />
               {this.state.showFilter &&
                 <div className="filter-infoContent">
+                  <button type="button" className="close" aria-label="Close" onClick={this.toggleFilter}>
+                    <span aria-hidden="true">&times;</span>
+                  </button>
                   <DatePicker hintText="Select a date"
                     floatingLabelText="Date"
                     defaultDate={this.state.selectedDate}
