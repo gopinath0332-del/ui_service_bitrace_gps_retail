@@ -55,4 +55,5 @@ API changes:
     ☐ Add fname,laname,mobile
     ☐ close bttton in trace filter popup
     ☐ highlight selecte date in 
-    ☐  show loaders in home screen
+    ☐ show loaders in home screen
+    ☐ update lat & lng url to new link

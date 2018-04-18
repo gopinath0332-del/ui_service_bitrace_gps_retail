@@ -4,10 +4,11 @@ import moment from "moment";
 import { CircularProgress } from 'material-ui';
 
 import Table from "../table/Table";
+import Util from "../../util/appUtil";
 
 /**
  * Class file for vehicles component
- * 
+ *
  * @export
  * @class Vehicles
  * @extends {Component}
@@ -21,12 +22,12 @@ export default class Fence extends Component {
       columns: [{
         Header: "Lattitude",
         accessor: "latitude",
-        Cell: row => <a href={`http://maps.google.com/?ll=${row.original.latitude},${row.original.longitude}&z=16`} target="_blank">{row.original.latitude}</a>
+        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude,row.original.longitude)}`} target="_blank">{row.original.latitude}</a>
       }, {
         Header: "Longitude",
         accessor: "longitude",
         minWidth: 90,
-        Cell: row => <a href={`http://maps.google.com/?ll=${row.original.latitude},${row.original.longitude}&z=16`} target="_blank">{row.original.longitude}</a>
+        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude,row.original.longitude)}`} target="_blank">{row.original.longitude}</a>
       }, {
         Header: "Radius (km)",
         minWidth: 60,

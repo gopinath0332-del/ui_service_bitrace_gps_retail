@@ -261,4 +261,17 @@ export default class AppUtilites {
     }
     return data;
   }
+
+  /**
+   * Method to open google maps cross link with marker
+   *
+   * @static
+   * @param {String/Float} lat
+   * @param {String/Float} lng
+   * @returns String
+   * @memberof AppUtilites
+   */
+  static getMapCrossLink(lat,lng){
+    return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+  }
 }
