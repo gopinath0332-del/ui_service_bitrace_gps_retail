@@ -331,10 +331,6 @@ export default class Trace extends Component {
    * @memberof Trace
    */
   getTableProps() {
-    /* if (this.state.tableData.length) {
-      AppUtil.getGeoLocation(this.state.tableData[0].startLatLng);
-    } */
-    // this.getGeoLocation();
     return {
       data: this.state.tableData,
       columns: [{

@@ -17,7 +17,7 @@ import MapContainer from "../maps/MapContainer";
 
 /**
  * class file for Track screen
- * 
+ *
  * @export
  * @class Track
  * @extends {Component}
@@ -60,7 +60,6 @@ export default class Track extends Component {
     }).catch(error => {
       console.error("error in getting device track details", error);
     });
-    console.log("component did mount::", this.state.currentDevice);
   }
 
   componentDidUpdate(prevProps, prevState) {
@@ -76,7 +75,7 @@ export default class Track extends Component {
 
   /**
    * Method to track vehicle lat & lng
-   * 
+   *
    * @memberof Track
    */
   getVehicleLatLng(id = this.state.currentVehicle) {
@@ -94,7 +93,7 @@ export default class Track extends Component {
   /**
    * Method to track Live Lat & Lng of vehicle
    * This method runs in conditional polling
-   * 
+   *
    * @memberof Track
    */
   getLiveLatLng() {
@@ -134,37 +133,18 @@ export default class Track extends Component {
       this.currentMarker = null;
     }
     this.getVehicleLatLng(value);
-    /*  trackService.getVechicleById(value).then(({ data }) => {
-       this.setState({
-         currentDevice: data[0]
-       });
-       this.currentMarker.setMap(null);
-       this.currentMarker = null;
-       this.getVehicleLatLng(data[0]);
-     }).catch(error => {
-       console.error("Error in getVechicleById: ", error);
-     }); */
   }
   getMapConfig() {
     let config = {
       zoom: 15
     };
-    /* if (Object.keys(this.state.deviceData).length) {
-      config = {
-        ...config,
-        center: {
-          lat: parseFloat(this.state.deviceData.lat),
-          lng: parseFloat(this.state.deviceData.lng)
-        }
-      };
-    } */
     return config;
   }
 
   /**
    * Method to create/update marker on map
-   * 
-   * @param {any} [response=this.state.deviceData] 
+   *
+   * @param {any} [response=this.state.deviceData]
    * @memberof Track
    */
   updateMarker(response = this.state.deviceData) {
@@ -235,11 +215,15 @@ export default class Track extends Component {
       </div>
       <div class="row">
         <div class="col col-md-6 label">Latitude :</div>
-        <div class="col col-md-6">${item.lat}</div>
+        <div class="col col-md-6">
+          <a href=${AppUtil.getMapCrossLink(item.lat, item.lng)} target="_blank">${item.lat}</a>
+        </div>
       </div>
       <div class="row">
         <div class="col col-md-6 label">Longitude :</div>
-        <div class="col col-md-6">${item.lng}</div>
+        <div class="col col-md-6">
+          <a href=${AppUtil.getMapCrossLink(item.lat, item.lng)} target="_blank">${item.lng}</a>
+        </div>
       </div>
       <div class="row">
         <div class="col col-md-6 label">Last Track Time :</div>
@@ -250,8 +234,8 @@ export default class Track extends Component {
 
   /**
    * Method to calculate route
-   * 
-   * @param {any} [marker=this.currentMarker] 
+   *
+   * @param {any} [marker=this.currentMarker]
    * @memberof Track
    */
   calcRoute(marker = this.currentMarker) {
@@ -294,9 +278,9 @@ export default class Track extends Component {
 
   /**
    * start animation
-   * 
-   * @param {any} marker 
-   * @param {any} map 
+   *
+   * @param {any} marker
+   * @param {any} map
    * @memberof Track
    */
   startAnimation(marker, map) {
@@ -316,10 +300,10 @@ export default class Track extends Component {
 
   /**
    * function to animate marker
-   * 
-   * @param {any} d 
-   * @param {any} markerObj 
-   * @param {any} [vehicleId=this.state.currentVehicle] 
+   *
+   * @param {any} d
+   * @param {any} markerObj
+   * @param {any} [vehicleId=this.state.currentVehicle]
    * @memberof Track
    */
   animate(d, markerObj, vehicleId = this.state.currentVehicle, map) {
@@ -364,11 +348,11 @@ export default class Track extends Component {
   }
   /**
    * Method to calculate dsistance between two points
-   * 
-   * @param {*} p1Lat 
-   * @param {*} p1Lng 
-   * @param {*} p2Lat 
-   * @param {*} p2Lng 
+   *
+   * @param {*} p1Lat
+   * @param {*} p1Lng
+   * @param {*} p2Lat
+   * @param {*} p2Lng
    */
   getDistance(p1Lat, p1Lng, p2Lat, p2Lng) {
     let R = 6378137; // Earth’s mean radius in meter

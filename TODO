@@ -16,10 +16,10 @@ Pending:
   ✔ Track icon color @done(10/04/2018)
   ✔ menu close with body click @done(10/04/2018)
   ☐ Add fname,laname,mobile
-  ☐ close bttton in trace filter popup
+  ✔ close bttton in trace filter popup @done(18-04-19 01:32)
   ☐ highlight selecte date in 
   ☐ show loaders in home screen
-  ☐ update lat & lng url to new link
+  ✔ update lat & lng url to new link @done(18-04-19 01:32)
 
   Login:
 ✔ 1. Username and Password water mark string overlaps stores username and password @done(18-04-18 23:44)
@@ -34,13 +34,13 @@ Map Page :
 ☐ 6. When vehicle number is clicked on the table, the corresponding vehicle popup should be opened
 
 Track:
-☐ 1. Provide hyperlink to lat and long on popup
+✔ 1. Provide hyperlink to lat and long on popup @done(18-04-19 01:32)
 
 Trace:
-☐ 1. Problem in select trace play
+✔ 1. Problem in select trace play @done(18-04-19 01:24)
 a. Select a device
 b. Select time
 c. Click play --> Nothing is happening
 Now select device again then trace data appears on the map
-☐ 2. Hide filter pop after select is done without clicking the filter button
-☐ 3. Date and Time picker --> use the same picker in other place as well
+✔ 2. Hide filter pop after select is done without clicking the filter button @done(18-04-19 01:24)
+✔ 3. Date and Time picker --> use the same picker in other place as well @done(18-04-19 01:24)
