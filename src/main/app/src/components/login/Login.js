@@ -71,7 +71,7 @@ class Login extends Component {
           loginMsg: "Login Successful !!!",
           loginStatus: "success"
         }, () => {
-          // window.location.reload();
+          window.location.reload();
         });
       }).catch(error => {
         this.setState({
