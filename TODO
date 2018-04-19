@@ -18,6 +18,6 @@ Map Page :
 ✔ 1. Change the color of stop vehicle rectangular icon to red @done(18-04-19 10:16)
 ✔ 2. When vehicle is in stop state the hyperlink should not invoke backend api @done(18-04-19 10:16)
 ✔ 3. Add Hide Details link in the vehicle details popup @done(18-04-19 18:01)
-☐ 4. Is it possible to add track and trace icon before the Track and Trace icon before the link
+✔ 4. Is it possible to add track and trace icon before the Track and Trace icon before the link @started(18-04-19 18:25) @done(18-04-19 18:26) @lasted(1 minute 3 seconds)
 ✔ 5. Add rotate functionality for running cars @done(18-04-19 17:55)
 ☐ 6. When vehicle number is clicked on the table, the corresponding vehicle popup should be opened

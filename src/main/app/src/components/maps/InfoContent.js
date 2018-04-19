@@ -113,8 +113,14 @@ class InfoContent extends Component {
                     }
                     {this.props.showButtonOptions &&
                       <div className="col col-md-8 button-options">
-                        <button className="btn btn-link" id="trackBtn">Track</button>
-                        <button className="btn btn-link" id="traceBtn">Trace</button>
+                        <button className="btn btn-link" id="trackBtn">
+                          <i className="fa fa-location-arrow info-icons"/>
+                           Track
+                        </button>
+                        <button className="btn btn-link" id="traceBtn">
+                          <i className="fa fa-map-signs info-icons"/>
+                           Trace
+                        </button>
                       </div>
                     }
                   </div>
