@@ -32,7 +32,8 @@ export default class Table extends Component {
       defaultFilterMethod: this.filterTable,
       minRows: 0,
       loadingText: "Loading data...",
-      noDataText: "No Data Available."
+      noDataText: "No Data Available.",
+      defaultPageSize: 100
     };
     let props = {
       ...defaultProps,
@@ -65,7 +66,7 @@ export default class Table extends Component {
   onFilterClick(){
     this.setState({
       filterable: !this.state.filterable
-    })
+    });
   }
 
   render() {
