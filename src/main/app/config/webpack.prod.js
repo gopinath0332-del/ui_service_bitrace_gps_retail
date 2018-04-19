@@ -5,13 +5,14 @@ const webpack = require("webpack");
 const path = require("path");
 
 module.exports = merge(common, {
-   output: {
-      publicPath: "./dist/",
-    },
-   plugins: [new UglifyJSPlugin(),
-   new webpack.DefinePlugin({
-      'process.env': {
-         'NODE_ENV': JSON.stringify('production')
-      }
-   })]
+  output: {
+    publicPath: "./dist/",
+    filename: "[name].build.js"
+  },
+  plugins: [new UglifyJSPlugin(),
+  new webpack.DefinePlugin({
+    'process.env': {
+      'NODE_ENV': JSON.stringify('production')
+    }
+  })]
 });

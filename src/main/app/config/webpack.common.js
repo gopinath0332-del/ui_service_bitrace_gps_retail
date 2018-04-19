@@ -8,13 +8,13 @@ module.exports = {
     app: "./src/index.js"
   },
   output: {
-    filename: "[name].build.js",
+    // filename: "[name].build.js",
     path: path.resolve(__dirname, "../../webapp/dist"),
   },
   plugins: [
     new CleanWebpackPlugin(['dist'], {
       root: path.resolve(__dirname, "../../webapp/"),
-      verbose: true, 
+      verbose: true,
       dry: false
     }),
     new webpack.optimize.CommonsChunkPlugin({

@@ -10,6 +10,9 @@ module.exports = merge(common,{
       port: 9090,
       historyApiFallback: true,
    },
+   output:{
+    filename: "[name].build.js"
+   },
    plugins: [
       new webpack.NamedModulesPlugin(),
       new webpack.HotModuleReplacementPlugin(),
