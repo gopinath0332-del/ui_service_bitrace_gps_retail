@@ -122,10 +122,22 @@ class Dashboard extends Component {
    * @memberof Dashboard
    */
   getMarkers() {
+    setTimeout(() => {
+      document.querySelectorAll("img[src*='carStop.png'").forEach(function (el) {
+        el.classList.remove("rotate-marker");
+      });
+      document.querySelectorAll("img[src*='carStart.png'").forEach(function (el) {
+        el.classList.add("rotate-marker");
+      });
+      document.querySelectorAll("img[src*='carIdle.png'").forEach(function (el) {
+        el.classList.remove("rotate-marker");
+      });
+    }, 300);
     return this.props.markerFilter === "all" ?
       this.state.makerDetails :
       this.state.makerDetails.filter(item => item.engineStatus === this.props.markerFilter);
   }
+
 
   render() {
     const baseClass = ["col", "col-md-12", "dashboard", style.dashboard].join(" ");
