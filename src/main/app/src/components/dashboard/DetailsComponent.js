@@ -94,7 +94,7 @@ export default class DetailsComponent extends Component {
         {
           this.props.data.original.engineStatus != constants.vehicleOff &&
           <button className="btn btn-link stop-vehicle" onClick={this.onStopVehicle}>
-            <i className="fa fa-stop" /> Stop Vehicle
+            <i className="fa fa-stop text-danger" /> Stop Vehicle
         </button>
         }
       </div>

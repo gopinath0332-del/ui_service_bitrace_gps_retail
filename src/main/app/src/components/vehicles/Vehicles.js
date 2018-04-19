@@ -7,11 +7,11 @@ import Table from "../table/Table";
 
 import style from "./vehicles.less";
 
-import * as appService from "../../services/appService";
+import * as service from "../../services/vehicleService";
 
 /**
  * Class file for vehicles component
- * 
+ *
  * @export
  * @class Vehicles
  * @extends {Component}
@@ -25,7 +25,7 @@ export default class Vehicles extends Component {
     };
   }
   componentDidMount() {
-    appService.getVehicles().then(({ data }) => {
+    service.getVehicles().then(({ data }) => {
       this.setState({
         tableData: data
       });
@@ -50,10 +50,12 @@ export default class Vehicles extends Component {
         accessor: "driver_name"
       }, {
         Header: "Total Run Time (By 1 Day)",
-        accessor: "run_time"
+        accessor: "hours",
+        Cell: row => <span>{parseFloat((row.original.hours/(60*60))).toFixed(2)}</span>
       }, {
-        Header: "Total Hours Run ( By 1 Day)",
-        accessor: "total_hours"
+        Header: "Total Run ( By 1 Day)",
+        accessor: "distance",
+        Cell: row => <span>{parseFloat((row.original.distance/1000)).toFixed(1)} Km</span>
       }],
       defaultSorted: [{
         id: "vehicle_number",
