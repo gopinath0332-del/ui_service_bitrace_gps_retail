@@ -5,7 +5,7 @@ import Loader from "../view/Loader";
 
 /**
  * Class to create google maps.
- * 
+ *
  * @export
  * @class Maps
  * @extends {Component}
@@ -15,8 +15,8 @@ export default class Maps extends Component {
   map = null;
   config = {
     center: {
-      lat: 12.972442,
-      lng: 77.580643
+      lat: 13.0827, // default chennai lat & lang
+      lng: 80.2707
     },
     zoom: 12,
     mapTypeId: google.maps.MapTypeId.ROADMAP,
@@ -89,7 +89,7 @@ export default class Maps extends Component {
         });
       }
 
-      //update map zoom 
+      //update map zoom
       if (nextProps.mapConfig.zoom != this.state.zoom) {
         this.map.setZoom(nextProps.mapConfig.zoom);
         this.setState({
