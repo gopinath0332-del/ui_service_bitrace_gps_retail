@@ -89,7 +89,9 @@ export default class Profile extends Component {
         status: "success",
         statusMsg: "Password updated successfully"
       }, () => {
-        this.handleClose();
+        setTimeout(() => {
+          this.handleClose();
+        }, 1000);
       });
     }).catch(error => {
       this.setState({

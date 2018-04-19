@@ -1,15 +1,17 @@
 
 Misc: 
   ☐ Adjust table body scrol.
+  ☐ Handle unauthorized to login page. - 401/403
 
 Pending: 
   ☐ SOS api error pending
   ☐ Vehicle list api 
   ☐ Fuel cut in expand menu - need to check success messge
-  ☐ check time unit(sec) in dashboard and reports 
+  ✔ check time unit(sec) in dashboard and reports @done(18-04-19 10:07)
   ☐ Add fname,laname,mobile
-  ☐ highlight selecte date in 
+  ✔ highlight selecte date in @done(18-04-19 10:06)
   ☐ show loaders in home screen
+
 
 Map Page :
 ☐ 1. Change the color of stop vehicle rectangular icon to red

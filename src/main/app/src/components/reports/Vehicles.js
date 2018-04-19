@@ -30,7 +30,8 @@ export default class Vehicles extends Component {
       }, {
         Header: "Total Hours",
         accessor: "hours",
-        minWidth: 40
+        minWidth: 40,
+        Cell: row => <span>{parseFloat((row.original.hours/(60*60))).toFixed(2)}</span>
       }, {
         Header: "Total Distance (Km)",
         accessor: "distance",
