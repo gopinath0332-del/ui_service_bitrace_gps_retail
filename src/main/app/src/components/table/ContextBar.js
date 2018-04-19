@@ -20,6 +20,7 @@ export default class ContextBar extends Component {
   render() {
     return (
       <div className="table-context-bar">
+        <span className="count-label" >Total: {this.props.count}</span>
         <div className="bar-right">
           {this.props.filterable &&
             <i className={classnames("fa fa-filter table-filter", {

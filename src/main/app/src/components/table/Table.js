@@ -71,7 +71,9 @@ export default class Table extends Component {
   render() {
     return (
       <div className={style.table}>
-        <ContextBar onFilterClick={this.onFilterClick} filterable={this.props.filter} />
+        <ContextBar onFilterClick={this.onFilterClick}
+        count={this.props.data.length}
+        filterable={this.props.filter} />
         <ReactTable className="-striped -highlight"
           {...this.getTableProps()} />
       </div>
