@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 import classname from "classnames";
+import * as constants from "../../util/constants";
 
 import * as dashboardService from "../../services/dashboardService";
 
@@ -25,7 +26,7 @@ export default class DetailsComponent extends Component {
   componentWillMount() {
     const { original } = this.props.data;
     // get run time
-    dashboardService.getVehicleRunTime(original.vehicleNumber).then(({data}) => {
+    dashboardService.getVehicleRunTime(original.vehicleNumber).then(({ data }) => {
       this.setState({
         totalRunTime: data.hours
       });
@@ -35,7 +36,7 @@ export default class DetailsComponent extends Component {
       });
     });
     // get run distance
-    dashboardService.getVehicleRunDistance(original.vehicleNumber).then(({data}) => {
+    dashboardService.getVehicleRunDistance(original.vehicleNumber).then(({ data }) => {
       this.setState({
         totalRunDistance: data.distance
       });
@@ -84,15 +85,18 @@ export default class DetailsComponent extends Component {
       </div>
       <div className="row">
         <div className="col col-md-6 values">{this.state.totalRunTime ? `${this.state.totalRunTime} hr(s)` : "---"}</div>
-        <div className="col col-md-6 values">{this.state.totalRunDistance ? `${parseFloat(this.state.totalRunDistance/1000).toFixed(1)} km(s)` : "---"}</div>
+        <div className="col col-md-6 values">{this.state.totalRunDistance ? `${parseFloat(this.state.totalRunDistance / 1000).toFixed(1)} km(s)` : "---"}</div>
       </div>
       <div className="row">
         <button className="btn btn-link" onClick={this.props.onTrace.bind(this, this.props.data.original)}>
           <i className="fa fa-map-signs" /> Trace
         </button>
-        <button className="btn btn-link stop-vehicle" onClick={this.onStopVehicle}>
-          <i className="fa fa-stop" /> Stop Vehicle
+        {
+          this.props.data.original.engineStatus != constants.vehicleOff &&
+          <button className="btn btn-link stop-vehicle" onClick={this.onStopVehicle}>
+            <i className="fa fa-stop" /> Stop Vehicle
         </button>
+        }
       </div>
       {
         this.state.msg && <div className="row">
