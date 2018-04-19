@@ -12,7 +12,7 @@ module.exports = {
     path: path.resolve(__dirname, "../../webapp/dist"),
   },
   plugins: [
-    new CleanWebpackPlugin(['dist'], {
+    new CleanWebpackPlugin(['dist','index.html'], {
       root: path.resolve(__dirname, "../../webapp/"),
       verbose: true,
       dry: false
@@ -20,7 +20,12 @@ module.exports = {
     new webpack.optimize.CommonsChunkPlugin({
       name: "common"
     }),
-    new ExtractTextPlugin("app.css", {allChunks: true})
+    new ExtractTextPlugin("app.css", {allChunks: true}),
+    new HtmlWebpackPlugin({
+      title: "Vehicle Management System",
+      filename: "../index.html",
+      template: "./config/index.hbm"
+    })
   ],
   module: {
     rules: [ {
