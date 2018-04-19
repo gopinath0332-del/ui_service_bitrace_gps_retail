@@ -84,7 +84,7 @@ export default class DetailsComponent extends Component {
         <div className="col col-md-6 label">Total Distance</div>
       </div>
       <div className="row">
-        <div className="col col-md-6 values">{this.state.totalRunTime ? `${this.state.totalRunTime} hr(s)` : "---"}</div>
+        <div className="col col-md-6 values">{this.state.totalRunTime ? `${parseFloat((this.state.totalRunTime)/(60*60)).toFixed(2)} hr(s)` : "---"}</div>
         <div className="col col-md-6 values">{this.state.totalRunDistance ? `${parseFloat(this.state.totalRunDistance / 1000).toFixed(1)} km(s)` : "---"}</div>
       </div>
       <div className="row">
@@ -94,7 +94,7 @@ export default class DetailsComponent extends Component {
         {
           this.props.data.original.engineStatus != constants.vehicleOff &&
           <button className="btn btn-link stop-vehicle" onClick={this.onStopVehicle}>
-            <i className="fa fa-stop text-danger" /> Stop Vehicle
+            <i className="fa fa-stop" /> Stop Vehicle
         </button>
         }
       </div>

@@ -26,7 +26,7 @@ export default class Fence extends Component {
       }, {
         Header: "Longitude",
         accessor: "longitude",
-        minWidth: 90,
+        minWidth: 80,
         Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude,row.original.longitude)}`} target="_blank">{row.original.longitude}</a>
       }, {
         Header: "Radius (km)",

@@ -49,7 +49,7 @@ export default class Vehicles extends Component {
         Header: "Driver / Owner Name",
         accessor: "driver_name"
       }, {
-        Header: "Total Run Time (By 1 Day)",
+        Header: "Total Run Time hr(s) (By 1 Day)",
         accessor: "hours",
         Cell: row => <span>{parseFloat((row.original.hours/(60*60))).toFixed(2)}</span>
       }, {
