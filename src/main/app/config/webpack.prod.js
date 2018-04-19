@@ -7,7 +7,7 @@ const path = require("path");
 module.exports = merge(common, {
   output: {
     publicPath: "./dist/",
-    filename: "[name].build.js"
+    filename: "[name].[chunkhash].js"
   },
   plugins: [new UglifyJSPlugin(),
   new webpack.DefinePlugin({
