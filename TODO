@@ -4,7 +4,7 @@ Misc:
   ☐ Handle unauthorized to login page. - 401/403
 
 Pending: 
-  ☐ SOS api error pending
+  ✔ SOS api error pending @done(18-04-19 18:27)
   ✔ Vehicle list api @done(18-04-19 10:24)
   ✔ Fuel cut in expand menu - need to check success messge @done(18-04-19 10:17)
   ✔ check time unit(sec) in dashboard and reports @done(18-04-19 10:07)

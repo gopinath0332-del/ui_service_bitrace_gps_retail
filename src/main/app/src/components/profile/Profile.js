@@ -36,7 +36,12 @@ export default class Profile extends Component {
     this.setState({
       currentPass: "",
       newPass: "",
-      retypePass: ""
+      retypePass: "",
+      currentPassError: "",
+      newPassError: "",
+      retypePassError: "",
+      status: "success",
+      statusMsg: ""
     }, () => {
       this.props.handleClose && this.props.handleClose();
     });
