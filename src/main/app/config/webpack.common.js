@@ -5,22 +5,27 @@ const ExtractTextPlugin = require("extract-text-webpack-plugin");
 const webpack = require('webpack');
 module.exports = {
   entry: {
-    app: "./src/index.js"
+    app: "./src/index.js",
+    vendor: ['react', 'material-ui']
   },
   output: {
     // filename: "[name].build.js",
     path: path.resolve(__dirname, "../../webapp/dist"),
   },
   plugins: [
-    new CleanWebpackPlugin(['dist','index.html'], {
+    new CleanWebpackPlugin(['dist', 'index.html'], {
       root: path.resolve(__dirname, "../../webapp/"),
       verbose: true,
       dry: false
     }),
+    new webpack.HashedModuleIdsPlugin(),
+    new webpack.optimize.CommonsChunkPlugin({
+      name: 'vendor'
+    }),
     new webpack.optimize.CommonsChunkPlugin({
       name: "common"
     }),
-    new ExtractTextPlugin("app.css", {allChunks: true}),
+    new ExtractTextPlugin("app.css", { allChunks: true }),
     new HtmlWebpackPlugin({
       title: "Vehicle Management System",
       filename: "../index.html",
@@ -28,7 +33,7 @@ module.exports = {
     })
   ],
   module: {
-    rules: [ {
+    rules: [{
       test: /\.js?$/,
       exclude: /(node_modules|bower_components)/,
       loader: 'babel-loader',
@@ -52,13 +57,13 @@ module.exports = {
         use: "css-loader"
       })
     },
-      {
-        test: /\.less$/,
-        use: ExtractTextPlugin.extract({
-          fallback: 'style-loader',
-          use: 'css-loader!less-loader?localIdentName=[folder]_[path]_[name]__[local]___[hash:base64:5]',
-        })
-      }
+    {
+      test: /\.less$/,
+      use: ExtractTextPlugin.extract({
+        fallback: 'style-loader',
+        use: 'css-loader!less-loader?localIdentName=[folder]_[path]_[name]__[local]___[hash:base64:5]',
+      })
+    }
     ]
   }
 }
