@@ -105,8 +105,11 @@ class InfoContent extends Component {
                     </Fragment>}
                   <div className="button-group row">
                     {
-                      !this.props.showMore &&
-                      <Button bsStyle="link" id="viewMoreBtn">View more</Button>
+                      <Button bsStyle="link" id="viewMoreBtn">
+                        {this.props.showMore ?
+                          <Fragment> Show less </Fragment> :
+                          <Fragment>View more</Fragment>}
+                      </Button>
                     }
                     {this.props.showButtonOptions &&
                       <div className="col col-md-8 button-options">
