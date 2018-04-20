@@ -333,6 +333,9 @@ export default class Trace extends Component {
   getTableProps() {
     return {
       data: this.state.tableData,
+      style:{
+        height: "22vh"
+      },
       columns: [{
         Header: "Start Time",
         accessor: "startTime"

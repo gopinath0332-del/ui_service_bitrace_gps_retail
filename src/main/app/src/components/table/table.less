@@ -21,9 +21,9 @@
   }
   .ReactTable {
     .rt-noData {
-      position: relative !important;
+      // position: relative !important;
       padding-top: 0;
-      margin-top: 3rem;
+      margin-top: 1rem;
     }
     .rt-table {
       .rt-thead {
@@ -33,6 +33,27 @@
           font-weight: bold;
         }
       }
+      .rt-tr-group{
+        max-height: 33px;
+      }
+      .row-expanded.rt-tr-group{
+        max-height: none !important;
+      }
+    }
+    .fixed-height-data-table {
+      .rt-table {
+        overflow: hidden !important;
+        .rt-tbody {
+          min-width: 0px !important;
+        }
+        .rt-thead {
+          min-width: 0px !important;
+          overflow: hidden !important;
+        }
+      }
+    }
+    .vertical-scrollbar-present {
+      width: calc(100% - 1px) !important;
     }
   }
 }

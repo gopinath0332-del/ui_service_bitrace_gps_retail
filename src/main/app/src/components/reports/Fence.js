@@ -18,6 +18,9 @@ export default class Fence extends Component {
   getTableProps() {
     return {
       data: this.props.data,
+      style: {
+        height: "28vh"
+      },
       filter: true,
       columns: [{
         Header: "Lattitude",

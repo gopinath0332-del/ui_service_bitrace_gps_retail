@@ -1,4 +1,5 @@
 import React, { Component, Fragment } from "react";
+import ReactDOM from "react-dom";
 import { autobind } from 'core-decorators';
 import ReactTable from 'react-table';
 import style from "./table.less";
@@ -19,6 +20,26 @@ export default class Table extends Component {
     this.state = {
       expanded: {},
       filterable: false
+    };
+  }
+  componentDidMount() {
+    let thead = ReactDOM.findDOMNode(this.dataTableElement).getElementsByClassName("rt-thead")[0];
+    let tbody = ReactDOM.findDOMNode(this.dataTableElement).getElementsByClassName("rt-tbody")[0];
+
+    tbody.addEventListener("scroll", () => {
+      thead.scrollLeft = tbody.scrollLeft;
+    });
+  }
+
+  componentDidUpdate() {
+    let thead = ReactDOM.findDOMNode(this.dataTableElement).getElementsByClassName("rt-thead")[0];
+    let tbody = ReactDOM.findDOMNode(this.dataTableElement).getElementsByClassName("rt-tbody")[0];
+
+    if (tbody.scrollHeight > tbody.clientHeight) {
+      thead.classList.add("vertical-scrollbar-present");
+    }
+    else {
+      thead.classList.remove("vertical-scrollbar-present");
     }
   }
 
@@ -33,16 +54,19 @@ export default class Table extends Component {
       minRows: 0,
       loadingText: "Loading data...",
       noDataText: "No Data Available.",
-      defaultPageSize: 100
+      defaultPageSize: 100,
+      style: {
+        minHeight: "80px"
+      }
     };
     let props = {
       ...defaultProps,
       ...this.props,
       filterable: this.state.filterable,
-      columns: this.props.columns.map(item=>{
-        return{
+      columns: this.props.columns.map(item => {
+        return {
           ...item,
-          headerClassName: item.headerClassName ? `${item.headerClassName} col-head`: "col-head"
+          headerClassName: item.headerClassName ? `${item.headerClassName} col-head` : "col-head"
         };
       })
     };
@@ -55,15 +79,24 @@ export default class Table extends Component {
           this.setState({
             expanded: { ...newExpanded }
           });
+          // setTimeout(() => {
+          //   document.querySelectorAll(".row-detail").forEach(node=>{
+          //     if(Object.keys(newExpanded[index[0]]).length === 0){
+          //       node.parentNode.classList.add("row-expanded");
+          //     }else{
+          //       node.parentNode.classList.remove("row-expanded");
+          //     }
+          //   });
+          // }, 100);
           this.props.onExpandedChange && this.props.onExpandedChange(newExpanded, index, event);
         }
-      }
+      };
     }
 
     return props;
   }
 
-  onFilterClick(){
+  onFilterClick() {
     this.setState({
       filterable: !this.state.filterable
     });
@@ -73,9 +106,10 @@ export default class Table extends Component {
     return (
       <div className={style.table}>
         <ContextBar onFilterClick={this.onFilterClick}
-        count={this.props.data.length}
-        filterable={this.props.filter} />
+          count={this.props.data.length}
+          filterable={this.props.filter} />
         <ReactTable className="-striped -highlight"
+          ref={(element) => { this.dataTableElement = element; }}
           {...this.getTableProps()} />
       </div>
     )

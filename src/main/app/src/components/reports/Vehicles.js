@@ -17,6 +17,9 @@ export default class Vehicles extends Component {
   getTableProps() {
     return {
       data: this.props.data,
+      style: {
+        height: "28vh"
+      },
       filter: true,
       columns: [{
         Header: "Start Time",
