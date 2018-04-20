@@ -11,7 +11,7 @@ import style from "./maps.less";
 
 /**
  * Map container class for google maps. This class is exposed for usage.
- * 
+ *
  * @class MapContainer
  * @extends {Component}
  */
@@ -38,7 +38,7 @@ class MapContainer extends Component {
         lat: 13.078791,
         lng: 80.252266
       }
-    })
+    });
   }
 
   componentDidUpdate(prevProps) {
@@ -46,7 +46,16 @@ class MapContainer extends Component {
     if (prevProps.makerDetails.length !== this.props.makerDetails.length) {
       this.setState({
         makerDetails: this.props.makerDetails
-      })
+      });
+    }
+    if(this.props.activeMarker != prevProps.activeMarker){
+      this.setState({
+        activeMarker: this.props.activeMarker || {},
+        showingInfoWindow: this.props.activeMarker ? true : false,
+        selectedPlace: {
+          item: this.props.activeMarker ? this.props.activeMarker.item : {}
+        }
+      });
     }
   }
 
@@ -56,10 +65,10 @@ class MapContainer extends Component {
 
   /**
    * Marker click handler
-   * 
-   * @param {any} props 
-   * @param {any} marker 
-   * @param {any} e 
+   *
+   * @param {any} props
+   * @param {any} marker
+   * @param {any} e
    * @memberof MapContainer
    */
   onMarkerClick(props, marker, e) {
@@ -84,7 +93,8 @@ class MapContainer extends Component {
       activeMarker: {},
       showingInfoWindow: false,
       showMore: false
-    })
+    });
+    this.props.onInfoClose & this.props.onInfoClose();
   }
 
   onInfoOpen() { }

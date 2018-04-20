@@ -36,6 +36,15 @@ export default class Summary extends Component {
     };
   }
 
+  componentDidMount() {
+    this.updateCounts();
+  }
+
+  componentWillReceiveProps(nextProps) {
+    this.updateCounts(nextProps);
+  }
+
+
   updateCounts(props = this.props) {
     const { makerDetails } = props;
     this.setState({
@@ -47,8 +56,8 @@ export default class Summary extends Component {
     });
   }
 
-  onNumberClick(data){
-    console.log(data);
+  onNumberClick(data) {
+    this.props.dispatch(actions.showMarkerInfo(data));
   }
 
   getTableProps() {
@@ -63,7 +72,7 @@ export default class Summary extends Component {
       columns: [{
         Header: "Vehicle Number",
         accessor: "vehicleNumber",
-        Cell: row => (<a href="#" onClick={this.onNumberClick.bind(this,row.original)}>{row.original.vehicleNumber}</a>)
+        Cell: row => (<a href="#" onClick={this.onNumberClick.bind(this, row.original)}>{row.original.vehicleNumber}</a>)
       }, {
         Header: "Status",
         accessor: "engineStatus",
@@ -93,7 +102,7 @@ export default class Summary extends Component {
         Header: "",
         accessor: "id",
         minWidth: 30,
-        Cell: row => <i className="fa fa-location-arrow table-track" title="Track" onClick={this.props.onTrack.bind(this, {...row.original})} />,
+        Cell: row => <i className="fa fa-location-arrow table-track" title="Track" onClick={this.props.onTrack.bind(this, { ...row.original })} />,
         filterable: false
       }],
       SubComponent: row => <DetailsComponent data={row} onTrace={this.props.onTrace} />,
@@ -106,14 +115,6 @@ export default class Summary extends Component {
 
   filterMarker(status) {
     this.props.dispatch(actions.setDashboardFilter(status));
-  }
-
-  componentWillReceiveProps(nextProps) {
-    this.updateCounts(nextProps);
-  }
-
-  componentDidMount() {
-    this.updateCounts();
   }
 
   render() {

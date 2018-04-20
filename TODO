@@ -1,24 +1,12 @@
 
 Misc: 
   ☐ Adjust table body scrol.
-  ☐ Handle unauthorized to login page. - 401/403
 
 Pending: 
-  ✔ SOS api error pending @done(18-04-19 18:27)
-  ✔ Vehicle list api @done(18-04-19 10:24)
-  ✔ Fuel cut in expand menu - need to check success messge @done(18-04-19 10:17)
-  ✔ check time unit(sec) in dashboard and reports @done(18-04-19 10:07)
   ☐ Add fname,laname,mobile
-  ✔ highlight selecte date in @done(18-04-19 10:06)
   ☐ show loaders in home screen
-  ✔ show fuel cut only for running/idle vechiles @done(18-04-19 10:14)
   ☐ Date and Time picker --> use the same picker in other place as well
 
 
 Map Page :
-✔ 1. Change the color of stop vehicle rectangular icon to red @done(18-04-19 10:16)
-✔ 2. When vehicle is in stop state the hyperlink should not invoke backend api @done(18-04-19 10:16)
-✔ 3. Add Hide Details link in the vehicle details popup @done(18-04-19 18:01)
-✔ 4. Is it possible to add track and trace icon before the Track and Trace icon before the link @started(18-04-19 18:25) @done(18-04-19 18:26) @lasted(1 minute 3 seconds)
-✔ 5. Add rotate functionality for running cars @done(18-04-19 17:55)
 ☐ 6. When vehicle number is clicked on the table, the corresponding vehicle popup should be opened

@@ -1,7 +1,8 @@
 import * as actionTypes from "../actions/actionTypes";
 
 const defaultState = {
-  markerFilter: "all"
+  markerFilter: "all",
+  markerInfo: {}
 };
 export default function reducer(state = defaultState, action) {
   switch (action.type) {
@@ -11,8 +12,20 @@ export default function reducer(state = defaultState, action) {
         markerFilter: action.payload
       };
     }
-    case actionTypes.RESET_DASHBOARD:{
+    case actionTypes.RESET_DASHBOARD: {
       return defaultState;
+    }
+    case actionTypes.SHOW_DASHBOARD_MARKER_INFO: {
+      return {
+        ...state,
+        markerInfo: action.payload
+      };
+    }
+    case actionTypes.HIDE_DASHBOARD_MARKER_INFO: {
+      return {
+        ...state,
+        markerInfo: {}
+      };
     }
     default:
       return {

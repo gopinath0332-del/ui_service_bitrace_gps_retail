@@ -26,6 +26,8 @@ import style from "./dashboard.less";
 @autobind
 class Dashboard extends Component {
 
+  markers = [];
+
   constructor(args) {
     super(args);
     this.continuePoll = true;
@@ -35,9 +37,8 @@ class Dashboard extends Component {
       deviceLatLng: [],
       makerDetails: [],
       vehicles: [],
-      center: {
-
-      }
+      center: {},
+      activeMaker: {}
     };
   }
 
@@ -53,6 +54,8 @@ class Dashboard extends Component {
   componentWillUnmount() {
     // Terminate poll cycle once component removed.
     this.continuePoll = false;
+
+    this.markers = [];
 
     //Uncomment below line if dashboard need to reset to original state
     // this.props.dispatch(actions.resetDashboard());
@@ -138,17 +141,40 @@ class Dashboard extends Component {
       this.state.makerDetails.filter(item => item.engineStatus === this.props.markerFilter);
   }
 
+  onInfoClose() {
+    this.props.dispatch(actions.hideMarkerInfo());
+  }
+
+  onMarkerCreated(marker) {
+    this.markers.push(marker);
+  }
+
+  getMapProps() {
+    const props = {
+      makerDetails: this.getMarkers(),
+      onInfoClose: this.onInfoClose,
+      onMarkerCreated: this.onMarkerCreated,
+      ref: c => this.mapContainer = c,
+      showButtonOptions: true,
+      onTrack: this.redirectTrack,
+      onTrace: this.redirectTrace
+    };
+    if(Object.keys(this.props.markerInfo)){
+      const marker = this.markers.filter(item=>item.item.vehicleId == this.props.markerInfo.vehicleId);
+      if(marker.length){
+        const activeMaker = marker[marker.length -1 ];
+        props["activeMarker"] = activeMaker;
+      }
+    }
+    return props;
+  }
 
   render() {
     const baseClass = ["col", "col-md-12", "dashboard", style.dashboard].join(" ");
     return (<div className={baseClass}
       ref={c => this.mapDom = c} >
       <div className="map-container" >
-        <MapContainer makerDetails={this.getMarkers()}
-          ref={c => this.mapContainer = c}
-          showButtonOptions
-          onTrack={this.redirectTrack}
-          onTrace={this.redirectTrace} />
+        <MapContainer {...this.getMapProps()} />
       </div>
       <Summary makerDetails={this.state.makerDetails}
         onTrack={this.redirectTrack}
