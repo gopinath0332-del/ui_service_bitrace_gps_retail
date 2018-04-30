@@ -49,6 +49,7 @@ export default class Track extends Component {
     this.eol = null;
     this.timerHandle = null;
     this.lastVertex = 1;
+    this.viewStep = 0;
   }
   componentWillMount() {
     this.initTrack();
@@ -315,7 +316,11 @@ export default class Track extends Component {
       return;
     }
     let p = this.polyline.GetPointAtDistance(d);
-    map.panTo(p);
+    // map.panTo(p);
+    if (this.viewStep++ >= 200 / this.step) {
+      map.panTo(p);
+      this.viewStep = 0;
+    }
     let lastPosn = markerObj.getPosition();
     markerObj.setPosition(p);
     let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
