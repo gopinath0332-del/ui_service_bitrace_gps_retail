@@ -50,6 +50,8 @@ export default class Trace extends Component {
 
   lastVertex = 1;
 
+  viewStep = 0;
+
   speed = "";
 
   markerObj = new google.maps.Marker();
@@ -564,7 +566,11 @@ export default class Trace extends Component {
       return;
     }
     let p = this.polylineObj.GetPointAtDistance(d);
-    map.panTo(p);
+    if (this.viewStep++ >= 300 / this.step) {
+      map.panTo(p);
+      this.viewStep = 0;
+    }
+    // map.panTo(p);
     let lastPosn = this.markerObj.getPosition();
     this.markerObj.setPosition(p);
     const updatedLat = `${lastPosn.lat()}`;
@@ -574,7 +580,7 @@ export default class Trace extends Component {
     });
     if (currentMarkerPosition) {
       const tableRunData = this.state.tableData.find(item => {
-        return item.endLatLng.lat == currentMarkerPosition.lat && item.endLatLng.lng == currentMarkerPosition.lng
+        return item.endLatLng.lat == currentMarkerPosition.lat && item.endLatLng.lng == currentMarkerPosition.lng;
       });
       const tableData = JSON.parse(JSON.stringify(this.state.tableData)).map(item => {
         item.colorRow = item.endLatLng.lat == currentMarkerPosition.lat && item.endLatLng.lng == currentMarkerPosition.lng;
