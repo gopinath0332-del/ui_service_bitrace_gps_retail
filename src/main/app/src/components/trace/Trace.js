@@ -78,7 +78,8 @@ export default class Trace extends Component {
       selectedDate: new Date(),
       startTime: null,
       endTime: null,
-      currentPlace: {}
+      currentPlace: {},
+      vehicleErrorMsg: ""
     };
   }
 
@@ -417,7 +418,8 @@ export default class Trace extends Component {
     this.setState({
       currentVehicle: value,
       currentPlace: {},
-      showTable: true
+      showTable: true,
+      vehicleErrorMsg: ""
     }, () => {
       this.getVehicleLatLng();
       this.getTraceHistory(value);
@@ -513,9 +515,15 @@ export default class Trace extends Component {
   }
 
   toggleFilter() {
-    this.setState({
-      showFilter: !this.state.showFilter
-    });
+    if(this.state.currentVehicle){
+      this.setState({
+        showFilter: !this.state.showFilter
+      });
+    }else{
+      this.setState({
+        vehicleErrorMsg: "Select a Vehicle"
+      });
+    }
   }
 
   viewTrace() {
@@ -652,9 +660,13 @@ export default class Trace extends Component {
     const time = this.getStatusDate();
     const currentFromDate = time.startTime;
     const currentToDate = time.endTime;
+    let traceBarStyle={};
+    if(this.state.vehicleErrorMsg){
+      traceBarStyle = {height: "4rem"};
+    }
     return (
       <div className={baseClass}>
-        <div className="trace-bar">
+        <div className="trace-bar" style={traceBarStyle}>
           {
             this.state.vehicles.length > 0 &&
             <Fragment>
@@ -674,6 +686,7 @@ export default class Trace extends Component {
                 maxHeight={200}
                 style={{ width: 150 }}
                 autoWidth
+                errorText={this.state.vehicleErrorMsg}
                 onChange={this.handleVehicleChange}>
                 {
                   this.state.vehicles.map(item => (<MenuItem value={item.vehicle_id} key={item.vehicle_id} primaryText={item.vehicle_number} />))
@@ -696,20 +709,23 @@ export default class Trace extends Component {
                   <button type="button" className="close" aria-label="Close" onClick={this.toggleFilter}>
                     <span aria-hidden="true">&times;</span>
                   </button>
-                  <DatePicker hintText="Select a date"
-                    floatingLabelText="Date"
-                    defaultDate={this.state.selectedDate}
-                    onChange={this.handleDateChange}
-                    fullWidth
-                    mode="landscape" />
-                  <TimePicker floatingLabelText="Start time"
-                    fullWidth
-                    defaultTime={new Date(moment().startOf('day'))}
-                    onChange={this.handleStartTime} />
-                  <TimePicker floatingLabelText="End time"
-                    fullWidth
-                    defaultTime={new Date(moment().endOf('day'))}
-                    onChange={this.handleEndTime} />
+                <DatePicker hintText="Select a date"
+                  ref={c => this.datePicker = c}
+                  floatingLabelText="Date"
+                  defaultDate={this.state.selectedDate}
+                  onChange={this.handleDateChange}
+                  fullWidth
+                  mode="landscape" />
+                <TimePicker floatingLabelText="Start time"
+                  fullWidth
+                  ref={c => this.startTime = c}
+                  defaultTime={new Date(moment().startOf('day'))}
+                  onChange={this.handleStartTime} />
+                <TimePicker floatingLabelText="End time"
+                  fullWidth
+                  ref={c => this.endTime = c}
+                  defaultTime={new Date(moment().endOf('day'))}
+                  onChange={this.handleEndTime} />
                   <div className="button-panel">
                     <Button bsStyle="primary" onClick={this.playTrace}>Play</Button>
                     <Button onClick={this.viewTrace}>View</Button>
