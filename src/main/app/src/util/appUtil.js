@@ -95,7 +95,7 @@ export default class AppUtilites {
   static getAppUrl() {
     // return ".";
     // return "http://35.190.137.70:8080/VMS/v1";
-    return "http://35.190.137.70:8080/vms_auth/v1";
+    return "http://35.237.172.23:8080/VMS/v1";
   }
 
   /**
