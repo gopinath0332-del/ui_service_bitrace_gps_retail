@@ -314,14 +314,24 @@ export default class Trace extends Component {
     try {
       traceService.getTraceVehicles()
         .then(({ data }) => {
-          this.setState({ vehicles: data });
+          const deviceData  = {
+            vehicles: data
+          };
+          if(this.state.currentVehicle){
+            let vehicle = data.find(item=>item.vehicle_id === this.state.currentVehicle);
+            if(vehicle){
+              deviceData["selectedDate"] = new Date(vehicle["recorded_at"]);
+            }
+          }
+          this.setState({ ...deviceData},()=>{
+            if (this.state.currentVehicle) {
+              this.getTraceHistory();
+              this.getVehicleLatLng();
+            }
+          });
         }).catch(error => {
           console.error("Error in getting vehicles::", error);
         });
-      if (this.state.currentVehicle) {
-        this.getTraceHistory();
-        this.getVehicleLatLng();
-      }
     } catch (error) {
       console.error("Error in creating trace::::", error);
     }
