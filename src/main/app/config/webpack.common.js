@@ -29,7 +29,7 @@ module.exports = {
     new HtmlWebpackPlugin({
       title: "Vehicle Management System",
       filename: "../index.html",
-      template: "./config/index.hbm"
+      template: "./config/index.html"
     })
   ],
   module: {
