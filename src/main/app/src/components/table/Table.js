@@ -54,7 +54,7 @@ export default class Table extends Component {
       minRows: 0,
       loadingText: "Loading data...",
       noDataText: "No Data Available.",
-      defaultPageSize: 100,
+      defaultPageSize: 1000,
       style: {
         minHeight: "80px"
       }
