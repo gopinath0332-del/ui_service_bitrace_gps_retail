@@ -33,19 +33,51 @@ export default class Vehicles extends Component {
       }, {
         Header: "Total Hours",
         accessor: "hours",
-        minWidth: 40,
-        Cell: row => <span>{parseFloat((row.original.hours/(60*60))).toFixed(2)}</span>
+        minWidth: 50,
+        Cell: row => this.getTime(row)
       }, {
         Header: "Total Distance (Km)",
         accessor: "distance",
         minWidth: 70,
-        Cell: row => <span>{parseFloat((row.original.distance/1000)).toFixed(1)}</span>
+        Cell: row => <span>{parseFloat((row.original.distance / 1000)).toFixed(1)}</span>
       }],
       defaultSorted: [{
         id: "startTime",
         desc: false
       }]
     }
+  }
+
+  /**
+   * Formatter method to get time
+   * @param row
+   * @returns {*}
+   */
+  getTime(row) {
+    const seconds = parseFloat(row.original.hours);
+    let timeStr = "0";
+    if (seconds) {
+      let hours = seconds / (60 * 60).toFixed(2);
+      let minutes = 0;
+      if (hours < 1) {
+        minutes = (seconds / 60).toFixed(0);
+        if (minutes == 0) {
+          timeStr = "0";
+        } else {
+          timeStr = `0hr ${minutes}mins`;
+        }
+      } else {
+        hours = hours.toFixed(0);
+        const remapSeconds = hours * 3600;
+        const remainingSeconds = seconds - remapSeconds;
+        minutes = (remainingSeconds / 60).toFixed(0);
+        if (minutes < 0) {
+          minutes = 0;
+        }
+        timeStr = `${hours}hr ${minutes}mins`;
+      }
+    }
+    return <span>{timeStr}</span>;
   }
   render() {
     return (
