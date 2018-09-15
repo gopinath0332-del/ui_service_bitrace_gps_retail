@@ -54,7 +54,7 @@ export default class Vehicles extends Component {
       }, {
         Header: "Total Run Time hr(s) (By 1 Day)",
         accessor: "hours",
-        Cell: row => <span>{parseFloat((row.original.hours/(60*60))).toFixed(2)}</span>
+        Cell: row => this.getTime(row)
       }, {
         Header: "Total Run ( By 1 Day)",
         accessor: "distance",
@@ -65,6 +65,40 @@ export default class Vehicles extends Component {
         desc: false
       }]
     }
+  }
+
+  /**
+   *Method to get time in hours
+   *
+   * @param {*} row
+   * @returns
+   * @memberof Vehicles
+   */
+  getTime(row) {
+    const seconds = parseFloat(row.original.hours);
+    let timeStr = "0";
+    if (seconds) {
+      let hours = seconds / (60 * 60).toFixed(2);
+      let minutes = 0;
+      if (hours < 1) {
+        minutes = (seconds / 60).toFixed(0);
+        if (minutes == 0) {
+          timeStr = "0";
+        } else {
+          timeStr = `0Hr ${minutes} Mins`;
+        }
+      } else {
+        hours = hours.toFixed(0);
+        const remapSeconds = hours * 3600;
+        const remainingSeconds = seconds - remapSeconds;
+        minutes = (remainingSeconds / 60).toFixed(0);
+        if (minutes < 0) {
+          minutes = 0;
+        }
+        timeStr = `${hours}Hr ${minutes}Mins`;
+      }
+    }
+    return <span>{timeStr}</span>;
   }
   render() {
     const baseClass = ["col col-md-12", style.vehicles].join(" ");

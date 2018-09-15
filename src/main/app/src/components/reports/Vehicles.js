@@ -64,7 +64,7 @@ export default class Vehicles extends Component {
         if (minutes == 0) {
           timeStr = "0";
         } else {
-          timeStr = `0hr ${minutes}mins`;
+          timeStr = `${minutes} Mins`;
         }
       } else {
         hours = hours.toFixed(0);
@@ -74,7 +74,7 @@ export default class Vehicles extends Component {
         if (minutes < 0) {
           minutes = 0;
         }
-        timeStr = `${hours}hr ${minutes}mins`;
+        timeStr = `${hours}Hr ${minutes}Mins`;
       }
     }
     return <span>{timeStr}</span>;
