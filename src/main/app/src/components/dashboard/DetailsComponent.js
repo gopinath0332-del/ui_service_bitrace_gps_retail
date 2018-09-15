@@ -60,6 +60,39 @@ export default class DetailsComponent extends Component {
       });
     });
   }
+/**
+ * Method to get hours
+ *
+ * @param {*} hours
+ * @returns
+ * @memberof DetailsComponent
+ */
+getTime(hours) {
+    const seconds = parseFloat(hours);
+    let timeStr = "0";
+    if (seconds) {
+      let hours = seconds / (60 * 60).toFixed(2);
+      let minutes = 0;
+      if (hours < 1) {
+        minutes = (seconds / 60).toFixed(0);
+        if (minutes == 0) {
+          timeStr = "0";
+        } else {
+          timeStr = `${minutes} Mins`;
+        }
+      } else {
+        hours = hours.toFixed(0);
+        const remapSeconds = hours * 3600;
+        const remainingSeconds = seconds - remapSeconds;
+        minutes = (remainingSeconds / 60).toFixed(0);
+        if (minutes < 0) {
+          minutes = 0;
+        }
+        timeStr = `${hours}Hr ${minutes}Mins`;
+      }
+    }
+    return <span>{timeStr}</span>;
+  }
   render() {
     const { original } = this.props.data;
     return (<div className="row-detail">
@@ -84,7 +117,7 @@ export default class DetailsComponent extends Component {
         <div className="col col-md-6 label">Total Distance</div>
       </div>
       <div className="row">
-        <div className="col col-md-6 values">{this.state.totalRunTime ? `${parseFloat((this.state.totalRunTime)/(60*60)).toFixed(2)} hr(s)` : "---"}</div>
+        <div className="col col-md-6 values">{this.state.totalRunTime ? `${this.getTime(this.state.totalRunTime)}` : "---"}</div>
         <div className="col col-md-6 values">{this.state.totalRunDistance ? `${parseFloat(this.state.totalRunDistance / 1000).toFixed(1)} km(s)` : "---"}</div>
       </div>
       <div className="row">
