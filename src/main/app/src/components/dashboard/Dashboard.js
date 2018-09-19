@@ -48,7 +48,14 @@ class Dashboard extends Component {
   }
 
   componentDidUpdate(prevProps, prevState, ) {
-
+    if (prevProps.markerFilter != this.props.markerFilter) {
+      const map = this.mapContainer.getMap();
+      const [marker = null] = this.getMarkers();
+      if(marker){
+        const position = new google.maps.LatLng(parseFloat(marker.lat),parseFloat(marker.lng));
+        map.panTo(position);
+      }
+    }
   }
 
   componentWillUnmount() {
@@ -159,10 +166,10 @@ class Dashboard extends Component {
       onTrack: this.redirectTrack,
       onTrace: this.redirectTrace
     };
-    if(Object.keys(this.props.markerInfo)){
-      const marker = this.markers.filter(item=>item.item.vehicleId == this.props.markerInfo.vehicleId);
-      if(marker.length){
-        const activeMaker = marker[marker.length -1 ];
+    if (Object.keys(this.props.markerInfo)) {
+      const marker = this.markers.filter(item => item.item.vehicleId == this.props.markerInfo.vehicleId);
+      if (marker.length) {
+        const activeMaker = marker[marker.length - 1];
         props["activeMarker"] = activeMaker;
       }
     }
