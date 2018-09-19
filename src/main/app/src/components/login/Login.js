@@ -66,7 +66,8 @@ class Login extends Component {
         username: name,
         password
       }).then(({data}) => {
-        AppUtil.setUsername(name, data.user_id, data.token);
+        const {userProfile ={}} = data;
+        AppUtil.setUsername(name, data.user_id, data.token, userProfile.latitude, userProfile.longitude);
         this.setState({
           loginMsg: "Login Successful !!!",
           loginStatus: "success"

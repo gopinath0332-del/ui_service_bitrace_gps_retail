@@ -5,6 +5,7 @@ import { Card, CardActions, CardHeader, CardText, Checkbox, TextField, SelectFie
 import { Alert } from "react-bootstrap";
 
 import MapContainer from "../maps/MapContainer";
+import util from "../../util/appUtil";
 
 import * as boundaryService from "../../services/boundaryService";
 import style from "./boundary.less";
@@ -129,10 +130,10 @@ class Boundary extends Component {
     return {
       zoom: 12,
       center: {
-        lat: 13.0827,
-        lng: 80.2707
+        lat: util.getDefaultLat(),
+        lng: util.getDefaultLng()
       }
-    }
+    };
   }
   onMapCreated() {
     this.initAutoComplete();

@@ -7,6 +7,7 @@ import ReactMap from "./ReactMaps";
 import MapMarker from "./MapMarker";
 import MapInfoWindow from "./MapInfoWindow";
 import InfoContent from "./InfoContent";
+import util from "../../util/appUtil";
 import style from "./maps.less";
 
 /**
@@ -35,8 +36,8 @@ class MapContainer extends Component {
   componentDidMount() {
     this.setState({
       position: {
-        lat: 13.078791,
-        lng: 80.252266
+        lat: util.getDefaultLat(),
+        lng: util.getDefaultLng()
       }
     });
   }

@@ -7,19 +7,22 @@ import * as constants from "./constants";
  * @class AppUtilites
  */
 export default class AppUtilites {
+
   /**
    * Method to set username to sessionStorage
-   *
-   * @static
-   * @param {string} [name=""]
-   * @param {string} [type="none"]
-   * @memberof AppUtilites
+   * @param {*} name
+   * @param {*} id
+   * @param {*} auth
+   * @param {*} lat - default will be chennai
+   * @param {*} lng
    */
-  static setUsername(name = "", id, auth) {
+  static setUsername(name = "", id, auth, lat = "13.0827", lng = "80.2707") {
     sessionStorage.setItem("username", name);
     sessionStorage.setItem("id", id);
     sessionStorage.setItem("isLogged", true);
     auth && sessionStorage.setItem("auth", btoa(auth));
+    sessionStorage.setItem("lat", lat);
+    sessionStorage.setItem("lng", lng);
   }
 
   /**
@@ -29,10 +32,26 @@ export default class AppUtilites {
    * @memberof AppUtilites
    */
   static clearUsername() {
-    sessionStorage.setItem("username", null);
-    sessionStorage.setItem("id", null);
-    sessionStorage.setItem("isLogged", false);
-    sessionStorage.setItem("auth", null);
+    sessionStorage.removeItem("username");
+    sessionStorage.removeItem("id");
+    sessionStorage.removeItem("isLogged");
+    sessionStorage.removeItem("auth");
+    sessionStorage.removeItem("lat");
+    sessionStorage.removeItem("lng");
+  }
+
+  /**
+   * Method to get default lat
+   */
+  static getDefaultLat() {
+    return parseFloat(sessionStorage.lat);
+  }
+
+  /**
+   * Method to get default lng
+   */
+  static getDefaultLng() {
+    return parseFloat(sessionStorage.lng);
   }
 
   /**
@@ -120,7 +139,10 @@ export default class AppUtilites {
    * @param {any} {lat,lng}
    * @memberof AppUtilites
    */
-  static getGeoLocation({ lat, lng }) {
+  static getGeoLocation({
+    lat,
+    lng
+  }) {
     try {
       const geocoder = new google.maps.Geocoder;
       const latLng = {
@@ -269,7 +291,8 @@ export default class AppUtilites {
    * @returns String
    * @memberof AppUtilites
    */
-  static getMapCrossLink(lat,lng){
+  static getMapCrossLink(lat, lng) {
     return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
   }
+
 }

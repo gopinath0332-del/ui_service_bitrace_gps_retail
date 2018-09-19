@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 
 import Loader from "../view/Loader";
+import util from "../../util/appUtil";
 
 /**
  * Class to create google maps.
@@ -15,8 +16,8 @@ export default class Maps extends Component {
   map = null;
   config = {
     center: {
-      lat: 13.0827, // default chennai lat & lang
-      lng: 80.2707
+      lat: util.getDefaultLat(),
+      lng: util.getDefaultLng()
     },
     zoom: 12,
     mapTypeId: google.maps.MapTypeId.ROADMAP,
