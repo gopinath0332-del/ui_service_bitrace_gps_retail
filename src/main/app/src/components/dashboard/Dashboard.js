@@ -27,7 +27,7 @@ import style from "./dashboard.less";
 class Dashboard extends Component {
 
   markers = [];
-
+initialCenter = {};
   constructor(args) {
     super(args);
     this.continuePoll = true;
@@ -72,6 +72,10 @@ class Dashboard extends Component {
     console.log("Error in dashboard:::", error);
   }
 
+  onMapCreated(map){
+     Object.keys(this.initialCenter).length > 0  && map.setCenter(this.initialCenter);
+  }
+
   /**
    * Method to update Lat and Lang and calculate marker details.
    * @memberof Dashboard
@@ -90,12 +94,18 @@ class Dashboard extends Component {
           stateData["center"] = {
             lat: parseFloat(marker.lat),
             lng: parseFloat(marker.lng)
-          }
+          };
           const map = this.mapContainer.getMap();
-          map.setCenter({
+          map && map.setCenter({
             lat: parseFloat(marker.lat),
             lng: parseFloat(marker.lng)
           });
+          if (Object.keys(this.initialCenter).length == 0){
+            this.initialCenter = {
+              lat: parseFloat(marker.lat),
+              lng: parseFloat(marker.lng)
+            };
+          }
         }
         if (Object.keys(this.state.center).length && (parseFloat(marker.lat) != this.state.center.lat || parseFloat(marker.lng) != this.state.center.lng)) {
           const map = this.mapContainer.getMap();
@@ -161,6 +171,7 @@ class Dashboard extends Component {
       makerDetails: this.getMarkers(),
       onInfoClose: this.onInfoClose,
       onMarkerCreated: this.onMarkerCreated,
+      onMapCreated: this.onMapCreated,
       ref: c => this.mapContainer = c,
       showButtonOptions: true,
       onTrack: this.redirectTrack,
