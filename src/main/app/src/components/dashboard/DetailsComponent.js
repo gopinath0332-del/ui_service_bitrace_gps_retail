@@ -48,9 +48,9 @@ export default class DetailsComponent extends Component {
   }
   onStopVehicle() {
     const { original } = this.props.data;
-    dashboardService.stopVehicle(original.vehicleNumber).then(response => {
+    dashboardService.stopVehicle(original.vehicleNumber).then(({ data }) => {
       this.setState({
-        msg: "Vehicle stopped successfully",
+        msg: data.message || "Vehicle stopped successfully",
         status: "success"
       });
     }).catch(error => {
@@ -61,17 +61,16 @@ export default class DetailsComponent extends Component {
     });
   }
 
-  onStartVehicle(){
+  onStartVehicle() {
     const { original } = this.props.data;
-    dashboardService.startVehicle(original.vehicleNumber).then(response => {
+    dashboardService.startVehicle(original.vehicleNumber).then(({ data }) => {
       this.setState({
-        msg: "Vehicle started successfully",
+        msg: data.message || "Vehicle started successfully",
         status: "success"
       });
     }).catch(error => {
       this.setState({
-        // msg: error.response.data.errorDesc, //TODO: Enable error message once api is ready
-        msg: "Failed to start vehicle",
+        msg: error.response.data.errorDesc,
         status: "warning"
       });
     });
