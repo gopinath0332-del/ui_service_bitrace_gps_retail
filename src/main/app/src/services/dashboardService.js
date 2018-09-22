@@ -29,6 +29,11 @@ export const getDeviceData =  () => axios.get(`${AppUtil.getAppUrl()}/trace/vehi
 export const stopVehicle = (vehicleNumber) => axios.get(`${AppUtil.getAppUrl()}/stopvehicle/number/${vehicleNumber}`);
 
 /**
+ * Api to stop vehicle
+ * @param {String} vehicleNumber
+ */
+export const startVehicle = (vehicleNumber) => axios.get(`${AppUtil.getAppUrl()}/startvehicle/number/${vehicleNumber}`);
+/**
  * Api to get vehicle run time
  * @param {String} vehicleNumber
  */

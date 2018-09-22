@@ -50,7 +50,7 @@ export default class DetailsComponent extends Component {
     const { original } = this.props.data;
     dashboardService.stopVehicle(original.vehicleNumber).then(response => {
       this.setState({
-        msg: "vehicle stopped successfully",
+        msg: "Vehicle stopped successfully",
         status: "success"
       });
     }).catch(error => {
@@ -60,14 +60,30 @@ export default class DetailsComponent extends Component {
       });
     });
   }
-/**
- * Method to get hours
- *
- * @param {*} hours
- * @returns
- * @memberof DetailsComponent
- */
-getTime(hours) {
+
+  onStartVehicle(){
+    const { original } = this.props.data;
+    dashboardService.startVehicle(original.vehicleNumber).then(response => {
+      this.setState({
+        msg: "Vehicle started successfully",
+        status: "success"
+      });
+    }).catch(error => {
+      this.setState({
+        // msg: error.response.data.errorDesc, //TODO: Enable error message once api is ready
+        msg: "Failed to start vehicle",
+        status: "warning"
+      });
+    });
+  }
+  /**
+   * Method to get hours
+   *
+   * @param {*} hours
+   * @returns
+   * @memberof DetailsComponent
+   */
+  getTime(hours) {
     const seconds = parseFloat(hours);
     let timeStr = "0";
     if (seconds) {
@@ -128,6 +144,12 @@ getTime(hours) {
           this.props.data.original.engineStatus != constants.vehicleOff &&
           <button className="btn btn-link stop-vehicle" onClick={this.onStopVehicle}>
             <i className="fa fa-stop" /> Stop Vehicle
+        </button>
+        }
+        {
+          this.props.data.original.engineStatus == constants.vehicleOff &&
+          <button className="btn btn-link start-vehicle" onClick={this.onStartVehicle}>
+            <i className="fa fa-play" /> Start Vehicle
         </button>
         }
       </div>
