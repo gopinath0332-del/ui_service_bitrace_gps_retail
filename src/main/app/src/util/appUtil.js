@@ -112,7 +112,7 @@ export default class AppUtilites {
    * Method to get app url for rest service
    */
   static getAppUrl() {
-    return "http://vms.bitracetech.com:8080/VMS/v1";
+    return "http://vms.bitracetech.com:8080/VMSAPI/v1";
   }
 
   /**
