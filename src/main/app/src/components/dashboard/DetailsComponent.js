@@ -106,7 +106,7 @@ export default class DetailsComponent extends Component {
         timeStr = `${hours}Hr ${minutes}Mins`;
       }
     }
-    return <span>{timeStr}</span>;
+    return timeStr;
   }
   render() {
     const { original } = this.props.data;
