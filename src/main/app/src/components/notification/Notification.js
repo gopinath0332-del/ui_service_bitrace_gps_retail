@@ -27,7 +27,8 @@ export default class Notification extends Component {
       email: null,
       emailError: "",
       sms1Error: "",
-      sms2Error: ""
+      sms2Error: "",
+      reports: false
     };
   }
   componentWillReceiveProps(nextProps) {
@@ -71,6 +72,12 @@ export default class Notification extends Component {
     this.setState({
       email: value,
       emailError: ""
+    });
+  }
+
+  onReportsCheck(evt,value){
+    this.setState({
+      reports: value
     });
   }
 
@@ -127,6 +134,7 @@ export default class Notification extends Component {
         "emailAddress": this.state.email,
         "smsno1": this.state.sms1,
         "smsno2": this.state.sms2,
+        "wreport": this.state.reports,
         "user_id": AppUtil.getUserId()
       };
       appService.updateNotification(payload);
@@ -173,6 +181,11 @@ export default class Notification extends Component {
               errorText={this.state.emailError}
               value={this.state.email}
               onChange={this.onEmailChange} />
+          </div>
+          <div className="row weekly-report">
+            <Checkbox label="Send Weekly Report"
+              onCheck={this.onReportsCheck}
+              checked={this.state.reports} />
           </div>
         </div>
       </Dialog>
