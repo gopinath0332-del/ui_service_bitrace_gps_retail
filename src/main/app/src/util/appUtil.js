@@ -190,11 +190,11 @@ export default class AppUtilites {
         }
         let carIcon = "";
         if (accStatus === constants.vehicleOff) {
-          carIcon = "carStop.png";
+          carIcon = this.getVehicleTypeIcon(constants.vehicleOff, item.vehicle_type);
         } else if (accStatus === "idle" && parseInt(item.speed) === 0) {
-          carIcon = "carIdle.png";
+          carIcon = this.getVehicleTypeIcon(constants.vehicleIdle, item.vehicle_type);
         } else if (accStatus === "Running" && parseInt(item.speed) > 0) {
-          carIcon = "carStart.png";
+          carIcon = this.getVehicleTypeIcon(constants.vehicleRun, item.vehicle_type);
         }
         return {
           lat: item.latitude,
@@ -280,6 +280,61 @@ export default class AppUtilites {
       console.error("Error in parsing marker details: ", e);
     }
     return data;
+  }
+
+  /**
+   * Method to get vehicle icons base on status and type.
+   *
+   * @static
+   * @param {*} status
+   * @param {string} [type="truck"]
+   * @returns String
+   * @memberof AppUtilites
+   */
+  static getVehicleTypeIcon(status, type = "car") {
+    let icon = null;
+    switch (status) {
+      case constants.vehicleOff:
+        switch (type.toLocaleLowerCase()) {
+          case "car":
+            icon = "carStop.png"
+            break;
+          case "motorbike":
+            icon = "bikeStop.png";
+            break;
+          default:
+            icon = "truckStop.png";
+            break;
+        }
+        break;
+      case constants.vehicleIdle:
+        switch (type.toLocaleLowerCase()) {
+          case "car":
+            icon = "carIdle.png"
+            break;
+          case "motorbike":
+            icon = "bikeIdle.png";
+            break;
+          default:
+            icon = "truckIdle.png";
+            break;
+        }
+        break;
+      case constants.vehicleRun:
+        switch (type.toLocaleLowerCase()) {
+          case "car":
+            icon = "carStart.png"
+            break;
+          case "motorbike":
+            icon = "bikeStart.png";
+            break;
+          default:
+            icon = "truckStart.png";
+            break;
+        }
+        break;
+    }
+    return icon;
   }
 
   /**
