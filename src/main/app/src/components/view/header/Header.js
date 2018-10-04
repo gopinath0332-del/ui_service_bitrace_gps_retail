@@ -43,8 +43,8 @@ class Header extends Component {
   componentDidMount() {
     appService.getNotification().then(({ data }) => {
       this.props.dispatch(actions.setNotifications({
-        sms1: data.smsno2,
-        sms2: data.smsno1,
+        sms1: data.smsno1,
+        sms2: data.smsno2,
         email: data.emailAddress,
         enableEmail: data.email,
         enableSms: data.sms
