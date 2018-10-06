@@ -5,6 +5,7 @@ import { CircularProgress } from 'material-ui';
 
 import Util from "../../util/appUtil";
 import Table from "../table/Table";
+import * as service from "../../services/reportService";
 
 /**
  * Class file for vehicles component
@@ -15,10 +16,18 @@ import Table from "../table/Table";
  */
 @autobind
 export default class SOS extends Component {
+  constructor(args) {
+    super(args);
+    this.state = {
+      loader: false
+    };
+  }
   getTableProps() {
     return {
       data: this.props.data,
       export: true,
+      onExport: this.onExport,
+      exportLoader: this.state.loader,
       style: {
         height: "28vh"
       },
@@ -41,6 +50,32 @@ export default class SOS extends Component {
         desc: false
       }]
     }
+  }
+  onExport() {
+    const {
+      startDate,
+      endDate,
+      vehicleId
+    } = this.props.filter;
+    this.setState({
+      loader: true
+    });
+    service.exportSOS({
+      startDate,
+      endDate,
+      vehicleId
+    }).then(({ data }) => {
+      Util.exportFile(data, "SOS.pdf");
+      this.setState({
+        loader: false
+      });
+    }).catch(error => {
+      console.error("Error in exporting speed ", error);
+      this.setState({
+        loader: false
+      });
+    });
+
   }
   render() {
     return (

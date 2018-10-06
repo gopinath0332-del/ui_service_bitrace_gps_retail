@@ -5,6 +5,7 @@ import { CircularProgress } from 'material-ui';
 
 import Table from "../table/Table";
 import Util from "../../util/appUtil";
+import * as service from "../../services/reportService";
 
 /**
  * Class file for vehicles component
@@ -15,10 +16,18 @@ import Util from "../../util/appUtil";
  */
 @autobind
 export default class Fence extends Component {
+  constructor(args) {
+    super(args);
+    this.state = {
+      loader: false
+    };
+  }
   getTableProps() {
     return {
       data: this.props.data,
       export: true,
+      onExport: this.onExport,
+      exportLoader: this.state.loader,
       style: {
         height: "28vh"
       },
@@ -51,8 +60,36 @@ export default class Fence extends Component {
         id: "latitude",
         desc: false
       }]
-    }
+    };
   }
+
+  onExport() {
+    const {
+      startDate,
+      endDate,
+      vehicleId
+    } = this.props.filter;
+    this.setState({
+      loader: true
+    });
+    service.exportFenceReport({
+      startDate,
+      endDate,
+      vehicleId
+    }).then(({ data }) => {
+      Util.exportFile(data, "GeoFence.pdf");
+      this.setState({
+        loader: false
+      });
+    }).catch(error => {
+      console.error("Error in exporting speed ", error);
+      this.setState({
+        loader: false
+      });
+    });
+
+  }
+
   render() {
     return (
       <div className="geo-fence">

@@ -29,10 +29,10 @@ export default class Speed extends Component {
       style: {
         height: "28vh"
       },
-      exportLoader: this.state.loader,
       filter: true,
       export: true,
       onExport: this.onExport,
+      exportLoader: this.state.loader,
       columns: [{
         Header: "Lattitude",
         accessor: "latitude",

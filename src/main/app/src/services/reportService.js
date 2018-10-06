@@ -12,10 +12,26 @@ export const getVehicleHistory = ({ startDate, endDate, vehicleId }) => axios.ge
 
 
 /**
+ * Method to export vehicle history
+ * @param {object} param0
+ */
+export const exportHistory = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehicletracedatareport/number/${vehicleId}/start/${startDate}/end/${endDate}`,{
+  responseType: 'blob'
+});
+
+/**
  * Method to get geo fence  by vehicle id.
  * @param {object} param0
  */
 export const getGeoFence = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclegeofence/number/${vehicleId}/start/${startDate}/end/${endDate}`);
+
+/**
+ * Method to export fence report.
+ * @param {Object} param0
+ */
+export const exportFenceReport = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclegeofencereport/number/${vehicleId}/start/${startDate}/end/${endDate}`,{
+  responseType: 'blob'
+});
 
 /**
  * Method to get over speed  by vehicle id.
@@ -38,6 +54,14 @@ export const exportSpeedReport = ({ startDate, endDate, vehicleId }) => axios.ge
  */
 export const getSOSAlerts = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclesosdata/number/${vehicleId}/start/${startDate}/end/${endDate}`);
 
+
+/**
+ * Method to export sos
+ * @param {Object} param0
+ */
+export const exportSOS = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclesosdatareport/number/${vehicleId}/start/${startDate}/end/${endDate}`,{
+  responseType: 'blob'
+});
 /**
  * Method to get vehicles list
  */

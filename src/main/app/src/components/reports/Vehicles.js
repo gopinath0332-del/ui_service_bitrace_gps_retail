@@ -4,6 +4,8 @@ import moment from "moment";
 import { CircularProgress } from 'material-ui';
 
 import Table from "../table/Table";
+import Util from "../../util/appUtil";
+import * as service from "../../services/reportService";
 
 /**
  * Class file for vehicles component
@@ -14,6 +16,12 @@ import Table from "../table/Table";
  */
 @autobind
 export default class Vehicles extends Component {
+  constructor(args) {
+    super(args);
+    this.state = {
+      loader: false
+    };
+  }
   getTableProps() {
     return {
       data: this.props.data,
@@ -22,6 +30,8 @@ export default class Vehicles extends Component {
       },
       filter: true,
       export: true,
+      onExport: this.onExport,
+      exportLoader: this.state.loader,
       columns: [{
         Header: "Start Time",
         accessor: "startTime",
@@ -79,6 +89,33 @@ export default class Vehicles extends Component {
       }
     }
     return <span>{timeStr}</span>;
+  }
+
+  onExport() {
+    const {
+      startDate,
+      endDate,
+      vehicleId
+    } = this.props.filter;
+    this.setState({
+      loader: true
+    });
+    service.exportHistory({
+      startDate,
+      endDate,
+      vehicleId
+    }).then(({ data }) => {
+      Util.exportFile(data, "VehicleHistory.pdf");
+      this.setState({
+        loader: false
+      });
+    }).catch(error => {
+      console.error("Error in exporting speed ", error);
+      this.setState({
+        loader: false
+      });
+    });
+
   }
   render() {
     return (

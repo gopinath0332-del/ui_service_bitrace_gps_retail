@@ -156,6 +156,7 @@ class Reports extends Component {
             rounded
             zDepth={1} >
             <Fence showLoader={this.fenceLoader}
+              filter={this.getReportDates()}
               data={this.state.geoFence} />
           </Paper>
           <Paper style={{ height: "100%", width: "100%", margin: 8 }}
@@ -171,12 +172,14 @@ class Reports extends Component {
             rounded
             zDepth={1} >
             <SOS showLoader={this.sosLoader}
+              filter={this.getReportDates()}
               data={this.state.sosAlerts} />
           </Paper>
           <Paper style={{ height: "100%", width: "100%", margin: 8 }}
             rounded
             zDepth={1} >
             <Vehicles showLoader={this.vehicleLoader}
+              filter={this.getReportDates()}
               data={this.state.vehiclesHistory} />
           </Paper>
         </div>
