@@ -21,6 +21,7 @@ export default class Vehicles extends Component {
         height: "28vh"
       },
       filter: true,
+      export: true,
       columns: [{
         Header: "Start Time",
         accessor: "startTime",

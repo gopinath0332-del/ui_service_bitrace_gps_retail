@@ -25,6 +25,14 @@ export const getSpeed = ({ startDate, endDate, vehicleId }) => axios.get(`${AppU
 
 
 /**
+ * Method to export speed report
+ * @param {object} param0
+ */
+export const exportSpeedReport = ({ startDate, endDate, vehicleId }) => axios.get(`${AppUtil.getAppUrl()}/vehiclespeedreport/number/${vehicleId}/start/${startDate}/end/${endDate}`,{
+  responseType: 'blob'
+});
+
+/**
  * Method to get Vechicle SOS alerts
  * @param {Object} param0
  */

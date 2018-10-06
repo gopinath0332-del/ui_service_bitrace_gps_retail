@@ -92,7 +92,6 @@ export default class Table extends Component {
         }
       };
     }
-
     return props;
   }
 
@@ -107,7 +106,8 @@ export default class Table extends Component {
       <div className={style.table}>
         <ContextBar onFilterClick={this.onFilterClick}
           count={this.props.data.length}
-          filterable={this.props.filter} />
+          filterable={this.props.filter}
+          {...this.props}/>
         <ReactTable className="-striped -highlight"
           ref={(element) => { this.dataTableElement = element; }}
           {...this.getTableProps()} />

@@ -132,6 +132,16 @@ class Reports extends Component {
     }
   }
 
+  getReportDates() {
+    const { startDate, endDate } = this.props.filter;
+    const vehicle = this.props.vehicleList.find(item => this.props.selectedVehicle == item.vehicle_id);
+    return {
+      startDate,
+      endDate,
+      vehicleId: vehicle ? vehicle.vehicle_number : null
+    };
+  }
+
   render() {
     const baseClass = ["col", "col-md-12", "reports", style.reports].join(" ");
     return (<div className={baseClass}>
@@ -152,6 +162,7 @@ class Reports extends Component {
             rounded
             zDepth={1} >
             <Speed showLoader={this.overSpeedLoader}
+              filter={this.getReportDates()}
               data={this.state.overSpeed} />
           </Paper>
         </div>

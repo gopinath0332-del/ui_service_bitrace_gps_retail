@@ -1,12 +1,12 @@
 import * as constants from "./constants";
 
 /**
- * App Utitlity class
+ * App utility class
  *
  * @export
  * @class AppUtilites
  */
-export default class AppUtilites {
+export default class AppUtilities {
 
   /**
    * Method to set username to sessionStorage
@@ -348,6 +348,23 @@ export default class AppUtilites {
    */
   static getMapCrossLink(lat, lng) {
     return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+  }
+
+  /**
+   * Method to export file with data
+   *
+   * @static
+   * @param {*} blobData
+   * @param {*} fileName
+   * @memberof AppUtilites
+   */
+  static exportFile(blobData, fileName = "export.pdf") {
+    const a = document.createElement('a');
+    const url = window.URL.createObjectURL(blobData);
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    window.URL.revokeObjectURL(url);
   }
 
 }

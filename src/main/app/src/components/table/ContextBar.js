@@ -17,11 +17,21 @@ export default class ContextBar extends Component {
     this.props.onFilterClick && this.props.onFilterClick();
   }
 
+  onExportClick(){
+    this.props.onExport && this.props.onExport();
+  }
+
   render() {
     return (
       <div className="table-context-bar">
         <span className="count-label" >Total: {this.props.count}</span>
         <div className="bar-right">
+        {
+          this.props.export &&
+          <i className="fa fa-upload table-export"
+          onClick={this.onExportClick}
+          />
+        }
           {this.props.filterable &&
             <i className={classnames("fa fa-filter table-filter", {
               "selected": this.state.filterSelected === true

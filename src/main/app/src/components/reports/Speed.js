@@ -5,6 +5,8 @@ import moment from "moment";
 
 import Table from "../table/Table";
 import Util from "../../util/appUtil";
+import * as service from "../../services/reportService";
+
 
 /**
  * Class file for vehicles component
@@ -18,23 +20,25 @@ export default class Speed extends Component {
   getTableProps() {
     return {
       data: this.props.data,
-      style:{
+      style: {
         height: "28vh"
       },
       filter: true,
+      export: true,
+      onExport: this.onExport,
       columns: [{
         Header: "Lattitude",
         accessor: "latitude",
-        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude,row.original.longitude)}`} target="_blank">{row.original.latitude}</a>
+        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude, row.original.longitude)}`} target="_blank">{row.original.latitude}</a>
       }, {
         Header: "Longitude",
         accessor: "longitude",
-        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude,row.original.longitude)}`} target="_blank">{row.original.longitude}</a>
-      },{
-         Header: "Speed",
-         minWidth: 40,
-         accessor: "speed"
-       },{
+        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude, row.original.longitude)}`} target="_blank">{row.original.longitude}</a>
+      }, {
+        Header: "Speed",
+        minWidth: 40,
+        accessor: "speed"
+      }, {
         Header: "Time",
         accessor: "recorded_at",
         Cell: row => <span title={moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}>{moment(row.original.recorded_at).format("YYYY/MM/DD hh:mm:ss A")}</span>
@@ -43,7 +47,25 @@ export default class Speed extends Component {
         id: "latitude",
         desc: false
       }]
-    }
+    };
+  }
+  onExport() {
+    const {
+      startDate,
+      endDate,
+      vehicleId
+    } = this.props.filter;
+
+    service.exportSpeedReport({
+      startDate,
+      endDate,
+      vehicleId
+    }).then(({ data }) => {
+      Util.exportFile(data,"Speed.pdf");
+    }).catch(error => {
+      console.error("Error in exporting speed ", error);
+    });
+
   }
   render() {
     return (

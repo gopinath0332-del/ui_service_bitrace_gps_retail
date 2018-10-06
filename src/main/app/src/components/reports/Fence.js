@@ -18,6 +18,7 @@ export default class Fence extends Component {
   getTableProps() {
     return {
       data: this.props.data,
+      export: true,
       style: {
         height: "28vh"
       },
