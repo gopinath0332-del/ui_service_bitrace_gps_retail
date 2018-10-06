@@ -17,12 +17,19 @@ import * as service from "../../services/reportService";
  */
 @autobind
 export default class Speed extends Component {
+  constructor(args) {
+    super(args);
+    this.state = {
+      loader: false
+    };
+  }
   getTableProps() {
     return {
       data: this.props.data,
       style: {
         height: "28vh"
       },
+      exportLoader: this.state.loader,
       filter: true,
       export: true,
       onExport: this.onExport,
@@ -55,15 +62,23 @@ export default class Speed extends Component {
       endDate,
       vehicleId
     } = this.props.filter;
-
+    this.setState({
+      loader: true
+    });
     service.exportSpeedReport({
       startDate,
       endDate,
       vehicleId
     }).then(({ data }) => {
-      Util.exportFile(data,"Speed.pdf");
+      Util.exportFile(data, "Speed.pdf");
+      this.setState({
+        loader: false
+      });
     }).catch(error => {
       console.error("Error in exporting speed ", error);
+      this.setState({
+        loader: false
+      });
     });
 
   }

@@ -27,7 +27,9 @@ export default class ContextBar extends Component {
         <span className="count-label" >Total: {this.props.count}</span>
         <div className="bar-right">
         {
-          this.props.export &&
+          this.props.export && this.props.exportLoader ?
+          <i className="fa fa-spinner fa-spin table-export"
+          /> :
           <i className="fa fa-upload table-export"
           onClick={this.onExportClick}
           />
