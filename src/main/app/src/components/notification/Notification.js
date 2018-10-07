@@ -28,17 +28,18 @@ export default class Notification extends Component {
       emailError: "",
       sms1Error: "",
       sms2Error: "",
-      reports: false
+      reports: this.props.wreport || false
     };
   }
   componentWillReceiveProps(nextProps) {
-    const { sms1, sms2, email, enableEmail, enableSms } = nextProps;
+    const { sms1, sms2, email, enableEmail, enableSms, wreport } = nextProps;
     this.setState({
       sms1,
       sms2,
       email,
       smsChecked: enableSms,
-      emailChecked: enableEmail
+      emailChecked: enableEmail,
+      reports: wreport
     });
   }
   componentDidCatch(error) {

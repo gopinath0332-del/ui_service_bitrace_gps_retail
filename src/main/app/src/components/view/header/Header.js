@@ -47,7 +47,8 @@ class Header extends Component {
         sms2: data.smsno2,
         email: data.emailAddress,
         enableEmail: data.email,
-        enableSms: data.sms
+        enableSms: data.sms,
+        wreport:data.wreport
       }));
     }).catch(err => {
       this.props.dispatch(actions.setNotifications({
@@ -55,7 +56,8 @@ class Header extends Component {
         sms2: "",
         email: "",
         enableEmail: false,
-        enableSms: false
+        enableSms: false,
+        wreport: false
       }));
     })
   }
