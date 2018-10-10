@@ -33,24 +33,24 @@ export default class Fence extends Component {
       },
       filter: true,
       columns: [{
-        Header: "Lattitude",
+        Header: "Location",
         accessor: "latitude",
-        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude,row.original.longitude)}`} target="_blank">{row.original.latitude}</a>
-      }, {
-        Header: "Longitude",
-        accessor: "longitude",
-        minWidth: 80,
-        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude,row.original.longitude)}`} target="_blank">{row.original.longitude}</a>
+        Cell: row => <a href={`${Util.getMapCrossLink(row.original.latitude, row.original.longitude)}`} target="_blank">{`${row.original.latitude} - ${row.original.longitude}`}</a>
       }, {
         Header: "Radius (km)",
         minWidth: 60,
         accessor: "radius",
-        Cell: row => <span>{parseFloat((row.original.radius/1000)).toFixed(1)}</span>
+        Cell: row => <span>{parseFloat((row.original.radius / 1000)).toFixed(1)}</span>
       }, {
         Header: "Distance (km)",
         accessor: "distance",
         minWidth: 60,
-        Cell: row => <span>{parseFloat((row.original.distance/1000)).toFixed(1)}</span>
+        Cell: row => <span>{parseFloat((row.original.distance / 1000)).toFixed(1)}</span>
+      }, {
+        Header: "Type",
+        accessor: "fenceType",
+        minWidth: 30,
+        Cell: row => <span>{row.original.fenceType ? <span className="text-danger">{"Out"}</span> : <span className="text-success">{"In"}</span>}</span>
       }, {
         Header: "Time",
         accessor: "recorded_at",
