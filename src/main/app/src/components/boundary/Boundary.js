@@ -10,6 +10,8 @@ import util from "../../util/appUtil";
 import * as boundaryService from "../../services/boundaryService";
 import style from "./boundary.less";
 
+import AppUtil from "../../util/appUtil";
+
 @autobind
 class Boundary extends Component {
   markers = [];
@@ -300,7 +302,7 @@ class Boundary extends Component {
             floatingLabelFixed
             value={this.state.currentVehicle}
             maxHeight={200}
-            style={{ width: 150 }}
+            style={{ width:  AppUtil.dropdownWidth}}
             autoWidth
             errorText={this.state.vehicleError}
             onChange={this.handleVehicleChange}>

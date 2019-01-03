@@ -10,7 +10,6 @@ import * as actions from "../../actions/actions";
 import * as dashboardService from "../../services/dashboardService";
 import * as trackService from "../../services/trackService";
 import AppUtil from "../../util/appUtil";
-import Loader from "../view/Loader"
 import * as constants from "../../util/constants";
 
 import MapContainer from "../maps/MapContainer";
@@ -390,7 +389,7 @@ export default class Track extends Component {
               className="vehicle-list"
               floatingLabelFixed
               autoWidth
-              style={{ width: 150 }}
+              style={{ width: AppUtil.dropdownWidth }}
               value={this.state.currentVehicle}
               maxHeight={200}
               onChange={this.handleVehicleChange}>

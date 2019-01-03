@@ -694,7 +694,7 @@ export default class Trace extends Component {
                 floatingLabelFixed
                 value={this.state.currentVehicle}
                 maxHeight={200}
-                style={{ width: 150 }}
+                style={{ width: AppUtil.dropdownWidth }}
                 autoWidth
                 errorText={this.state.vehicleErrorMsg}
                 onChange={this.handleVehicleChange}>

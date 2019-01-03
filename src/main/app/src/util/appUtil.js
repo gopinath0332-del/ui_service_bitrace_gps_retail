@@ -8,6 +8,8 @@ import * as constants from "./constants";
  */
 export default class AppUtilities {
 
+  static dropdownWidth = 180;
+
   /**
    * Method to set username to sessionStorage
    * @param {*} name

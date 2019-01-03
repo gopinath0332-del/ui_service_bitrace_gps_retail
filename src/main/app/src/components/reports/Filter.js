@@ -4,6 +4,7 @@ import { CircularProgress, SelectField, MenuItem, Popover } from 'material-ui';
 import moment from "moment";
 
 import * as trackService from "../../services/trackService";
+import AppUtil from "../../util/appUtil";
 
 import InputMoment from "../datePicker/input-moment";
 
@@ -173,7 +174,7 @@ export default class Filter extends Component {
           floatingLabelFixed
           value={this.state.selectedVechicle}
           maxHeight={200}
-          style={{ width: 150 }}
+          style={{ width: AppUtil.dropdownWidth }}
           autoWidth
           errorText={this.state.vehicleErrorMsg}
           onChange={this.handleVehicleChange}>
