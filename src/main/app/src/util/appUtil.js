@@ -205,7 +205,7 @@ export default class AppUtilities {
           deviceId: item.gps_device_id,
           speed: item.speed,
           icon: carIcon,
-          employeeName: "",
+          employeeName: item.driver_name || "",
           engineStatus,
           vehicleNumber: item.vehicle_number || "123",
           type: item.vehicle_type,
@@ -270,7 +270,7 @@ export default class AppUtilities {
         data = {
           ...data,
           icon: carIcon,
-          employeeName: "",
+          employeeName: currentVehicle.driver_name || "",
           engineStatus,
           vehicleNumber: currentVehicle.vehicle_number,
           type: currentVehicle.vehicle_type,

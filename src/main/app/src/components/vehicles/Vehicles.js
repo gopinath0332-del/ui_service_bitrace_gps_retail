@@ -50,7 +50,7 @@ export default class Vehicles extends Component {
         accessor: "vehicle_type"
       }, {
         Header: "Driver / Owner Name",
-        accessor: "userName"
+        accessor: "driver_name"
       }, {
         Header: "Total Run Time hr(s) (By 1 Day)",
         accessor: "hours",
