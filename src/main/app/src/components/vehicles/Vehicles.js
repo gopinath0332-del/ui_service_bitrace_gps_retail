@@ -20,7 +20,8 @@ class Vehicles extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      tableData: []
+      tableData: [],
+      showLoader: false
     };
   }
   componentDidMount() {
@@ -36,6 +37,7 @@ class Vehicles extends Component {
   }
   getTableProps() {
     return {
+      showLoader: this.state.showLoader,
       data: this.state.tableData,
       onDateChange: this.onDateChange,
       style: {
@@ -102,15 +104,22 @@ class Vehicles extends Component {
     return <span>{timeStr}</span>;
   }
   onDateChange(date){
-    service.getVehicles(date).then(({ data }) => {
-      this.setState({
-        tableData: data
-      });
-    }).catch(e => {
-      this.setState({
-        tableData: []
+    this.setState({
+      showLoader: true
+    },()=>{
+      service.getVehicles(date).then(({ data }) => {
+        this.setState({
+          tableData: data,
+          showLoader: false
+        });
+      }).catch(e => {
+        this.setState({
+          tableData: [],
+          showLoader: false
+        });
       });
     });
+
   }
   render() {
     const baseClass = ["col col-md-12", style.vehicles].join(" ");

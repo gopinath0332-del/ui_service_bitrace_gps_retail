@@ -3,7 +3,7 @@ import { autobind } from 'core-decorators';
 import classnames from "classnames";
 import moment from "moment";
 import InputMoment from "../datePicker/input-moment";
-import {Popover} from "material-ui";
+import {CircularProgress, Popover} from "material-ui";
 
 @autobind
 class ContextBar extends Component {
@@ -78,6 +78,10 @@ class ContextBar extends Component {
               onClick={this.filterClick}
             />
           }
+          {
+            this.props.showLoader && <CircularProgress size={15}
+                                                       style={{ top: 5 }} />
+          }
         </div>
         <Popover open={this.state.openDate}
                  anchorEl={this.dateAnchorEl}
@@ -91,6 +95,11 @@ class ContextBar extends Component {
       </div>
     )
   }
+}
+
+ContextBar.defaultProps = {
+  showDate: false,
+  showLoader: false
 }
 
 export default ContextBar;
