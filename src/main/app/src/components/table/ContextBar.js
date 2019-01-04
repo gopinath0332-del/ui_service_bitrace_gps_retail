@@ -29,6 +29,7 @@ class ContextBar extends Component {
     this.setState({
       selectedDate: m
     });
+    this.props.onDateChange && this.props.onDateChange(m);
   }
   handleRequestClose(){
     this.setState({

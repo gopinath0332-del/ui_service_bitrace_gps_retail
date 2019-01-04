@@ -1,6 +1,5 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
-import moment from "moment";
 import { CircularProgress } from 'material-ui';
 
 import Table from "../table/Table";
@@ -38,6 +37,7 @@ class Vehicles extends Component {
   getTableProps() {
     return {
       data: this.state.tableData,
+      onDateChange: this.onDateChange,
       style: {
         height: "75vh"
       },
@@ -100,6 +100,17 @@ class Vehicles extends Component {
       }
     }
     return <span>{timeStr}</span>;
+  }
+  onDateChange(date){
+    service.getVehicles(date).then(({ data }) => {
+      this.setState({
+        tableData: data
+      });
+    }).catch(e => {
+      this.setState({
+        tableData: []
+      });
+    });
   }
   render() {
     const baseClass = ["col col-md-12", style.vehicles].join(" ");
