@@ -13,7 +13,7 @@ import * as dashboardService from "../../services/dashboardService";
  * @extends {Component}
  */
 @autobind
-export default class DetailsComponent extends Component {
+class DetailsComponent extends Component {
   constructor(args) {
     super(args);
     this.state = {
@@ -136,21 +136,21 @@ export default class DetailsComponent extends Component {
         <div className="col col-md-6 values">{this.state.totalRunDistance ? `${parseFloat(this.state.totalRunDistance / 1000).toFixed(1)} km(s)` : "---"}</div>
       </div>
       <div className="row">
+      <div className="col col-md-6">
+      <button className="btn btn-link start-vehicle" onClick={this.onStartVehicle}>
+            <i className="fa fa-play" /> Start Vehicle
+        </button>
+        </div>
+        <div className="col col-md-6">
+        <button className="btn btn-link stop-vehicle" onClick={this.onStopVehicle}>
+            <i className="fa fa-stop" /> Stop Vehicle
+        </button>
+        </div>
+      </div>
+      <div className="row">
         <button className="btn btn-link" onClick={this.props.onTrace.bind(this, this.props.data.original)}>
           <i className="fa fa-map-signs" /> Trace
         </button>
-        {
-          this.props.data.original.engineStatus != constants.vehicleOff &&
-          <button className="btn btn-link stop-vehicle" onClick={this.onStopVehicle}>
-            <i className="fa fa-stop" /> Stop Vehicle
-        </button>
-        }
-        {
-          this.props.data.original.engineStatus == constants.vehicleOff &&
-          <button className="btn btn-link start-vehicle" onClick={this.onStartVehicle}>
-            <i className="fa fa-play" /> Start Vehicle
-        </button>
-        }
       </div>
       {
         this.state.msg && <div className="row">
@@ -163,3 +163,6 @@ export default class DetailsComponent extends Component {
     </div>);
   }
 }
+
+
+export default DetailsComponent;

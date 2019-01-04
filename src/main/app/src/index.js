@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import { render } from "react-dom";
-import { BrowserRouter as Router, Switch, Route, Redirect } from 'react-router-dom'
+import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import MuiThemeProvider from 'material-ui/styles/MuiThemeProvider';
 
 
@@ -12,7 +12,7 @@ const appName = window.location.pathname.substr(0, window.location.pathname.last
 
 class ProtectedRoute extends Component {
    render() {
-      const { component: Component, ...props } = this.props
+      const { component: Component, ...props } = this.props;
       return (
          <Route
             {...props}
@@ -22,7 +22,7 @@ class ProtectedRoute extends Component {
                   <Login />
             )}
          />
-      )
+      );
    }
 }
 
@@ -32,7 +32,7 @@ class AppRoutes extends Component {
          <Router basename={appName}>
             <MuiThemeProvider>
                <Switch>
-                  <ProtectedRoute path='*' exact component={App} />
+                  <ProtectedRoute path="*" exact component={App} />
                </Switch>
             </MuiThemeProvider>
          </Router>
