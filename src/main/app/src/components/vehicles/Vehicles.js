@@ -17,7 +17,7 @@ import * as service from "../../services/vehicleService";
  * @extends {Component}
  */
 @autobind
-export default class Vehicles extends Component {
+class Vehicles extends Component {
   constructor(args) {
     super(args);
     this.state = {
@@ -63,8 +63,9 @@ export default class Vehicles extends Component {
       defaultSorted: [{
         id: "vehicle_number",
         desc: false
-      }]
-    }
+      }],
+      showDate : true
+    };
   }
 
   /**
@@ -110,3 +111,5 @@ export default class Vehicles extends Component {
     );
   }
 }
+
+export default Vehicles;

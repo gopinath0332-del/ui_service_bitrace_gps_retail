@@ -1,13 +1,18 @@
-import React, { Component, Fragment } from "react";
+import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 import classnames from "classnames";
+import moment from "moment";
+import InputMoment from "../datePicker/input-moment";
+import {Popover} from "material-ui";
 
 @autobind
-export default class ContextBar extends Component {
+class ContextBar extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      filterSelected: false
+      filterSelected: false,
+      selectedDate: moment(moment().startOf("day")),
+      openDate: false,
     };
   }
   filterClick() {
@@ -20,12 +25,40 @@ export default class ContextBar extends Component {
   onExportClick() {
     this.props.onExport && this.props.onExport();
   }
+  handleDateChange(m){
+    this.setState({
+      selectedDate: m
+    });
+  }
+  handleRequestClose(){
+    this.setState({
+      openDate: false
+    });
+  }
+  toggleCalender(){
+    this.setState({
+      openDate: !this.state.openDate
+    });
+  }
+
 
   render() {
     return (
       <div className="table-context-bar">
         <span className="count-label" >Total: {this.props.count}</span>
         <div className="bar-right">
+          {
+            this.props.showDate &&
+            <span className="date-picker">
+            <label> Date: </label>
+            <span className="text-anchor" ref={c => this.dateAnchorEl = c} onClick={this.toggleCalender}>
+              {
+                moment(this.state.selectedDate).format("YYYY/MM/DD")
+              }
+              <i className="fa fa-calendar date-options"/>
+            </span>
+          </span>
+          }
           {
             this.props.export &&
             <i>
@@ -45,7 +78,18 @@ export default class ContextBar extends Component {
             />
           }
         </div>
+        <Popover open={this.state.openDate}
+                 anchorEl={this.dateAnchorEl}
+                 anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+                 targetOrigin={{ horizontal: 'left', vertical: 'top' }}
+                 onRequestClose={this.handleRequestClose}>
+          <InputMoment moment={this.state.selectedDate}
+                       showTime={false}
+                       onChange={this.handleDateChange} />
+        </Popover>
       </div>
     )
   }
 }
+
+export default ContextBar;

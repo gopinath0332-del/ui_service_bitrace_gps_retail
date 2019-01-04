@@ -14,7 +14,7 @@ import ContextBar from "./ContextBar";
  * @extends {Component}
  */
 @autobind
-export default class Table extends Component {
+class Table extends Component {
   constructor(args) {
     super(args);
     this.state = {
@@ -123,3 +123,5 @@ Table.defaultProps = {
   data: [],
   columns: []
 };
+
+export default Table;
