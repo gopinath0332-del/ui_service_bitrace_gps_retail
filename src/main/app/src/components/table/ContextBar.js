@@ -3,7 +3,7 @@ import { autobind } from 'core-decorators';
 import classnames from "classnames";
 import moment from "moment";
 import InputMoment from "../datePicker/input-moment";
-import {CircularProgress, Popover} from "material-ui";
+import { CircularProgress, Popover } from "material-ui";
 
 @autobind
 class ContextBar extends Component {
@@ -25,41 +25,39 @@ class ContextBar extends Component {
   onExportClick() {
     this.props.onExport && this.props.onExport();
   }
-  handleDateChange(m){
+  handleDateChange(m) {
     this.setState({
       selectedDate: m
     });
     this.props.onDateChange && this.props.onDateChange(m);
   }
-  handleRequestClose(){
+  handleRequestClose() {
     this.setState({
       openDate: false
     });
   }
-  toggleCalender(){
+  toggleCalender() {
     this.setState({
       openDate: !this.state.openDate
     });
   }
-
-
   render() {
     return (
       <div className="table-context-bar">
         <span className="count-label" >Total: {this.props.count}</span>
-        <div className="bar-right">
-          {
+        {
             this.props.showDate &&
             <span className="date-picker">
-            <label> Date: </label>
-            <span className="text-anchor" ref={c => this.dateAnchorEl = c} onClick={this.toggleCalender}>
-              {
-                moment(this.state.selectedDate).format("YYYY/MM/DD")
-              }
-              <i className="fa fa-calendar date-options"/>
+              <label> Select Date: </label>
+              <span className="text-anchor" ref={c => this.dateAnchorEl = c} onClick={this.toggleCalender}>
+                {
+                  moment(this.state.selectedDate).format("YYYY/MM/DD")
+                }
+                <i className="fa fa-calendar date-options" />
+              </span>
             </span>
-          </span>
           }
+        <div className="bar-right">
           {
             this.props.export &&
             <i>
@@ -80,17 +78,18 @@ class ContextBar extends Component {
           }
           {
             this.props.showLoader && <CircularProgress size={15}
-                                                       style={{ top: 5 }} />
+              style={{ top: 5 }} />
           }
         </div>
         <Popover open={this.state.openDate}
-                 anchorEl={this.dateAnchorEl}
-                 anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-                 targetOrigin={{ horizontal: 'left', vertical: 'top' }}
-                 onRequestClose={this.handleRequestClose}>
+          anchorEl={this.dateAnchorEl}
+          anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+          targetOrigin={{ horizontal: 'left', vertical: 'top' }}
+          onRequestClose={this.handleRequestClose}>
           <InputMoment moment={this.state.selectedDate}
-                       showTime={false}
-                       onChange={this.handleDateChange} />
+            showTime={false}
+            showToday={this.props.showToday}
+            onChange={this.handleDateChange} />
         </Popover>
       </div>
     )
@@ -99,7 +98,8 @@ class ContextBar extends Component {
 
 ContextBar.defaultProps = {
   showDate: false,
-  showLoader: false
-}
+  showLoader: false,
+  showToday: false
+};
 
 export default ContextBar;

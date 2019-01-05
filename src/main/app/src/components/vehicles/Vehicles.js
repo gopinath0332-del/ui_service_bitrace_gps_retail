@@ -38,6 +38,7 @@ class Vehicles extends Component {
   getTableProps() {
     return {
       showLoader: this.state.showLoader,
+      showToday: true,
       data: this.state.tableData,
       onDateChange: this.onDateChange,
       style: {

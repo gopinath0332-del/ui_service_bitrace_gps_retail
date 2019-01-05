@@ -8,7 +8,7 @@ import { autobind } from 'core-decorators';
 import style from "./less/input-moment.less";
 
 @autobind
-export default class InputMoment extends Component {
+class InputMoment extends Component {
   static defaultProps = {
     prevMonthIcon: 'fa fa-angle-left',
     nextMonthIcon: 'fa fa-angle-right',
@@ -17,9 +17,13 @@ export default class InputMoment extends Component {
     showTime: true
   };
 
-  state = {
-    tab: 0
-  };
+  constructor(args) {
+    super(args);
+    this.state = {
+      tab: 0,
+      date: this.props.moment
+    };
+  }
 
   handleClickTab = (e, tab) => {
     e.preventDefault();
@@ -33,6 +37,20 @@ export default class InputMoment extends Component {
 
   handleOnChange(m) {
     this.props.onChange && this.props.onChange(m);
+  }
+
+  setToday() {
+    const date = moment();
+    this.setState({
+      date
+    });
+    this.handleOnChange(date);
+  }
+
+  UNSAFE_componentWillReceiveProps(nextProps) {
+    this.setState({
+      date: nextProps.moment || moment()
+    })
   }
 
   render() {
@@ -68,7 +86,7 @@ export default class InputMoment extends Component {
         <div className="tabs">
           <Calendar
             className={cx('tab', { 'is-active': tab === 0 })}
-            moment={m}
+            moment={this.state.date}
             onChange={this.handleOnChange}
             prevMonthIcon={this.props.prevMonthIcon}
             nextMonthIcon={this.props.nextMonthIcon} />
@@ -92,7 +110,14 @@ export default class InputMoment extends Component {
             Save
           </button>
         ) : null}
+        {
+          this.props.showToday && <button type="button"
+            className="im-btn btn-save ion-checkmark"
+            onClick={this.setToday}> Today </button>
+        }
       </div>
     );
   }
 }
+
+export default InputMoment;
