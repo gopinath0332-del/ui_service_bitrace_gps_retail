@@ -152,7 +152,7 @@ export default class Trace extends Component {
       const [startMarker] = data;
       const { latitude: sLat, longitude: sLng, recorded_at: sTimeStamp, ...sObj } = startMarker;
       const { latitude: eLat, longitude: eLng, recorded_at: eTimeStamp, ...eObj } = data[data.length - 1];
-      this.setState({
+      /*this.setState({
         markers: [{
           ...this.state.deviceData,
           lat: sLat,
@@ -164,7 +164,7 @@ export default class Trace extends Component {
           lng: eLng,
           icon: "endflag.png"
         }]
-      });
+      });*/
       let date = new Date(sTimeStamp).toLocaleDateString();
       let date1 = sTimeStamp;
       let tmpLatLng = {
@@ -185,7 +185,7 @@ export default class Trace extends Component {
           date = new Date(timeStamp)
             .toLocaleDateString();
           date1 = timeStamp;
-          polyMarkers.push(markerObj);
+          // polyMarkers.push(markerObj);
         } else {
           let dateString = new Date(timeStamp);
           let dateString1 = new Date(date1);
@@ -204,7 +204,7 @@ export default class Trace extends Component {
               .floor(hours) * 60))} minutes</b> (${h11}:${m11} - ${h21}:${m21})`;
             markerObj.icon = "stop.png";
             markerObj.stopFlag = true;
-            polyMarkers.push(markerObj);
+            // polyMarkers.push(markerObj);
             tableData.push({
               startTime: moment(dateString1).format("MM/DD/YYYY h:mm:ss A"),
               endTime: moment(dateString).format("MM/DD/YYYY h:mm:ss A"),
@@ -225,7 +225,7 @@ export default class Trace extends Component {
               startLatLng: { ...tmpLatLng },
               endLatLng: { lat, lng }
             });
-            polyMarkers.push(markerObj);
+            // polyMarkers.push(markerObj);
           }
           date1 = timeStamp;
           tmpLatLng = { lat, lng };
@@ -239,17 +239,35 @@ export default class Trace extends Component {
       this.endLocation = {
         latlng: new google.maps.LatLng(parseFloat(eLat), parseFloat(eLng))
       };
+      var lineSymbol = {
+        path: google.maps.SymbolPath.CIRCLE,
+        strokeColor: "#4a87c8",
+        strokeOpacity: 0.4,
+        strokeWeight: 2 ,
+        fillColor: "#00b3fd",
+        fillOpacity: 1,
+        strokeOpacity: 1,
+        scale: 4
+      };
       this.polylineObj = new google.maps.Polyline({
         path: parts,
         geodesic: true,
-        strokeColor: '#FF0000',
-        strokeOpacity: 1.0,
-        strokeWeight: 2
+        strokeOpacity: 0,
+        icons: [{
+          icon: lineSymbol,
+          offset: '0',
+          repeat: '15px'
+        }]
       });
       this.polylineObj.setMap(map);
       this.poly2Obj = new google.maps.Polyline({
         path: [],
-        strokeWeight: 0
+        strokeWeight: 0,
+        icons: [{
+          icon: lineSymbol,
+          offset: '0',
+          repeat: '20px'
+        }]
       });
       polyMarkers.length > 0 && this.setState({
         markers: this.state.markers.concat(polyMarkers)
@@ -638,7 +656,8 @@ export default class Trace extends Component {
   }
 
   getMarkers() {
-    if (Object.keys(this.state.deviceData).length && this.state.markers.length) {
+    return [];
+    /*if (Object.keys(this.state.deviceData).length && this.state.markers.length) {
       let [startMarker, endMarker, ...markers] = this.state.markers;
       startMarker = {
         ...this.state.deviceData,
@@ -651,7 +670,7 @@ export default class Trace extends Component {
       return [startMarker, endMarker, ...markers];
     } else {
       return this.state.markers;
-    }
+    } */
   }
 
   getStatusDate() {
