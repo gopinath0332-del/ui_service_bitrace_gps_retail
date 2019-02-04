@@ -131,7 +131,7 @@ class Header extends Component {
         <NavbarToggler className="d-md-down-none" onClick={this.sidebarToggle}>
           <span className="fa fa-bars menu-bars" />
         </NavbarToggler>
-        <h4 className="app-title mr-auto">Vehicle Monitoring System</h4>
+        <h4 className="app-title mr-auto">Personal Tracking System</h4>
         <i className="fa fa-bell app-alarm" />
         <label className="app-user-name"> {util.getUsername()}</label>
         <IconMenu iconButtonElement={<i className="fa fa-user settings" />}>

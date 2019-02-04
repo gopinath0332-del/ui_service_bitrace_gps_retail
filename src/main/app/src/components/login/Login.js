@@ -133,7 +133,7 @@ class Login extends Component {
           <div className="wrapper">
             <div className="form-signin">
               <div className="login-logo" />
-              <h4 className="form-signin-heading">Vehicle Monitoring System</h4>
+              <h4 className="form-signin-heading">Personal Monitoring System</h4>
               {this.state.view === "login" ?
                 <Fragment>
                   {/*TODO: Audo dismisss alert*/}

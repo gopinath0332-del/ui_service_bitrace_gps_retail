@@ -572,14 +572,48 @@ export default class Trace extends Component {
     this.eol = this.polylineObj.Distance();
     map.setCenter(this.polylineObj.getPath().getAt(0));
     this.markerObj.setPosition(this.polylineObj.getPath().getAt(0));
-    this.markerObj.setIcon(AppUtil.getTraceVehicleIcon());
+    // this.markerObj.setIcon(AppUtil.getTraceVehicleIcon());
+    this.markerObj.setIcon("resources/images/carStop.png");
     this.markerObj.setMap(map);
+    let infoWindow = new google.maps.InfoWindow();
+    infoWindow = this.markerObj.infoWindow;
+    console.log("infowindow -- ",infoWindow);
+    // this.markerObj.infoWindow.setContent(this.getMarkerInfoWindow(this.state.deviceData));
 
     this.poly2Obj = new google.maps.Polyline({
       path: [this.polylineObj.getPath().getAt(0)],
       strokeWeight: 0
     });
     this.animate(this.step);
+  }
+
+  getMarkerInfoWindow(item) {
+    return `<div class="col col-md-12 marker-info-content">
+      <div class="row">
+        <div class="col col-md-6 label">Name :</div>
+        <div class="col col-md-6">${item.vehicleNumber}</div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Speed :</div>
+        <div class="col col-md-6">${item.speed} km</div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Latitude :</div>
+        <div class="col col-md-6">
+          <a href=${AppUtil.getMapCrossLink(item.lat, item.lng)} target="_blank">${item.lat}</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Longitude :</div>
+        <div class="col col-md-6">
+          <a href=${AppUtil.getMapCrossLink(item.lat, item.lng)} target="_blank">${item.lng}</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col col-md-6 label">Last Track Time :</div>
+        <div class="col col-md-6">${item.lastTrackTime}</div>
+      </div>
+    </div>`;
   }
 
   animate(d) {
@@ -633,7 +667,7 @@ export default class Trace extends Component {
     let heading = google.maps.geometry.spherical.computeHeading(lastPosn, p);
     let icon = AppUtil.getTraceVehicleIcon();
     icon.rotation = heading;
-    this.markerObj.setIcon(icon);
+    this.markerObj.setIcon("resources/images/carStop.png");
     this.updatePoly(d);
     this.timerHandle = setTimeout(() => this.animate(d + this.step), this.tick);
   }
@@ -699,7 +733,7 @@ export default class Trace extends Component {
           {
             this.state.vehicles.length > 0 &&
             <Fragment>
-              <SelectField className="vehicle-group"
+              {/* <SelectField className="vehicle-group"
                 floatingLabelFixed
                 hintText="Select group"
                 value={1}
@@ -707,8 +741,8 @@ export default class Trace extends Component {
                 style={{ width: 150 }}
                 autoWidth>
                 <MenuItem value={1} primaryText="Default" />
-              </SelectField>
-              <SelectField hintText="Select a vehicle"
+              </SelectField> */}
+              <SelectField hintText="Name"
                 className="vehicle-list"
                 floatingLabelFixed
                 value={this.state.currentVehicle}

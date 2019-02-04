@@ -70,13 +70,13 @@ export default class Summary extends Component {
       data: this.state.makerDetails,
       filter: true,
       columns: [{
-        Header: "Vehicle Number",
+        Header: "Name",
         accessor: "vehicleNumber",
         Cell: row => (<a href="#" onClick={this.onNumberClick.bind(this, row.original)}>{row.original.vehicleNumber}</a>)
       }, {
-        Header: "Status",
-        accessor: "engineStatus",
-        Cell: row => {
+        Header: "Last TrackTime",
+        accessor: "lastTrackTime",
+        /*Cell: row => {
           return <div className="status-clm">
             <i title={row.original.engineStatus} className={classnames("fa", "fa-circle", "vehicle-status", {
               "idle-count": constants.vehicleIdle == row.original.engineStatus,
@@ -97,15 +97,16 @@ export default class Summary extends Component {
                 value={item === "all" ? "" : item}>{item}</option>)}
             </select>
           );
-        }
-      }, {
+        }*/
+      },
+      /*({
         Header: "",
         accessor: "id",
         minWidth: 30,
         Cell: row => <i className="fa fa-location-arrow table-track" title="Track" onClick={this.props.onTrack.bind(this, { ...row.original })} />,
         filterable: false
-      }],
-      SubComponent: row => <DetailsComponent data={row} onTrace={this.props.onTrace} />,
+      }*/],
+      // SubComponent: row => <DetailsComponent data={row} onTrace={this.props.onTrace} />,
       defaultSorted: [{
         id: "vehicleNumber",
         desc: false
@@ -121,9 +122,9 @@ export default class Summary extends Component {
     const baseClass = ["dashboard-summary", style.summary].join(" ");
     return (
       <div className={baseClass}>
-        <h5 className="summary-title">Monitored Vehicle Summary</h5>
+        <h5 className="summary-title">Personal Tracking Summary</h5>
         <div className="row title-count">
-          <div className={classnames("title-status-count", {
+          {/* <div className={classnames("title-status-count", {
             "selected": this.props.markerFilter === constants.vehicleIdle
           })} onClick={this.filterMarker.bind(this, constants.vehicleIdle)}>
             <span className="count-label"><i className="fa fa-male" /> Idle</span>
@@ -140,7 +141,7 @@ export default class Summary extends Component {
           })} onClick={this.filterMarker.bind(this, constants.vehicleOff)}>
             <span className="count-label"><i className="fa fa-stop-circle" /> Stop</span>
             <div className="count stop-count">{this.state.stopCount}</div>
-          </div>
+          </div> */}
           <div className={classnames("title-status-count", {
             "selected": this.props.markerFilter === "all"
           })} onClick={this.filterMarker.bind(this, "all")}>
@@ -149,7 +150,7 @@ export default class Summary extends Component {
           </div>
         </div>
         <div className="table-container">
-          <h5 className="list-label">Vehicle List</h5>
+          <h5 className="list-label">Name List</h5>
           <Table {...this.getTableProps()} />
         </div>
       </div>

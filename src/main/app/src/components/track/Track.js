@@ -164,7 +164,7 @@ export default class Track extends Component {
           fillColor
         };
         infoWindow = this.currentMarker.infoWindow;
-        // this.currentMarker.setIcon(icon);
+        this.currentMarker.setIcon(icon);
         infoWindow.setContent(infoContent);
       } else {
         this.currentMarker = new google.maps.Marker({
@@ -203,12 +203,8 @@ export default class Track extends Component {
   getMarkerInfoWindow(item) {
     return `<div class="col col-md-12 marker-info-content">
       <div class="row">
-        <div class="col col-md-6 label">Vehicle Number :</div>
+        <div class="col col-md-6 label">Name :</div>
         <div class="col col-md-6">${item.vehicleNumber}</div>
-      </div>
-      <div class="row">
-        <div class="col col-md-6 label">Driver Name :</div>
-        <div class="col col-md-6">${item.employeeName}</div>
       </div>
       <div class="row">
         <div class="col col-md-6 label">Speed :</div>
@@ -377,7 +373,7 @@ export default class Track extends Component {
         {
           this.state.vehicles.length > 0 &&
           <Fragment>
-            <SelectField className="vehicle-group"
+            {/* <SelectField className="vehicle-group"
               floatingLabelFixed
               hintText="Select group"
               value={1}
@@ -385,8 +381,8 @@ export default class Track extends Component {
               style={{ width: 150 }}
               autoWidth>
               <MenuItem value={1} primaryText="Default" />
-            </SelectField>
-            <SelectField hintText="Select a vehicle"
+            </SelectField> */}
+            <SelectField hintText="Name"
               className="vehicle-list"
               floatingLabelFixed
               autoWidth
@@ -403,7 +399,7 @@ export default class Track extends Component {
       </div>
       <MapContainer ref={c => this.mapContainer = c}
         mapConfig={this.getMapConfig()} />
-      {
+      {/* {
         Object.keys(this.state.deviceData).length &&
         <div className="speedGauge">
           <ReactSpeedometer maxValue={150}
@@ -418,7 +414,7 @@ export default class Track extends Component {
             valueFormat="d"
           />
         </div>
-      }
+      } */}
     </div>)
   }
 }
