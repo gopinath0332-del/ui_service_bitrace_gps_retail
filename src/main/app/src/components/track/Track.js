@@ -164,16 +164,17 @@ export default class Track extends Component {
           fillColor
         };
         infoWindow = this.currentMarker.infoWindow;
-        this.currentMarker.setIcon(icon);
+        // this.currentMarker.setIcon(icon);
         infoWindow.setContent(infoContent);
       } else {
         this.currentMarker = new google.maps.Marker({
           position: new google.maps.LatLng(response.lat, response.lng),
           map: map,
-          icon: {
+          icon: "resources/images/carStop.png"
+          /*icon: {
             ...AppUtil.getTraceVehicleIcon(),
             fillColor
-          }
+          }*/
         });
         this.currentMarker.item = { ...response };
         this.currentMarker.id = response.deviceId;
