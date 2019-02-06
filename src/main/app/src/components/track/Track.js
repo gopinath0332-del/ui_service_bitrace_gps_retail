@@ -204,11 +204,7 @@ export default class Track extends Component {
     return `<div class="col col-md-12 marker-info-content">
       <div class="row">
         <div class="col col-md-6 label">Name :</div>
-        <div class="col col-md-6">${item.vehicleNumber}</div>
-      </div>
-      <div class="row">
-        <div class="col col-md-6 label">Speed :</div>
-        <div class="col col-md-6">${item.speed} km</div>
+        <div class="col col-md-6">Karthik</div>
       </div>
       <div class="row">
         <div class="col col-md-6 label">Latitude :</div>
@@ -222,6 +218,13 @@ export default class Track extends Component {
           <a href=${AppUtil.getMapCrossLink(item.lat, item.lng)} target="_blank">${item.lng}</a>
         </div>
       </div>
+      <div class="row">
+      <div class="col col-md-6 label">Address :</div>
+      <div class="col col-md-6">Perambur Loco Bridge, Seeyalam, Ayanavaram
+      Seeyalam, Ayanavaram
+      Chennai, Tamil Nadu 600023
+      India</div>
+    </div>
       <div class="row">
         <div class="col col-md-6 label">Last Track Time :</div>
         <div class="col col-md-6">${item.lastTrackTime}</div>

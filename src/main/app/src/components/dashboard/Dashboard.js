@@ -85,7 +85,9 @@ initialCenter = {};
       getTrackLatLng().then(({
         data
       }) => {
-        const makerDetails = AppUtilities.getMarkerDetails(data);
+        console.log("data", data);
+        const newData = [{"vehicle_id":11,"group_id":0,"vehicle_number":"TN05-AA-2211","gps_device_id":9,"user_id":0,"driver_name":"Murugan","latitude":"13.112782","longitude":"80.225075","speed":0,"status":"00","recorded_at":"2019-02-04 19:39:07.0"},{"vehicle_id":12,"group_id":0,"vehicle_number":"TN05-AA-1122","gps_device_id":10,"user_id":0,"driver_name":"Karhik","latitude":"13.0891","longitude":"80.2096","speed":0,"status":"00","recorded_at":"2019-02-04 14:54:22.0"},{"vehicle_id":17,"group_id":0,"vehicle_number":"TN-05-BT-3244","gps_device_id":15,"user_id":0,"driver_name":"","latitude":"13.12129166666666666","longitude":"080.12673833333333334","speed":0,"status":"00","recorded_at":"2019-02-04 23:14:54.0"}];
+        const makerDetails = AppUtilities.getMarkerDetails(newData);
         const [marker] = makerDetails;
         let stateData = {
           vehicles: data
